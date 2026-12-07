@@ -13,8 +13,8 @@ next-env.d.ts
 .env.local
 .env.*.local
 
-# dữ liệu người dùng (JSON DB cục bộ)
-storage/
+# dữ liệu người dùng (JSON DB cục bộ ở thư mục gốc)
+/storage/
 
 # dữ liệu thô tải về (có thể tải lại bằng scripts/download_sources.py)
 data-sources/nltk_data/
