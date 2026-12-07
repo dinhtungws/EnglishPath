@@ -1,0 +1,69 @@
+{
+  "slug": "comparatives-superlatives",
+  "level": "A2",
+  "order": 6,
+  "title": "So sánh hơn và so sánh nhất",
+  "titleEn": "Comparatives and superlatives",
+  "summary": "So sánh hơn dùng để so sánh hai người hoặc vật, còn so sánh nhất dùng để chỉ người hoặc vật nổi trội nhất trong một nhóm từ ba trở lên.",
+  "sections": [
+    {
+      "heading": "So sánh hơn (comparative)",
+      "body": "Tính từ ngắn (một âm tiết, hoặc hai âm tiết tận cùng bằng -y): thêm -er rồi dùng than. Tính từ dài (từ hai âm tiết trở lên): dùng more + tính từ + than. Quy tắc chính tả: big → bigger (gấp đôi phụ âm cuối), happy → happier (đổi y thành i), large → larger (chỉ thêm -r).",
+      "examples": [
+        { "en": "My house is bigger than yours.", "vi": "Nhà của tôi lớn hơn nhà của bạn." },
+        { "en": "English is easier than Maths for me.", "vi": "Đối với tôi, tiếng Anh dễ hơn môn Toán." },
+        { "en": "This test is more difficult than the last one.", "vi": "Bài kiểm tra này khó hơn bài trước." }
+      ]
+    },
+    {
+      "heading": "So sánh nhất (superlative)",
+      "body": "Tính từ ngắn: the + tính từ-est. Tính từ dài: the most + tính từ. Luôn có the đứng trước, và thường theo sau là một nhóm hoặc phạm vi so sánh (in the world, in my class, of all).",
+      "examples": [
+        { "en": "Mount Everest is the highest mountain in the world.", "vi": "Everest là ngọn núi cao nhất thế giới." },
+        { "en": "She is the tallest student in our class.", "vi": "Cô ấy là học sinh cao nhất lớp chúng tôi." },
+        { "en": "This is the most expensive hotel in the city.", "vi": "Đây là khách sạn đắt nhất thành phố." }
+      ]
+    },
+    {
+      "heading": "Dạng bất quy tắc",
+      "body": "Một số tính từ rất thông dụng có dạng so sánh riêng, bạn cần học thuộc.",
+      "examples": [
+        { "en": "Her English is better than mine.", "vi": "Tiếng Anh của cô ấy tốt hơn của tôi." },
+        { "en": "Today's weather is worse than yesterday's.", "vi": "Thời tiết hôm nay tệ hơn hôm qua." },
+        { "en": "He is the best player in the team.", "vi": "Anh ấy là cầu thủ giỏi nhất đội." }
+      ],
+      "table": {
+        "headers": ["Tính từ", "So sánh hơn", "So sánh nhất"],
+        "rows": [
+          ["good", "better", "the best"],
+          ["bad", "worse", "the worst"],
+          ["far", "farther / further", "the farthest / the furthest"],
+          ["little", "less", "the least"]
+        ]
+      }
+    },
+    {
+      "heading": "So sánh bằng: as ... as",
+      "body": "Dùng as + tính từ + as để nói hai người hoặc vật bằng nhau. Dạng phủ định not as ... as nghĩa là 'không bằng', tương đương với so sánh kém hơn. Giữa hai chữ as dùng tính từ ở dạng gốc (không thêm -er).",
+      "examples": [
+        { "en": "My sister is as tall as me.", "vi": "Em gái tôi cao bằng tôi." },
+        { "en": "He is not as tall as his brother.", "vi": "Anh ấy không cao bằng anh trai." },
+        { "en": "This phone is not as expensive as that one.", "vi": "Chiếc điện thoại này không đắt bằng chiếc kia." }
+      ]
+    }
+  ],
+  "tips": [
+    "Không dùng hai dạng so sánh cùng lúc: nói easier (không nói more easier), nói bigger (không nói more bigger).",
+    "Trong so sánh hơn dùng than (không dùng then): She is taller than me (không nói She is taller then me).",
+    "So sánh nhất thường có the đứng trước: the best, the most interesting (không nói She is best student); khi có sở hữu thì không cần the, ví dụ my best friend.",
+    "Tiếng Việt dùng 'hơn' / 'nhất' đặt sau tính từ, còn tiếng Anh thay đổi tính từ (-er / -est) hoặc thêm more / most phía trước."
+  ],
+  "exercises": [
+    { "id": "cs-1", "type": "choice", "question": "My house is ___ than yours.", "options": ["big", "bigger", "biggest", "more big"], "answer": 1, "explanation": "Big là tính từ ngắn, gấp đôi phụ âm cuối rồi thêm -er: bigger; có than nên là so sánh hơn." },
+    { "id": "cs-2", "type": "choice", "question": "Mount Everest is the ___ mountain in the world.", "options": ["higher", "highest", "more high", "most high"], "answer": 1, "explanation": "Có the và in the world nên dùng so sánh nhất của tính từ ngắn high: highest." },
+    { "id": "cs-3", "type": "choice", "question": "English is ___ than Maths for me.", "options": ["more easy", "easier", "easyer", "the easiest"], "answer": 1, "explanation": "Easy tận cùng bằng phụ âm + y nên đổi y thành i rồi thêm -er: easier." },
+    { "id": "cs-4", "type": "choice", "question": "Her English is ___ than mine.", "options": ["gooder", "more good", "better", "best"], "answer": 2, "explanation": "Good là tính từ bất quy tắc, so sánh hơn là better." },
+    { "id": "cs-5", "type": "choice", "question": "He is not as ___ as his brother.", "options": ["tall", "taller", "tallest", "more tall"], "answer": 0, "explanation": "Trong cấu trúc as ... as, tính từ giữ nguyên dạng gốc: as tall as." },
+    { "id": "cs-6", "type": "choice", "question": "This test is ___ difficult than the last one.", "options": ["more", "most", "much", "very"], "answer": 0, "explanation": "Difficult là tính từ dài nên so sánh hơn dùng more + tính từ + than: more difficult than." }
+  ]
+}

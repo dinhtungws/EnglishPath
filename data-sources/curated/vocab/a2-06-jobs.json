@@ -1,0 +1,21 @@
+{
+  "id": "a2-06",
+  "level": "A2",
+  "title": "Nghề nghiệp & nơi làm việc",
+  "titleEn": "Jobs & workplace",
+  "icon": "💼",
+  "words": [
+    { "word": "job", "pos": "noun", "vi": "công việc", "example": "She is looking for a new job.", "exampleVi": "Cô ấy đang tìm một công việc mới." },
+    { "word": "teacher", "pos": "noun", "vi": "giáo viên", "example": "My English teacher is very kind.", "exampleVi": "Giáo viên tiếng Anh của tôi rất tốt bụng." },
+    { "word": "engineer", "pos": "noun", "vi": "kỹ sư", "example": "He is a software engineer.", "exampleVi": "Anh ấy là kỹ sư phần mềm." },
+    { "word": "nurse", "pos": "noun", "vi": "y tá", "example": "The nurse took my temperature.", "exampleVi": "Y tá đo nhiệt độ cho tôi." },
+    { "word": "manager", "pos": "noun", "vi": "quản lý", "example": "The manager is in a meeting.", "exampleVi": "Quản lý đang họp." },
+    { "word": "office", "pos": "noun", "vi": "văn phòng", "example": "I work in an office downtown.", "exampleVi": "Tôi làm việc ở một văn phòng trong trung tâm." },
+    { "word": "company", "pos": "noun", "vi": "công ty", "example": "He works for a large company.", "exampleVi": "Anh ấy làm cho một công ty lớn." },
+    { "word": "salary", "pos": "noun", "vi": "tiền lương", "example": "The salary is good.", "exampleVi": "Mức lương khá tốt." },
+    { "word": "colleague", "pos": "noun", "vi": "đồng nghiệp", "example": "My colleagues are friendly.", "exampleVi": "Các đồng nghiệp của tôi rất thân thiện." },
+    { "word": "interview", "pos": "noun", "vi": "buổi phỏng vấn", "example": "I have a job interview tomorrow.", "exampleVi": "Ngày mai tôi có buổi phỏng vấn xin việc." },
+    { "word": "meeting", "pos": "noun", "vi": "cuộc họp", "example": "The meeting starts at nine.", "exampleVi": "Cuộc họp bắt đầu lúc chín giờ." },
+    { "word": "busy", "pos": "adjective", "vi": "bận rộn", "example": "I am busy at the moment.", "exampleVi": "Lúc này tôi đang bận." }
+  ]
+}

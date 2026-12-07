@@ -1,0 +1,20 @@
+{
+  "id": "b1-03",
+  "level": "B1",
+  "title": "Công việc & sự nghiệp",
+  "titleEn": "Work & career",
+  "icon": "💼",
+  "words": [
+    { "word": "employ", "pos": "verb", "vi": "thuê, tuyển dụng", "example": "The company plans to employ fifty new workers.", "exampleVi": "Công ty dự định tuyển dụng năm mươi công nhân mới." },
+    { "word": "employer", "pos": "noun", "vi": "nhà tuyển dụng, chủ lao động", "example": "My employer offers flexible working hours.", "exampleVi": "Chủ của tôi cho phép giờ làm việc linh hoạt." },
+    { "word": "promotion", "pos": "noun", "vi": "sự thăng chức", "example": "She got a promotion after two years at the company.", "exampleVi": "Cô ấy được thăng chức sau hai năm làm việc ở công ty." },
+    { "word": "career", "pos": "noun", "vi": "sự nghiệp", "example": "He began his career as a teacher.", "exampleVi": "Anh ấy bắt đầu sự nghiệp của mình với vai trò giáo viên." },
+    { "word": "unemployed", "pos": "adjective", "vi": "thất nghiệp", "example": "Many young people are unemployed in this area.", "exampleVi": "Nhiều người trẻ ở khu vực này đang thất nghiệp." },
+    { "word": "profession", "pos": "noun", "vi": "nghề nghiệp, ngành nghề", "example": "Teaching is a respected profession.", "exampleVi": "Dạy học là một nghề được tôn trọng." },
+    { "word": "income", "pos": "noun", "vi": "thu nhập", "example": "Her monthly income is not high.", "exampleVi": "Thu nhập hằng tháng của cô ấy không cao." },
+    { "word": "shift", "pos": "noun", "vi": "ca làm việc", "example": "He works the night shift at the hospital.", "exampleVi": "Anh ấy làm ca đêm ở bệnh viện." },
+    { "word": "vacancy", "pos": "noun", "vi": "vị trí tuyển dụng còn trống", "example": "There is a vacancy for a sales assistant.", "exampleVi": "Có một vị trí còn trống cho nhân viên bán hàng." },
+    { "word": "resign", "pos": "verb", "vi": "từ chức, xin nghỉ việc", "example": "He decided to resign because of the stress.", "exampleVi": "Anh ấy quyết định xin nghỉ việc vì căng thẳng." },
+    { "word": "recruit", "pos": "verb", "vi": "tuyển dụng, tuyển mộ", "example": "The firm wants to recruit more graduates.", "exampleVi": "Công ty muốn tuyển thêm sinh viên mới tốt nghiệp." }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "a1-07",
+  "level": "A1",
+  "title": "Màu sắc & tính từ miêu tả",
+  "titleEn": "Colours & basic adjectives",
+  "icon": "🎨",
+  "words": [
+    { "word": "red", "pos": "adjective", "vi": "màu đỏ", "example": "She is wearing a red dress.", "exampleVi": "Cô ấy đang mặc một chiếc váy đỏ." },
+    { "word": "blue", "pos": "adjective", "vi": "màu xanh dương", "example": "The sky is blue.", "exampleVi": "Bầu trời màu xanh." },
+    { "word": "green", "pos": "adjective", "vi": "màu xanh lá", "example": "The grass is green.", "exampleVi": "Cỏ có màu xanh lá." },
+    { "word": "black", "pos": "adjective", "vi": "màu đen", "example": "He has a black cat.", "exampleVi": "Anh ấy có một con mèo đen." },
+    { "word": "white", "pos": "adjective", "vi": "màu trắng", "example": "The walls are white.", "exampleVi": "Những bức tường màu trắng." },
+    { "word": "big", "pos": "adjective", "vi": "to, lớn", "example": "It is a big city.", "exampleVi": "Đó là một thành phố lớn." },
+    { "word": "small", "pos": "adjective", "vi": "nhỏ", "example": "We live in a small flat.", "exampleVi": "Chúng tôi sống trong một căn hộ nhỏ." },
+    { "word": "new", "pos": "adjective", "vi": "mới", "example": "I bought a new phone.", "exampleVi": "Tôi đã mua một chiếc điện thoại mới." },
+    { "word": "old", "pos": "adjective", "vi": "cũ, già", "example": "My grandfather is very old.", "exampleVi": "Ông tôi rất già." },
+    { "word": "good", "pos": "adjective", "vi": "tốt, hay", "example": "This is a good book.", "exampleVi": "Đây là một quyển sách hay." },
+    { "word": "bad", "pos": "adjective", "vi": "xấu, tệ", "example": "The weather is bad today.", "exampleVi": "Hôm nay thời tiết xấu." },
+    { "word": "happy", "pos": "adjective", "vi": "vui, hạnh phúc", "example": "I am happy to see you.", "exampleVi": "Tôi rất vui khi gặp bạn." }
+  ]
+}

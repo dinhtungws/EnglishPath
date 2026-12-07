@@ -1,0 +1,21 @@
+{
+  "id": "b1-05",
+  "level": "B1",
+  "title": "Xã hội & cộng đồng",
+  "titleEn": "Society & community",
+  "icon": "🤝",
+  "words": [
+    { "word": "community", "pos": "noun", "vi": "cộng đồng", "example": "The local community raised money for the new library.", "exampleVi": "Cộng đồng địa phương đã quyên góp tiền cho thư viện mới." },
+    { "word": "volunteer", "pos": "noun", "vi": "tình nguyện viên", "example": "She works as a volunteer at the animal shelter.", "exampleVi": "Cô ấy làm tình nguyện viên tại trại cứu hộ động vật." },
+    { "word": "charity", "pos": "noun", "vi": "tổ chức từ thiện, lòng từ thiện", "example": "He gave a large amount of money to charity.", "exampleVi": "Ông ấy đã quyên một khoản tiền lớn cho từ thiện." },
+    { "word": "poverty", "pos": "noun", "vi": "sự nghèo đói", "example": "Many families in the region live in poverty.", "exampleVi": "Nhiều gia đình trong vùng sống trong cảnh nghèo đói." },
+    { "word": "protest", "pos": "noun", "vi": "cuộc biểu tình, sự phản đối", "example": "There was a peaceful protest outside the town hall.", "exampleVi": "Đã có một cuộc biểu tình ôn hòa bên ngoài tòa thị chính." },
+    { "word": "discrimination", "pos": "noun", "vi": "sự phân biệt đối xử", "example": "The law protects people from discrimination at work.", "exampleVi": "Luật pháp bảo vệ mọi người khỏi sự phân biệt đối xử ở nơi làm việc." },
+    { "word": "violence", "pos": "noun", "vi": "bạo lực", "example": "Many people want less violence on television.", "exampleVi": "Nhiều người muốn có ít cảnh bạo lực hơn trên truyền hình." },
+    { "word": "equality", "pos": "noun", "vi": "sự bình đẳng", "example": "The organisation fights for equality between men and women.", "exampleVi": "Tổ chức này đấu tranh cho sự bình đẳng giữa nam và nữ." },
+    { "word": "minority", "pos": "noun", "vi": "thiểu số, nhóm thiểu số", "example": "Only a small minority of people voted against the plan.", "exampleVi": "Chỉ một thiểu số nhỏ bỏ phiếu chống lại kế hoạch." },
+    { "word": "democracy", "pos": "noun", "vi": "nền dân chủ", "example": "Freedom of speech is important in a democracy.", "exampleVi": "Tự do ngôn luận rất quan trọng trong một nền dân chủ." },
+    { "word": "welfare", "pos": "noun", "vi": "phúc lợi", "example": "The government spends a lot on social welfare.", "exampleVi": "Chính phủ chi nhiều tiền cho phúc lợi xã hội." },
+    { "word": "immigrant", "pos": "noun", "vi": "người nhập cư", "example": "He moved to Canada as an immigrant from Italy.", "exampleVi": "Anh ấy chuyển đến Canada với tư cách là người nhập cư từ Ý." }
+  ]
+}

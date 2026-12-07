@@ -1,0 +1,21 @@
+{
+  "id": "a2-08",
+  "level": "A2",
+  "title": "Công nghệ cơ bản",
+  "titleEn": "Everyday technology",
+  "icon": "💻",
+  "words": [
+    { "word": "computer", "pos": "noun", "vi": "máy tính", "example": "I use a computer at work.", "exampleVi": "Tôi dùng máy tính ở chỗ làm." },
+    { "word": "phone", "pos": "noun", "vi": "điện thoại", "example": "My phone is out of battery.", "exampleVi": "Điện thoại của tôi hết pin." },
+    { "word": "internet", "pos": "noun", "vi": "mạng Internet", "example": "The internet is very slow today.", "exampleVi": "Hôm nay mạng Internet rất chậm." },
+    { "word": "website", "pos": "noun", "vi": "trang web", "example": "Visit our website for more information.", "exampleVi": "Hãy truy cập trang web của chúng tôi để biết thêm thông tin." },
+    { "word": "email", "pos": "noun", "vi": "thư điện tử", "example": "I'll send you an email.", "exampleVi": "Tôi sẽ gửi cho bạn một email." },
+    { "word": "message", "pos": "noun", "vi": "tin nhắn", "example": "She left me a message.", "exampleVi": "Cô ấy để lại cho tôi một tin nhắn." },
+    { "word": "password", "pos": "noun", "vi": "mật khẩu", "example": "Don't tell anyone your password.", "exampleVi": "Đừng nói mật khẩu của bạn cho ai." },
+    { "word": "screen", "pos": "noun", "vi": "màn hình", "example": "The screen is too bright.", "exampleVi": "Màn hình sáng quá." },
+    { "word": "online", "pos": "adverb", "vi": "trực tuyến", "example": "You can study online.", "exampleVi": "Bạn có thể học trực tuyến." },
+    { "word": "download", "pos": "verb", "vi": "tải xuống", "example": "Download the app for free.", "exampleVi": "Hãy tải ứng dụng miễn phí." },
+    { "word": "camera", "pos": "noun", "vi": "máy ảnh, camera", "example": "This phone has a great camera.", "exampleVi": "Chiếc điện thoại này có camera rất tốt." },
+    { "word": "keyboard", "pos": "noun", "vi": "bàn phím", "example": "The keyboard is not working.", "exampleVi": "Bàn phím không hoạt động." }
+  ]
+}

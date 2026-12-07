@@ -1,0 +1,70 @@
+{
+  "slug": "articles",
+  "level": "A1",
+  "order": 4,
+  "title": "Mạo từ (a, an, the)",
+  "titleEn": "Articles",
+  "summary": "Mạo từ a, an, the đứng trước danh từ để cho biết danh từ đó là chung chung hay đã xác định; đôi khi ta không dùng mạo từ nào cả.",
+  "sections": [
+    {
+      "heading": "Mạo từ không xác định: a / an",
+      "body": "A / an chỉ đi với danh từ đếm được số ít, khi nhắc đến một người hoặc vật lần đầu hoặc nói chung chung (một, một trong số nhiều). Dùng an trước từ bắt đầu bằng nguyên âm (âm /a, e, i, o, u/), dùng a trước từ bắt đầu bằng phụ âm. Chú ý: quyết định dựa vào cách phát âm chứ không phải chữ cái.",
+      "examples": [
+        { "en": "She has a dog.", "vi": "Cô ấy có một con chó." },
+        { "en": "He is an engineer.", "vi": "Anh ấy là một kỹ sư." },
+        { "en": "It takes an hour to get there.", "vi": "Đến đó mất một tiếng." },
+        { "en": "My brother is a university student.", "vi": "Anh/em trai tôi là sinh viên đại học." }
+      ]
+    },
+    {
+      "heading": "Mạo từ xác định: the",
+      "body": "The dùng khi người nghe đã biết ta đang nói đến người hoặc vật nào. Cụ thể: (1) đã nhắc đến trước đó; (2) chỉ có một duy nhất (the sun, the moon, the Earth); (3) rõ ràng từ ngữ cảnh; (4) trong so sánh nhất (the best); (5) với một số cụm cố định như the piano, the guitar khi nói về nhạc cụ. The dùng được với cả danh từ số ít, số nhiều và không đếm được.",
+      "examples": [
+        { "en": "We saw a film last night. The film was great.", "vi": "Tối qua chúng tôi xem một bộ phim. Bộ phim đó rất hay." },
+        { "en": "The sun rises in the east.", "vi": "Mặt trời mọc ở phía đông." },
+        { "en": "Can you close the door, please?", "vi": "Bạn đóng cửa giúp tôi được không?" },
+        { "en": "She plays the piano.", "vi": "Cô ấy chơi đàn piano." }
+      ]
+    },
+    {
+      "heading": "Không dùng mạo từ",
+      "body": "Ta không dùng mạo từ (zero article) trong các trường hợp: (1) danh từ số nhiều hoặc không đếm được khi nói chung; (2) tên người, tên thành phố, tên hầu hết các quốc gia; (3) tên bữa ăn, môn thể thao; (4) một số cụm cố định như go to school, go to bed, at home, by bus.",
+      "examples": [
+        { "en": "I like music.", "vi": "Tôi thích âm nhạc." },
+        { "en": "Dogs are loyal animals.", "vi": "Chó là loài vật trung thành." },
+        { "en": "We have lunch at noon.", "vi": "Chúng tôi ăn trưa vào buổi trưa." },
+        { "en": "She goes to school by bus.", "vi": "Cô ấy đi học bằng xe buýt." }
+      ]
+    },
+    {
+      "heading": "Tóm tắt nhanh",
+      "body": "Hãy tự hỏi: danh từ này đếm được hay không? số ít hay số nhiều? người nghe đã biết cụ thể chưa? Bảng dưới đây giúp bạn chọn mạo từ.",
+      "examples": [
+        { "en": "I need a pen. Where is the pen I gave you?", "vi": "Tôi cần một cây bút. Cây bút tôi đưa bạn đâu rồi?" },
+        { "en": "Life is beautiful.", "vi": "Cuộc sống thật đẹp." }
+      ],
+      "table": {
+        "headers": ["Loại danh từ", "Nói chung / lần đầu", "Đã xác định"],
+        "rows": [
+          ["Đếm được số ít", "a / an + danh từ", "the + danh từ"],
+          ["Đếm được số nhiều", "không dùng mạo từ", "the + danh từ"],
+          ["Không đếm được", "không dùng mạo từ", "the + danh từ"]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Tiếng Việt không có mạo từ nên người học hay bỏ sót: nói I have a car (không nói I have car); She is a nurse (không nói She is nurse).",
+    "A / an chọn theo âm đọc: an hour (h câm), an umbrella; nhưng a university (âm đầu là /j/), a European city.",
+    "Không dùng a / an với danh từ không đếm được: nói some information hoặc a piece of information (không nói an information).",
+    "Không dùng the khi nói chung về một khái niệm: Life is beautiful, I like music (không nói The life is beautiful theo nghĩa chung)."
+  ],
+  "exercises": [
+    { "id": "ar-1", "type": "choice", "question": "She is ___ engineer.", "options": ["a", "an", "the", "(không dùng mạo từ)"], "answer": 1, "explanation": "Engineer bắt đầu bằng âm nguyên âm /e/, và đây là danh từ đếm được số ít nói chung nên dùng an." },
+    { "id": "ar-2", "type": "choice", "question": "I have ___ umbrella in my bag.", "options": ["a", "an", "the", "(không dùng mạo từ)"], "answer": 1, "explanation": "Umbrella bắt đầu bằng âm nguyên âm /ʌ/ nên dùng an." },
+    { "id": "ar-3", "type": "choice", "question": "___ sun rises in the east.", "options": ["A", "An", "The", "(không dùng mạo từ)"], "answer": 2, "explanation": "Mặt trời là duy nhất nên dùng the: The sun." },
+    { "id": "ar-4", "type": "choice", "question": "I like ___ music. (nói chung)", "options": ["a", "an", "the", "(không dùng mạo từ)"], "answer": 3, "explanation": "Music là danh từ không đếm được và được nói chung nên không dùng mạo từ." },
+    { "id": "ar-5", "type": "choice", "question": "My brother is ___ university student.", "options": ["a", "an", "the", "(không dùng mạo từ)"], "answer": 0, "explanation": "University bắt đầu bằng âm phụ âm /j/ nên dùng a (dù bắt đầu bằng chữ u)." },
+    { "id": "ar-6", "type": "choice", "question": "We saw a film last night. ___ film was great.", "options": ["A", "An", "The", "(không dùng mạo từ)"], "answer": 2, "explanation": "Bộ phim đã được nhắc đến ở câu trước nên dùng the." }
+  ]
+}

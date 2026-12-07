@@ -1,0 +1,67 @@
+{
+  "slug": "future-forms",
+  "level": "A2",
+  "order": 7,
+  "title": "Các cách diễn đạt tương lai",
+  "titleEn": "Future forms",
+  "summary": "Tiếng Anh có nhiều cách nói về tương lai: will, be going to và hiện tại tiếp diễn, mỗi cách dùng cho một mục đích khác nhau.",
+  "sections": [
+    {
+      "heading": "Will + động từ nguyên mẫu",
+      "body": "Dùng will để: (1) quyết định ngay tại lúc nói; (2) đưa ra lời hứa, lời đề nghị, lời đe dọa; (3) dự đoán dựa trên ý kiến cá nhân (thường đi với I think, I hope, probably). Phủ định là will not (won't). Will giống nhau cho mọi chủ ngữ và sau will là động từ nguyên mẫu không có to.",
+      "examples": [
+        { "en": "The phone is ringing. I'll answer it.", "vi": "Điện thoại đang reo. Để tôi nghe máy." },
+        { "en": "Don't worry. I will help you.", "vi": "Đừng lo. Tôi sẽ giúp bạn." },
+        { "en": "I think it will be sunny tomorrow.", "vi": "Tôi nghĩ ngày mai trời sẽ nắng." }
+      ]
+    },
+    {
+      "heading": "Be going to + động từ nguyên mẫu",
+      "body": "Dùng be going to (am / is / are going to) để: (1) nói về kế hoạch, dự định đã có từ trước lúc nói; (2) dự đoán dựa trên bằng chứng ta thấy ngay lúc này.",
+      "examples": [
+        { "en": "I'm going to study medicine next year.", "vi": "Năm sau tôi định học ngành y." },
+        { "en": "Look at those dark clouds! It's going to rain.", "vi": "Nhìn những đám mây đen kia kìa! Trời sắp mưa rồi." },
+        { "en": "They aren't going to sell their house.", "vi": "Họ không định bán nhà." }
+      ]
+    },
+    {
+      "heading": "Hiện tại tiếp diễn cho kế hoạch đã sắp xếp",
+      "body": "Dùng thì hiện tại tiếp diễn khi nói về một kế hoạch đã được sắp xếp chắc chắn trong tương lai gần, thường có thời gian hoặc địa điểm cụ thể (đã đặt vé, đã hẹn gặp). Câu thường có từ chỉ thời gian trong tương lai như tomorrow, next week, on Saturday.",
+      "examples": [
+        { "en": "I'm meeting my teacher at 3 o'clock tomorrow.", "vi": "Ngày mai lúc 3 giờ tôi sẽ gặp thầy giáo." },
+        { "en": "We're flying to Da Nang on Friday.", "vi": "Chúng tôi sẽ bay đến Đà Nẵng vào thứ Sáu." },
+        { "en": "Are you doing anything this weekend?", "vi": "Cuối tuần này bạn có kế hoạch gì không?" }
+      ]
+    },
+    {
+      "heading": "So sánh nhanh",
+      "body": "Quyết định ngay lúc nói dùng will; kế hoạch hoặc dự định có từ trước dùng be going to; kế hoạch đã sắp xếp cụ thể dùng hiện tại tiếp diễn. Bảng dưới đây tóm tắt cách dùng.",
+      "examples": [
+        { "en": "I'm tired. I think I'll go to bed early.", "vi": "Tôi mệt. Tôi nghĩ mình sẽ đi ngủ sớm." },
+        { "en": "I've decided. I'm going to learn French.", "vi": "Tôi đã quyết định rồi. Tôi sẽ học tiếng Pháp." }
+      ],
+      "table": {
+        "headers": ["Cấu trúc", "Dùng khi", "Ví dụ"],
+        "rows": [
+          ["will + V", "quyết định tức thì, lời hứa, dự đoán theo ý kiến", "I'll call you later."],
+          ["am / is / are going to + V", "dự định có từ trước, dự đoán có bằng chứng", "She's going to buy a car."],
+          ["am / is / are + V-ing", "kế hoạch đã sắp xếp cụ thể", "We're having dinner at 7."]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Tiếng Việt dùng 'sẽ' cho mọi trường hợp tương lai, nhưng tiếng Anh phải chọn will, be going to hoặc hiện tại tiếp diễn tùy ý nghĩa.",
+    "Sau will là động từ nguyên mẫu không có to: I will go (không nói I will to go hay I will goes).",
+    "Với be going to, đừng quên to be: She is going to visit us (không nói She going to visit us).",
+    "Khi có bằng chứng rõ ràng ngay lúc nói (mây đen, bụng đã to), dùng be going to hơn là will."
+  ],
+  "exercises": [
+    { "id": "ff-1", "type": "choice", "question": "A: The phone is ringing. B: I ___ answer it.", "options": ["will", "am going", "answered", "do"], "answer": 0, "explanation": "Đây là quyết định tức thì ngay lúc nói nên dùng will: I'll answer it." },
+    { "id": "ff-2", "type": "choice", "question": "Look at those dark clouds! It ___ rain.", "options": ["will", "is going to", "would", "rains"], "answer": 1, "explanation": "Có bằng chứng thấy ngay lúc nói (mây đen) nên dùng is going to." },
+    { "id": "ff-3", "type": "choice", "question": "I ___ my grandparents this Sunday. I bought the tickets already.", "options": ["will visit", "am visiting", "visit", "would visit"], "answer": 1, "explanation": "Đây là kế hoạch đã sắp xếp (đã mua vé) nên dùng hiện tại tiếp diễn: am visiting." },
+    { "id": "ff-4", "type": "choice", "question": "I think it ___ be sunny tomorrow.", "options": ["will", "is being", "are going to", "does"], "answer": 0, "explanation": "Dự đoán theo ý kiến cá nhân (I think) dùng will + động từ nguyên mẫu: will be." },
+    { "id": "ff-5", "type": "choice", "question": "They have decided that they ___ a new car next month.", "options": ["buy", "are going to buy", "bought", "buys"], "answer": 1, "explanation": "Họ đã quyết định từ trước nên đây là dự định, dùng are going to buy." },
+    { "id": "ff-6", "type": "choice", "question": "Don't worry. I ___ help you carry the bags.", "options": ["will", "am going", "go", "have"], "answer": 0, "explanation": "Lời đề nghị giúp đỡ ngay lúc nói dùng will + động từ nguyên mẫu: I will (I'll) help." }
+  ]
+}

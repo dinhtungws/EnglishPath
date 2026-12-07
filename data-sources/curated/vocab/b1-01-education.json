@@ -1,0 +1,20 @@
+{
+  "id": "b1-01",
+  "level": "B1",
+  "title": "Giáo dục",
+  "titleEn": "Education",
+  "icon": "🎓",
+  "words": [
+    { "word": "graduate", "pos": "verb", "vi": "tốt nghiệp", "example": "She will graduate from university next summer.", "exampleVi": "Cô ấy sẽ tốt nghiệp đại học vào mùa hè năm sau." },
+    { "word": "lecture", "pos": "noun", "vi": "bài giảng, buổi giảng", "example": "The lecture on modern history lasted two hours.", "exampleVi": "Buổi giảng về lịch sử hiện đại kéo dài hai tiếng." },
+    { "word": "scholarship", "pos": "noun", "vi": "học bổng", "example": "He won a scholarship to study in Australia.", "exampleVi": "Anh ấy giành được học bổng để du học Úc." },
+    { "word": "assignment", "pos": "noun", "vi": "bài tập, nhiệm vụ", "example": "The teacher gave us a difficult assignment.", "exampleVi": "Giáo viên giao cho chúng tôi một bài tập khó." },
+    { "word": "revise", "pos": "verb", "vi": "ôn tập, sửa đổi", "example": "I need to revise for my exams this weekend.", "exampleVi": "Cuối tuần này tôi cần ôn tập cho các kỳ thi." },
+    { "word": "pupil", "pos": "noun", "vi": "học sinh", "example": "Every pupil must wear a uniform at this school.", "exampleVi": "Mọi học sinh đều phải mặc đồng phục ở trường này." },
+    { "word": "attend", "pos": "verb", "vi": "tham dự, có mặt", "example": "Students must attend at least eighty percent of the classes.", "exampleVi": "Sinh viên phải tham dự ít nhất tám mươi phần trăm số buổi học." },
+    { "word": "curriculum", "pos": "noun", "vi": "chương trình học", "example": "The school has changed its curriculum to include more science.", "exampleVi": "Nhà trường đã thay đổi chương trình học để có thêm nhiều môn khoa học." },
+    { "word": "qualification", "pos": "noun", "vi": "bằng cấp, trình độ", "example": "You need a teaching qualification to work in this school.", "exampleVi": "Bạn cần có bằng cấp sư phạm để làm việc ở trường này." },
+    { "word": "tutor", "pos": "noun", "vi": "gia sư, giảng viên hướng dẫn", "example": "My tutor helped me improve my writing skills.", "exampleVi": "Gia sư của tôi đã giúp tôi cải thiện kỹ năng viết." },
+    { "word": "compulsory", "pos": "adjective", "vi": "bắt buộc", "example": "Maths is a compulsory subject for all students.", "exampleVi": "Toán là môn học bắt buộc đối với mọi học sinh." }
+  ]
+}

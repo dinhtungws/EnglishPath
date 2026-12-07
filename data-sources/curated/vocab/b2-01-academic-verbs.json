@@ -1,0 +1,21 @@
+{
+  "id": "b2-01",
+  "level": "B2",
+  "title": "Động từ học thuật",
+  "titleEn": "Academic verbs for IELTS",
+  "icon": "📚",
+  "words": [
+    { "word": "analyse", "pos": "verb", "vi": "phân tích", "example": "The researchers will analyse the data next week.", "exampleVi": "Các nhà nghiên cứu sẽ phân tích dữ liệu vào tuần tới." },
+    { "word": "assess", "pos": "verb", "vi": "đánh giá, ước lượng", "example": "Teachers assess students' progress every term.", "exampleVi": "Giáo viên đánh giá sự tiến bộ của học sinh mỗi học kỳ." },
+    { "word": "indicate", "pos": "verb", "vi": "chỉ ra, cho thấy", "example": "The results indicate that the new method works.", "exampleVi": "Kết quả cho thấy phương pháp mới có hiệu quả." },
+    { "word": "estimate", "pos": "verb", "vi": "ước tính", "example": "Experts estimate that the population will double by 2050.", "exampleVi": "Các chuyên gia ước tính dân số sẽ tăng gấp đôi vào năm 2050." },
+    { "word": "obtain", "pos": "verb", "vi": "đạt được, thu được", "example": "You can obtain a visa at the embassy.", "exampleVi": "Bạn có thể xin được thị thực tại đại sứ quán." },
+    { "word": "require", "pos": "verb", "vi": "yêu cầu, đòi hỏi", "example": "This job will require good communication skills.", "exampleVi": "Công việc này sẽ đòi hỏi kỹ năng giao tiếp tốt." },
+    { "word": "achieve", "pos": "verb", "vi": "đạt được, hoàn thành", "example": "She worked hard to achieve her goals.", "exampleVi": "Cô ấy đã làm việc chăm chỉ để đạt được mục tiêu của mình." },
+    { "word": "contribute", "pos": "verb", "vi": "đóng góp, góp phần", "example": "Exercise can contribute to better health.", "exampleVi": "Tập thể dục có thể góp phần cải thiện sức khỏe." },
+    { "word": "demonstrate", "pos": "verb", "vi": "chứng minh, trình bày", "example": "The study aims to demonstrate the link between sleep and memory.", "exampleVi": "Nghiên cứu nhằm chứng minh mối liên hệ giữa giấc ngủ và trí nhớ." },
+    { "word": "establish", "pos": "verb", "vi": "thành lập, thiết lập", "example": "They plan to establish a new university in the city.", "exampleVi": "Họ dự định thành lập một trường đại học mới trong thành phố." },
+    { "word": "interpret", "pos": "verb", "vi": "giải thích, diễn giải", "example": "It is difficult to interpret these statistics correctly.", "exampleVi": "Rất khó để diễn giải chính xác những số liệu thống kê này." },
+    { "word": "evaluate", "pos": "verb", "vi": "đánh giá", "example": "We need to evaluate the effects of the new policy.", "exampleVi": "Chúng ta cần đánh giá tác động của chính sách mới." }
+  ]
+}

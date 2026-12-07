@@ -1,0 +1,67 @@
+{
+  "slug": "conditionals",
+  "level": "B1",
+  "order": 9,
+  "title": "Câu điều kiện loại 0, 1, 2",
+  "titleEn": "Conditionals (zero, first, second)",
+  "summary": "Câu điều kiện diễn tả điều kiện (if) và kết quả của nó: loại 0 cho sự thật chung, loại 1 cho khả năng có thật ở tương lai, loại 2 cho tình huống không có thật hoặc khó xảy ra ở hiện tại.",
+  "sections": [
+    {
+      "heading": "Câu điều kiện loại 0",
+      "body": "Cấu trúc: If + hiện tại đơn, hiện tại đơn. Dùng để nói về sự thật hiển nhiên, quy luật tự nhiên hoặc những việc luôn xảy ra khi điều kiện đúng. Trong câu này, if có thể thay bằng when mà nghĩa gần như không đổi.",
+      "examples": [
+        { "en": "If you heat ice, it melts.", "vi": "Nếu bạn đun nóng đá thì nó tan chảy." },
+        { "en": "If I drink coffee at night, I can't sleep.", "vi": "Nếu tối uống cà phê thì tôi không ngủ được." },
+        { "en": "Plants die if they don't get water.", "vi": "Cây sẽ chết nếu không được tưới nước." }
+      ]
+    },
+    {
+      "heading": "Câu điều kiện loại 1",
+      "body": "Cấu trúc: If + hiện tại đơn, will + động từ nguyên mẫu. Dùng để nói về một điều kiện có thể xảy ra trong hiện tại hoặc tương lai và kết quả có thể xảy ra. Lưu ý: mệnh đề if dùng hiện tại đơn, không dùng will. Có thể dùng unless (= if ... not).",
+      "examples": [
+        { "en": "If it rains tomorrow, we will stay at home.", "vi": "Nếu ngày mai trời mưa thì chúng ta sẽ ở nhà." },
+        { "en": "If she studies harder, she will pass the exam.", "vi": "Nếu cô ấy học chăm hơn thì cô ấy sẽ đỗ kỳ thi." },
+        { "en": "Unless you hurry, you will miss the bus.", "vi": "Nếu bạn không nhanh lên thì bạn sẽ lỡ xe buýt." }
+      ]
+    },
+    {
+      "heading": "Câu điều kiện loại 2",
+      "body": "Cấu trúc: If + quá khứ đơn, would + động từ nguyên mẫu. Dùng để nói về tình huống không có thật hoặc khó xảy ra ở hiện tại hoặc tương lai, hoặc để tưởng tượng, đưa ra lời khuyên. Dù dùng quá khứ đơn, câu không nói về quá khứ. Với to be, dạng chuẩn là were cho mọi chủ ngữ (If I were you...).",
+      "examples": [
+        { "en": "If I were rich, I would travel around the world.", "vi": "Nếu tôi giàu thì tôi sẽ đi du lịch vòng quanh thế giới." },
+        { "en": "What would you do if you won a million dollars?", "vi": "Bạn sẽ làm gì nếu trúng một triệu đô la?" },
+        { "en": "If I were you, I would talk to her.", "vi": "Nếu tôi là bạn, tôi sẽ nói chuyện với cô ấy." }
+      ]
+    },
+    {
+      "heading": "Tóm tắt và lưu ý",
+      "body": "Mệnh đề if có thể đứng đầu hoặc cuối câu. Khi đứng đầu câu, dùng dấu phẩy ngăn cách hai mệnh đề; khi đứng cuối câu thì không cần dấu phẩy.",
+      "examples": [
+        { "en": "We will go for a walk if the weather is nice.", "vi": "Chúng ta sẽ đi dạo nếu thời tiết đẹp." },
+        { "en": "I would buy that car if I had enough money.", "vi": "Tôi sẽ mua chiếc xe đó nếu tôi có đủ tiền." }
+      ],
+      "table": {
+        "headers": ["Loại", "Mệnh đề if", "Mệnh đề chính", "Ý nghĩa"],
+        "rows": [
+          ["0", "hiện tại đơn", "hiện tại đơn", "sự thật chung"],
+          ["1", "hiện tại đơn", "will + V", "khả năng có thật ở tương lai"],
+          ["2", "quá khứ đơn", "would + V", "không có thật ở hiện tại"]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Không dùng will trong mệnh đề if ở loại 1: nói If it rains, we will stay (không nói If it will rain, we will stay).",
+    "Tiếng Việt dùng 'nếu ... thì ...' cho mọi loại, còn tiếng Anh phải chọn thì động từ phù hợp với mức độ có thật của điều kiện.",
+    "Loại 2 dùng quá khứ đơn nhưng nói về hiện tại hoặc tương lai: If I had more time, I would learn French (bây giờ tôi không có nhiều thời gian).",
+    "Trong loại 2, dùng If I were you... để đưa ra lời khuyên, nên dùng were cho mọi chủ ngữ ở văn viết chuẩn."
+  ],
+  "exercises": [
+    { "id": "cd-1", "type": "choice", "question": "If you heat ice, it ___.", "options": ["melts", "will melt", "would melt", "melted"], "answer": 0, "explanation": "Đây là sự thật hiển nhiên (loại 0) nên cả hai mệnh đề dùng hiện tại đơn: melts." },
+    { "id": "cd-2", "type": "choice", "question": "If it rains tomorrow, we ___ at home.", "options": ["stay", "will stay", "would stay", "stayed"], "answer": 1, "explanation": "Điều kiện có thể xảy ra ở tương lai (loại 1): If + hiện tại đơn, will + động từ nguyên mẫu." },
+    { "id": "cd-3", "type": "choice", "question": "If I ___ rich, I would travel the world.", "options": ["am", "were", "will be", "would be"], "answer": 1, "explanation": "Loại 2: If + quá khứ đơn, would + V. Với to be, dạng chuẩn là were." },
+    { "id": "cd-4", "type": "choice", "question": "If she ___ harder, she will pass the exam.", "options": ["studies", "studied", "will study", "would study"], "answer": 0, "explanation": "Loại 1: mệnh đề if dùng hiện tại đơn (không dùng will): studies." },
+    { "id": "cd-5", "type": "choice", "question": "What would you do if you ___ a million dollars?", "options": ["win", "won", "will win", "would win"], "answer": 1, "explanation": "Loại 2 (tình huống tưởng tượng): mệnh đề if dùng quá khứ đơn: won." },
+    { "id": "cd-6", "type": "choice", "question": "I ___ you if I knew the answer.", "options": ["will tell", "would tell", "tell", "told"], "answer": 1, "explanation": "If I knew là loại 2 nên mệnh đề chính dùng would + động từ nguyên mẫu: would tell." }
+  ]
+}

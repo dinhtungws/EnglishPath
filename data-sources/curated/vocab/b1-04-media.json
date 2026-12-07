@@ -1,0 +1,20 @@
+{
+  "id": "b1-04",
+  "level": "B1",
+  "title": "Truyền thông",
+  "titleEn": "Communication & media",
+  "icon": "📰",
+  "words": [
+    { "word": "broadcast", "pos": "verb", "vi": "phát sóng", "example": "The match will be broadcast live on television.", "exampleVi": "Trận đấu sẽ được phát sóng trực tiếp trên truyền hình." },
+    { "word": "headline", "pos": "noun", "vi": "tiêu đề (báo)", "example": "The headline on the front page shocked everyone.", "exampleVi": "Tiêu đề trên trang nhất khiến mọi người sửng sốt." },
+    { "word": "journalist", "pos": "noun", "vi": "nhà báo", "example": "The journalist interviewed the mayor yesterday.", "exampleVi": "Nhà báo đã phỏng vấn thị trưởng hôm qua." },
+    { "word": "celebrity", "pos": "noun", "vi": "người nổi tiếng", "example": "The magazine is full of stories about celebrity weddings.", "exampleVi": "Tạp chí đầy những câu chuyện về đám cưới của người nổi tiếng." },
+    { "word": "media", "pos": "noun", "vi": "phương tiện truyền thông", "example": "The media pays a lot of attention to football.", "exampleVi": "Truyền thông dành rất nhiều sự chú ý cho bóng đá." },
+    { "word": "blog", "pos": "noun", "vi": "blog, nhật ký trực tuyến", "example": "She writes a blog about healthy cooking.", "exampleVi": "Cô ấy viết một blog về nấu ăn lành mạnh." },
+    { "word": "documentary", "pos": "noun", "vi": "phim tài liệu", "example": "We watched a documentary about the ocean.", "exampleVi": "Chúng tôi đã xem một bộ phim tài liệu về đại dương." },
+    { "word": "commercial", "pos": "adjective", "vi": "mang tính thương mại", "example": "The film was a big commercial success.", "exampleVi": "Bộ phim là một thành công lớn về mặt thương mại." },
+    { "word": "critic", "pos": "noun", "vi": "nhà phê bình", "example": "The critic wrote a negative review of the film.", "exampleVi": "Nhà phê bình đã viết một bài đánh giá tiêu cực về bộ phim." },
+    { "word": "tabloid", "pos": "noun", "vi": "báo lá cải", "example": "The tabloid printed a shocking story about the actor.", "exampleVi": "Tờ báo lá cải đã đăng một câu chuyện gây sốc về nam diễn viên." },
+    { "word": "gossip", "pos": "noun", "vi": "chuyện phiếm, tin đồn", "example": "She loves reading celebrity gossip online.", "exampleVi": "Cô ấy thích đọc tin đồn về người nổi tiếng trên mạng." }
+  ]
+}

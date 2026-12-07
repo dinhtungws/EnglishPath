@@ -1,0 +1,71 @@
+{
+  "slug": "present-perfect",
+  "level": "B1",
+  "order": 8,
+  "title": "Thì hiện tại hoàn thành",
+  "titleEn": "Present perfect",
+  "summary": "Thì hiện tại hoàn thành nối quá khứ với hiện tại: nói về trải nghiệm, kết quả còn lại đến bây giờ, hoặc tình huống kéo dài từ quá khứ đến nay.",
+  "sections": [
+    {
+      "heading": "Cấu trúc",
+      "body": "Cấu trúc: chủ ngữ + have / has + quá khứ phân từ (V3). Phủ định: haven't / hasn't + V3. Câu hỏi: Have / Has + chủ ngữ + V3? Động từ có quy tắc: V3 giống dạng quá khứ đơn (work → worked); động từ bất quy tắc có dạng V3 riêng cần học thuộc.",
+      "examples": [
+        { "en": "I have finished my homework.", "vi": "Tôi đã làm xong bài tập." },
+        { "en": "She hasn't visited Paris.", "vi": "Cô ấy chưa từng đến Paris." },
+        { "en": "Have you seen this film?", "vi": "Bạn đã xem bộ phim này chưa?" }
+      ],
+      "table": {
+        "headers": ["Nguyên mẫu", "Quá khứ đơn", "Quá khứ phân từ (V3)"],
+        "rows": [
+          ["go", "went", "gone"],
+          ["see", "saw", "seen"],
+          ["eat", "ate", "eaten"],
+          ["do", "did", "done"],
+          ["write", "wrote", "written"],
+          ["be", "was / were", "been"]
+        ]
+      }
+    },
+    {
+      "heading": "Các cách dùng chính",
+      "body": "(1) Trải nghiệm trong đời, không nói rõ thời điểm: ever, never, before. (2) Hành động vừa xảy ra, còn kết quả ở hiện tại: just, already, yet. (3) Tình huống bắt đầu trong quá khứ và còn kéo dài đến bây giờ, thường đi với for hoặc since.",
+      "examples": [
+        { "en": "I have never eaten sushi.", "vi": "Tôi chưa bao giờ ăn sushi." },
+        { "en": "She has already finished her report.", "vi": "Cô ấy đã hoàn thành báo cáo rồi." },
+        { "en": "We have lived here for five years.", "vi": "Chúng tôi sống ở đây được năm năm rồi." }
+      ]
+    },
+    {
+      "heading": "For và since",
+      "body": "For + khoảng thời gian (for two hours, for three years, for a long time). Since + mốc thời gian (since 2010, since Monday, since I was a child). Để hỏi về thời gian kéo dài, dùng How long + have / has + chủ ngữ + V3?",
+      "examples": [
+        { "en": "They have been married for ten years.", "vi": "Họ đã kết hôn được mười năm." },
+        { "en": "He has worked here since 2018.", "vi": "Anh ấy làm việc ở đây từ năm 2018." },
+        { "en": "How long have you known her?", "vi": "Bạn quen cô ấy được bao lâu rồi?" }
+      ]
+    },
+    {
+      "heading": "Hiện tại hoàn thành và quá khứ đơn",
+      "body": "Dùng quá khứ đơn khi có thời điểm xác định trong quá khứ (yesterday, last year, in 2019, two days ago). Dùng hiện tại hoàn thành khi không nói rõ thời điểm hoặc khi thời gian còn liên quan đến hiện tại (today, this week, so far). Lưu ý: have been to nghĩa là 'đã từng đến (và đã về)', còn have gone to nghĩa là 'đã đi (và chưa về)'.",
+      "examples": [
+        { "en": "We went to Paris in 2019.", "vi": "Chúng tôi đã đến Paris vào năm 2019." },
+        { "en": "We have been to Paris twice.", "vi": "Chúng tôi đã đến Paris hai lần." },
+        { "en": "Tom has gone to the shop. He'll be back soon.", "vi": "Tom đã ra cửa hàng rồi. Lát nữa anh ấy sẽ về." }
+      ]
+    }
+  ],
+  "tips": [
+    "Tiếng Việt dùng 'đã' cho cả quá khứ đơn lẫn hiện tại hoàn thành, nhưng tiếng Anh phải chọn: có thời điểm xác định thì dùng quá khứ đơn.",
+    "Không dùng hiện tại hoàn thành với mốc thời gian đã qua: nói I saw him yesterday (không nói I have seen him yesterday).",
+    "Với tình huống kéo dài đến nay, dùng hiện tại hoàn thành chứ không dùng hiện tại đơn: I have lived here since 2015 (không nói I live here since 2015).",
+    "Dùng for với khoảng thời gian, since với mốc thời gian: for five years, since 2020."
+  ],
+  "exercises": [
+    { "id": "pf-1", "type": "choice", "question": "I have never ___ sushi.", "options": ["eat", "ate", "eaten", "eating"], "answer": 2, "explanation": "Sau have dùng quá khứ phân từ (V3); eat → ate → eaten." },
+    { "id": "pf-2", "type": "choice", "question": "She has lived here ___ 2010.", "options": ["for", "since", "from", "in"], "answer": 1, "explanation": "2010 là một mốc thời gian nên dùng since." },
+    { "id": "pf-3", "type": "choice", "question": "They have been married ___ ten years.", "options": ["for", "since", "ago", "from"], "answer": 0, "explanation": "Ten years là khoảng thời gian nên dùng for." },
+    { "id": "pf-4", "type": "choice", "question": "She ___ already finished her homework.", "options": ["has", "have", "did", "is"], "answer": 0, "explanation": "Already đi với hiện tại hoàn thành; chủ ngữ she đi với has: has already finished." },
+    { "id": "pf-5", "type": "choice", "question": "We ___ to Paris in 2019.", "options": ["have gone", "went", "have been", "go"], "answer": 1, "explanation": "In 2019 là thời điểm xác định trong quá khứ nên dùng quá khứ đơn: went." },
+    { "id": "pf-6", "type": "choice", "question": "___ you ever been to London?", "options": ["Did", "Have", "Do", "Are"], "answer": 1, "explanation": "Hỏi về trải nghiệm trong đời dùng hiện tại hoàn thành: Have you ever been...?" }
+  ]
+}

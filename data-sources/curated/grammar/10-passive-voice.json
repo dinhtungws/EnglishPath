@@ -1,0 +1,61 @@
+{
+  "slug": "passive-voice",
+  "level": "B2",
+  "order": 10,
+  "title": "Câu bị động",
+  "titleEn": "Passive voice",
+  "summary": "Câu bị động nhấn mạnh hành động hoặc đối tượng chịu tác động, thay vì người thực hiện hành động; cấu trúc cơ bản là be + quá khứ phân từ.",
+  "sections": [
+    {
+      "heading": "Cách dùng",
+      "body": "Dùng câu bị động khi: (1) người thực hiện hành động không quan trọng, không biết hoặc đã rõ; (2) ta muốn nhấn mạnh đối tượng chịu tác động; (3) trong văn phong trang trọng, tin tức, văn bản khoa học. Khi muốn nói rõ người thực hiện, dùng by + tác nhân ở cuối câu.",
+      "examples": [
+        { "en": "English is spoken all over the world.", "vi": "Tiếng Anh được nói trên khắp thế giới." },
+        { "en": "My bike was stolen yesterday.", "vi": "Hôm qua xe đạp của tôi bị đánh cắp." },
+        { "en": "The Mona Lisa was painted by Leonardo da Vinci.", "vi": "Bức Mona Lisa được vẽ bởi Leonardo da Vinci." }
+      ]
+    },
+    {
+      "heading": "Cấu trúc ở các thì thường gặp",
+      "body": "Cấu trúc chung: chủ ngữ + dạng thích hợp của to be + quá khứ phân từ (V3). Thì của câu được thể hiện qua to be; V3 giữ nguyên. Với động từ khuyết thiếu: modal + be + V3.",
+      "examples": [
+        { "en": "These rooms are cleaned every day.", "vi": "Những căn phòng này được dọn dẹp mỗi ngày." },
+        { "en": "The house was built in 1990.", "vi": "Ngôi nhà này được xây vào năm 1990." },
+        { "en": "The report will be finished by tomorrow.", "vi": "Bản báo cáo sẽ được hoàn thành trước ngày mai." },
+        { "en": "This problem can be solved easily.", "vi": "Vấn đề này có thể được giải quyết dễ dàng." }
+      ],
+      "table": {
+        "headers": ["Thì", "Cấu trúc bị động", "Ví dụ"],
+        "rows": [
+          ["Hiện tại đơn", "am / is / are + V3", "The room is cleaned daily."],
+          ["Quá khứ đơn", "was / were + V3", "The room was cleaned yesterday."],
+          ["Hiện tại hoàn thành", "has / have been + V3", "The room has been cleaned."],
+          ["Tương lai (will)", "will be + V3", "The room will be cleaned."],
+          ["Động từ khuyết thiếu", "can / must / should be + V3", "The room must be cleaned."]
+        ]
+      }
+    },
+    {
+      "heading": "Chuyển từ câu chủ động sang bị động",
+      "body": "Các bước: (1) lấy tân ngữ của câu chủ động làm chủ ngữ của câu bị động; (2) chia to be theo thì của câu gốc và số của chủ ngữ mới; (3) thêm quá khứ phân từ của động từ chính; (4) nếu cần, chuyển chủ ngữ cũ thành tác nhân với by. Chỉ động từ có tân ngữ (ngoại động từ) mới có thể chuyển sang bị động.",
+      "examples": [
+        { "en": "Active: A thief stole my bike. → Passive: My bike was stolen (by a thief).", "vi": "Chủ động: Một tên trộm đã lấy xe của tôi. → Bị động: Xe của tôi bị lấy mất (bởi một tên trộm)." },
+        { "en": "Active: They make this car in Japan. → Passive: This car is made in Japan.", "vi": "Chủ động: Họ sản xuất chiếc xe này ở Nhật. → Bị động: Chiếc xe này được sản xuất ở Nhật." }
+      ]
+    }
+  ],
+  "tips": [
+    "Tiếng Việt thường dùng 'được' (tích cực) và 'bị' (tiêu cực), còn tiếng Anh dùng cùng một cấu trúc be + V3 cho cả hai nghĩa: The prize was given to her (được trao), My phone was stolen (bị lấy cắp).",
+    "Đừng quên động từ to be: nói The window was broken (không nói The window broken).",
+    "Nội động từ (không có tân ngữ) không dùng bị động: nói The accident happened (không nói The accident was happened).",
+    "Chỉ thêm by + tác nhân khi thông tin đó quan trọng; nếu không, bỏ đi cho câu gọn hơn."
+  ],
+  "exercises": [
+    { "id": "pv-1", "type": "choice", "question": "English ___ all over the world.", "options": ["speaks", "is spoken", "is speaking", "spoke"], "answer": 1, "explanation": "Tiếng Anh là đối tượng được nói đến (bị động hiện tại đơn): is spoken." },
+    { "id": "pv-2", "type": "choice", "question": "The house ___ in 1990.", "options": ["built", "was built", "is built", "has built"], "answer": 1, "explanation": "In 1990 là quá khứ nên dùng bị động quá khứ đơn: was built." },
+    { "id": "pv-3", "type": "choice", "question": "The report ___ by tomorrow.", "options": ["will finish", "will be finished", "will be finish", "is finishing"], "answer": 1, "explanation": "Bị động tương lai: will be + V3. Báo cáo là đối tượng được hoàn thành: will be finished." },
+    { "id": "pv-4", "type": "choice", "question": "My bike ___ yesterday.", "options": ["stole", "was stolen", "has stolen", "was stole"], "answer": 1, "explanation": "Xe đạp bị lấy cắp (bị động quá khứ đơn): was + V3 (stolen)." },
+    { "id": "pv-5", "type": "choice", "question": "The rooms ___ cleaned every day.", "options": ["are", "is", "does", "has"], "answer": 0, "explanation": "The rooms là số nhiều, bị động hiện tại đơn: are + V3." },
+    { "id": "pv-6", "type": "choice", "question": "This problem can ___ solved easily.", "options": ["be", "is", "been", "being"], "answer": 0, "explanation": "Bị động với động từ khuyết thiếu: can + be + V3." }
+  ]
+}

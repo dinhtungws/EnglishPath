@@ -1,0 +1,21 @@
+{
+  "id": "b2-04",
+  "level": "B2",
+  "title": "Sức khỏe & y học",
+  "titleEn": "Health & medicine",
+  "icon": "🩺",
+  "words": [
+    { "word": "symptom", "pos": "noun", "vi": "triệu chứng", "example": "A fever is a common symptom of the flu.", "exampleVi": "Sốt là một triệu chứng phổ biến của bệnh cúm." },
+    { "word": "infection", "pos": "noun", "vi": "sự nhiễm trùng", "example": "The doctor gave him medicine to treat the infection.", "exampleVi": "Bác sĩ cho anh ấy thuốc để điều trị nhiễm trùng." },
+    { "word": "vaccine", "pos": "noun", "vi": "vắc-xin", "example": "Scientists developed a new vaccine against the virus.", "exampleVi": "Các nhà khoa học đã phát triển một loại vắc-xin mới chống lại loại vi-rút này." },
+    { "word": "surgery", "pos": "noun", "vi": "phẫu thuật", "example": "He needs surgery on his knee.", "exampleVi": "Anh ấy cần phẫu thuật đầu gối." },
+    { "word": "addiction", "pos": "noun", "vi": "chứng nghiện, sự nghiện", "example": "Addiction to smartphones is becoming a serious problem.", "exampleVi": "Chứng nghiện điện thoại thông minh đang trở thành một vấn đề nghiêm trọng." },
+    { "word": "nutrition", "pos": "noun", "vi": "dinh dưỡng", "example": "Good nutrition is important for children.", "exampleVi": "Dinh dưỡng tốt rất quan trọng đối với trẻ em." },
+    { "word": "therapy", "pos": "noun", "vi": "liệu pháp, phép trị liệu", "example": "She is receiving therapy for her back pain.", "exampleVi": "Cô ấy đang được trị liệu cho chứng đau lưng." },
+    { "word": "prescription", "pos": "noun", "vi": "đơn thuốc", "example": "You need a prescription to buy this medicine.", "exampleVi": "Bạn cần có đơn thuốc để mua loại thuốc này." },
+    { "word": "disease", "pos": "noun", "vi": "bệnh", "example": "Heart disease is a major cause of death.", "exampleVi": "Bệnh tim là một nguyên nhân chính gây tử vong." },
+    { "word": "treatment", "pos": "noun", "vi": "sự điều trị, phương pháp điều trị", "example": "The treatment for this illness takes several months.", "exampleVi": "Việc điều trị căn bệnh này mất vài tháng." },
+    { "word": "recover", "pos": "verb", "vi": "hồi phục, bình phục", "example": "It took him six weeks to recover from the operation.", "exampleVi": "Anh ấy mất sáu tuần để hồi phục sau ca phẫu thuật." },
+    { "word": "injury", "pos": "noun", "vi": "chấn thương", "example": "The player missed the match because of an injury.", "exampleVi": "Cầu thủ đó đã bỏ lỡ trận đấu vì chấn thương." }
+  ]
+}

@@ -1,0 +1,75 @@
+import type { HeroId } from "./types";
+
+/** Hiệu ứng âm thanh tổng hợp bằng Web Audio API cho từng nhân vật & trạng thái trận đấu. */
+
+function getContext(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  const Ctor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  return Ctor ? new Ctor() : null;
+}
+
+function tone(
+  freqStart: number,
+  freqEnd: number,
+  duration: number,
+  type: OscillatorType = "triangle",
+  gain = 0.08,
+  delay = 0,
+) {
+  const ctx = getContext();
+  if (!ctx) return;
+  try {
+    const start = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const amp = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqStart, start);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), start + duration);
+    amp.gain.setValueAtTime(0.001, start);
+    amp.gain.linearRampToValueAtTime(gain, start + 0.015);
+    amp.gain.exponentialRampToValueAtTime(0.001, start + duration);
+    osc.connect(amp);
+    amp.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.02);
+    setTimeout(() => void ctx.close(), Math.round((delay + duration) * 1000) + 120);
+  } catch {
+    // Trình duyệt chặn audio khi chưa có tương tác
+  }
+}
+
+export function playSkillSfx(heroId: HeroId, isCrit: boolean): void {
+  switch (heroId) {
+    case "knight":
+      tone(580, 190, 0.16, "sawtooth", 0.07);
+      if (isCrit) tone(880, 1320, 0.18, "triangle", 0.09, 0.07);
+      break;
+    case "axe":
+      tone(190, 62, 0.24, "sawtooth", 0.1);
+      tone(120, 50, 0.2, "square", 0.06, 0.05);
+      break;
+    case "assassin":
+      tone(980, 420, 0.09, "triangle", 0.07);
+      tone(1180, 480, 0.1, "triangle", 0.08, 0.09);
+      break;
+    case "mage":
+      tone(520, 1040, 0.22, "sine", 0.08);
+      tone(780, 1560, 0.22, "triangle", 0.07, 0.09);
+      break;
+  }
+}
+
+export function playHurtSfx(): void {
+  tone(220, 88, 0.22, "sawtooth", 0.07);
+}
+
+export function playKoSfx(): void {
+  tone(260, 55, 0.45, "sawtooth", 0.1);
+  tone(180, 48, 0.4, "square", 0.07, 0.12);
+}
+
+export function playVictorySfx(): void {
+  [523, 659, 784, 1046].forEach((note, i) => tone(note, note * 1.02, 0.18, "triangle", 0.08, i * 0.1));
+}

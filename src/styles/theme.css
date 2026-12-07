@@ -1,0 +1,40 @@
+/* Biến màu theo chủ đề sáng / tối (định dạng R G B để dùng opacity của Tailwind). */
+:root {
+  --c-paper: 250 246 238;   /* #FAF6EE giấy kem */
+  --c-card: 255 255 255;    /* thẻ trắng nổi trên giấy */
+  --c-ink: 24 24 27;        /* #18181B mực đen đậm */
+  --c-muted: 82 82 91;      /* chữ phụ */
+  --c-line: 228 220 205;    /* đường kẻ ô ly */
+  --c-brand: 220 38 38;     /* đỏ nhấn */
+  --c-accent: 245 158 11;   /* vàng hổ phách (highlight tiêu đề) */
+  --c-good: 22 163 74;      /* xanh đúng / đã thuộc */
+  --c-bad: 225 29 72;       /* đỏ sai / chưa thuộc */
+}
+
+[data-theme="dark"] {
+  --c-paper: 20 22 28;
+  --c-card: 30 33 42;
+  --c-ink: 244 244 245;
+  --c-muted: 161 161 170;
+  --c-line: 45 50 64;
+  --c-brand: 248 113 113;
+  --c-accent: 251 191 36;
+  --c-good: 74 222 128;
+  --c-bad: 251 113 133;
+}
+
+/* Nền giấy kẻ ô nhẹ giống sổ tay học tập */
+.graph-paper {
+  background-color: rgb(var(--c-paper));
+  background-image:
+    linear-gradient(to right, rgb(var(--c-line) / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-line) / 0.55) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Phong cách vẽ tay (tùy chọn trong Cài đặt) */
+[data-style="sketch"] .neo-card,
+[data-style="sketch"] .neo-btn,
+[data-style="sketch"] .neo-surface {
+  border-radius: 20px 14px 18px 12px / 14px 18px 12px 20px;
+}

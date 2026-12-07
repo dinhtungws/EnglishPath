@@ -1,0 +1,21 @@
+{
+  "id": "a2-01",
+  "level": "A2",
+  "title": "Mua sắm & tiền bạc",
+  "titleEn": "Shopping & money",
+  "icon": "🛍️",
+  "words": [
+    { "word": "buy", "pos": "verb", "vi": "mua", "example": "I want to buy a new jacket.", "exampleVi": "Tôi muốn mua một chiếc áo khoác mới." },
+    { "word": "sell", "pos": "verb", "vi": "bán", "example": "They sell fresh fruit here.", "exampleVi": "Họ bán trái cây tươi ở đây." },
+    { "word": "price", "pos": "noun", "vi": "giá cả", "example": "What is the price of this bag?", "exampleVi": "Giá của chiếc túi này là bao nhiêu?" },
+    { "word": "money", "pos": "noun", "vi": "tiền", "example": "I don't have enough money.", "exampleVi": "Tôi không có đủ tiền." },
+    { "word": "cheap", "pos": "adjective", "vi": "rẻ", "example": "This restaurant is cheap and good.", "exampleVi": "Nhà hàng này vừa rẻ vừa ngon." },
+    { "word": "expensive", "pos": "adjective", "vi": "đắt", "example": "That watch is too expensive.", "exampleVi": "Chiếc đồng hồ đó đắt quá." },
+    { "word": "pay", "pos": "verb", "vi": "trả tiền, thanh toán", "example": "Can I pay by card?", "exampleVi": "Tôi trả bằng thẻ được không?" },
+    { "word": "cost", "pos": "verb", "vi": "có giá, tốn (tiền)", "example": "How much does it cost?", "exampleVi": "Cái này giá bao nhiêu?" },
+    { "word": "bag", "pos": "noun", "vi": "túi, cặp", "example": "She put the fruit in a bag.", "exampleVi": "Cô ấy bỏ trái cây vào túi." },
+    { "word": "size", "pos": "noun", "vi": "kích cỡ, cỡ", "example": "Do you have this shirt in a larger size?", "exampleVi": "Bạn có áo này cỡ lớn hơn không?" },
+    { "word": "customer", "pos": "noun", "vi": "khách hàng", "example": "The customer wants a refund.", "exampleVi": "Khách hàng muốn được hoàn tiền." },
+    { "word": "change", "pos": "noun", "vi": "tiền thừa, sự thay đổi", "example": "Keep the change.", "exampleVi": "Bạn cứ giữ lại tiền thừa." }
+  ]
+}

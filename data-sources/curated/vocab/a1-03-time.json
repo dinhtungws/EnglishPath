@@ -1,0 +1,21 @@
+{
+  "id": "a1-03",
+  "level": "A1",
+  "title": "Thời gian & ngày tháng",
+  "titleEn": "Time & dates",
+  "icon": "⏰",
+  "words": [
+    { "word": "time", "pos": "noun", "vi": "thời gian, giờ", "example": "What time is it?", "exampleVi": "Mấy giờ rồi?" },
+    { "word": "day", "pos": "noun", "vi": "ngày", "example": "Today is a beautiful day.", "exampleVi": "Hôm nay là một ngày đẹp trời." },
+    { "word": "week", "pos": "noun", "vi": "tuần", "example": "I study English three times a week.", "exampleVi": "Tôi học tiếng Anh ba lần một tuần." },
+    { "word": "month", "pos": "noun", "vi": "tháng", "example": "My birthday is next month.", "exampleVi": "Sinh nhật tôi vào tháng sau." },
+    { "word": "year", "pos": "noun", "vi": "năm", "example": "She has lived here for two years.", "exampleVi": "Cô ấy đã sống ở đây hai năm." },
+    { "word": "hour", "pos": "noun", "vi": "giờ (đồng hồ), tiếng", "example": "The film is two hours long.", "exampleVi": "Bộ phim dài hai tiếng." },
+    { "word": "minute", "pos": "noun", "vi": "phút", "example": "Wait a minute, please.", "exampleVi": "Vui lòng đợi một phút." },
+    { "word": "today", "pos": "adverb", "vi": "hôm nay", "example": "I am busy today.", "exampleVi": "Hôm nay tôi bận." },
+    { "word": "tomorrow", "pos": "adverb", "vi": "ngày mai", "example": "We will visit grandma tomorrow.", "exampleVi": "Ngày mai chúng tôi sẽ thăm bà." },
+    { "word": "yesterday", "pos": "adverb", "vi": "hôm qua", "example": "I watched a movie yesterday.", "exampleVi": "Hôm qua tôi đã xem một bộ phim." },
+    { "word": "early", "pos": "adverb", "vi": "sớm", "example": "He gets up early every day.", "exampleVi": "Anh ấy dậy sớm mỗi ngày." },
+    { "word": "late", "pos": "adverb", "vi": "muộn", "example": "Don't be late for class.", "exampleVi": "Đừng đến lớp muộn." }
+  ]
+}

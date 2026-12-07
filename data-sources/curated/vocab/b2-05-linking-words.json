@@ -1,0 +1,21 @@
+{
+  "id": "b2-05",
+  "level": "B2",
+  "title": "Từ nối trong IELTS Writing",
+  "titleEn": "Linking words for IELTS writing",
+  "icon": "🔗",
+  "words": [
+    { "word": "however", "pos": "adverb", "vi": "tuy nhiên", "example": "The plan is cheap. However, it may not be effective.", "exampleVi": "Kế hoạch này rẻ. Tuy nhiên, nó có thể không hiệu quả." },
+    { "word": "therefore", "pos": "adverb", "vi": "vì vậy, do đó", "example": "The roads were closed; therefore, we took the train.", "exampleVi": "Các con đường bị đóng; do đó, chúng tôi đi tàu." },
+    { "word": "moreover", "pos": "adverb", "vi": "hơn nữa", "example": "The course is affordable. Moreover, it is very useful.", "exampleVi": "Khóa học này có giá phải chăng. Hơn nữa, nó rất hữu ích." },
+    { "word": "furthermore", "pos": "adverb", "vi": "hơn nữa, ngoài ra", "example": "Exercise reduces stress. Furthermore, it improves sleep.", "exampleVi": "Tập thể dục giúp giảm căng thẳng. Ngoài ra, nó còn cải thiện giấc ngủ." },
+    { "word": "despite", "pos": "preposition", "vi": "mặc dù, bất chấp", "example": "Despite the rain, the match went ahead.", "exampleVi": "Mặc dù trời mưa, trận đấu vẫn diễn ra." },
+    { "word": "whereas", "pos": "conjunction", "vi": "trong khi (đối lập)", "example": "Some people prefer cities, whereas others like the countryside.", "exampleVi": "Một số người thích thành phố, trong khi những người khác thích nông thôn." },
+    { "word": "nevertheless", "pos": "adverb", "vi": "tuy nhiên, dù vậy", "example": "The task was difficult. Nevertheless, she finished it on time.", "exampleVi": "Nhiệm vụ rất khó. Dù vậy, cô ấy vẫn hoàn thành đúng hạn." },
+    { "word": "consequently", "pos": "adverb", "vi": "do đó, kết quả là", "example": "He missed the bus and consequently arrived late.", "exampleVi": "Anh ấy lỡ chuyến xe buýt và do đó đến muộn." },
+    { "word": "although", "pos": "conjunction", "vi": "mặc dù", "example": "Although it was cold, we went for a walk.", "exampleVi": "Mặc dù trời lạnh, chúng tôi vẫn đi dạo." },
+    { "word": "unless", "pos": "conjunction", "vi": "trừ khi, nếu không", "example": "You will not pass unless you study harder.", "exampleVi": "Bạn sẽ không đỗ trừ khi bạn học chăm chỉ hơn." },
+    { "word": "otherwise", "pos": "adverb", "vi": "nếu không thì", "example": "Leave now; otherwise, you will miss the train.", "exampleVi": "Hãy đi ngay bây giờ; nếu không bạn sẽ lỡ chuyến tàu." },
+    { "word": "meanwhile", "pos": "adverb", "vi": "trong khi đó", "example": "I cooked dinner. Meanwhile, my brother cleaned the house.", "exampleVi": "Tôi nấu bữa tối. Trong khi đó, em trai tôi dọn dẹp nhà." }
+  ]
+}

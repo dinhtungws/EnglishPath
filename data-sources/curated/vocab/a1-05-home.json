@@ -1,0 +1,21 @@
+{
+  "id": "a1-05",
+  "level": "A1",
+  "title": "Nhà cửa",
+  "titleEn": "Home & furniture",
+  "icon": "🏠",
+  "words": [
+    { "word": "house", "pos": "noun", "vi": "ngôi nhà", "example": "They live in a big house.", "exampleVi": "Họ sống trong một ngôi nhà lớn." },
+    { "word": "room", "pos": "noun", "vi": "phòng", "example": "My room is on the second floor.", "exampleVi": "Phòng của tôi ở tầng hai." },
+    { "word": "kitchen", "pos": "noun", "vi": "nhà bếp", "example": "Mom is cooking in the kitchen.", "exampleVi": "Mẹ đang nấu ăn trong bếp." },
+    { "word": "bedroom", "pos": "noun", "vi": "phòng ngủ", "example": "The bedroom has a large window.", "exampleVi": "Phòng ngủ có một cửa sổ lớn." },
+    { "word": "bathroom", "pos": "noun", "vi": "phòng tắm", "example": "The bathroom is next to my room.", "exampleVi": "Phòng tắm ở cạnh phòng tôi." },
+    { "word": "door", "pos": "noun", "vi": "cửa ra vào", "example": "Please close the door.", "exampleVi": "Làm ơn đóng cửa lại." },
+    { "word": "window", "pos": "noun", "vi": "cửa sổ", "example": "Open the window, it's hot.", "exampleVi": "Mở cửa sổ ra đi, nóng quá." },
+    { "word": "table", "pos": "noun", "vi": "cái bàn", "example": "The book is on the table.", "exampleVi": "Quyển sách ở trên bàn." },
+    { "word": "chair", "pos": "noun", "vi": "cái ghế", "example": "Sit on this chair.", "exampleVi": "Hãy ngồi lên chiếc ghế này." },
+    { "word": "bed", "pos": "noun", "vi": "cái giường", "example": "I go to bed at ten.", "exampleVi": "Tôi đi ngủ lúc mười giờ." },
+    { "word": "garden", "pos": "noun", "vi": "khu vườn", "example": "There are flowers in the garden.", "exampleVi": "Có hoa trong vườn." },
+    { "word": "floor", "pos": "noun", "vi": "sàn nhà, tầng", "example": "The cat is sleeping on the floor.", "exampleVi": "Con mèo đang ngủ trên sàn nhà." }
+  ]
+}

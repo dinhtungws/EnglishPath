@@ -1,0 +1,70 @@
+{
+  "slug": "reported-speech",
+  "level": "B2",
+  "order": 12,
+  "title": "Câu gián tiếp",
+  "titleEn": "Reported speech",
+  "summary": "Câu gián tiếp dùng để thuật lại lời người khác đã nói, thường lùi một thì và thay đổi đại từ, trạng từ chỉ thời gian và nơi chốn.",
+  "sections": [
+    {
+      "heading": "Lùi thì trong câu gián tiếp",
+      "body": "Khi động từ tường thuật (said, told, asked) ở quá khứ, ta thường lùi động từ trong lời nói trực tiếp về một thì trong quá khứ. Đại từ cũng đổi theo người nói (I → he / she). Từ that sau said / told có thể bỏ.",
+      "examples": [
+        { "en": "Direct: \"I am tired,\" she said. → Reported: She said (that) she was tired.", "vi": "Trực tiếp: \"Tôi mệt,\" cô ấy nói. → Gián tiếp: Cô ấy nói là cô ấy mệt." },
+        { "en": "Direct: \"We will help you,\" they said. → Reported: They said (that) they would help me.", "vi": "Trực tiếp: \"Chúng tôi sẽ giúp bạn,\" họ nói. → Gián tiếp: Họ nói là họ sẽ giúp tôi." },
+        { "en": "Direct: \"I can swim,\" he said. → Reported: He said (that) he could swim.", "vi": "Trực tiếp: \"Tôi biết bơi,\" anh ấy nói. → Gián tiếp: Anh ấy nói là anh ấy biết bơi." }
+      ],
+      "table": {
+        "headers": ["Lời nói trực tiếp", "Câu gián tiếp"],
+        "rows": [
+          ["hiện tại đơn (I work)", "quá khứ đơn (he worked)"],
+          ["hiện tại tiếp diễn (I am working)", "quá khứ tiếp diễn (he was working)"],
+          ["quá khứ đơn (I worked)", "quá khứ hoàn thành (he had worked)"],
+          ["hiện tại hoàn thành (I have worked)", "quá khứ hoàn thành (he had worked)"],
+          ["will", "would"],
+          ["can", "could"],
+          ["must", "had to"]
+        ]
+      }
+    },
+    {
+      "heading": "Đổi trạng từ chỉ thời gian và nơi chốn",
+      "body": "Khi lời thuật lại diễn ra ở thời điểm khác, các từ chỉ thời gian và nơi chốn thường thay đổi: now → then; today → that day; yesterday → the day before; tomorrow → the next day (the following day); last week → the week before; here → there; this → that.",
+      "examples": [
+        { "en": "Direct: \"I bought a car yesterday.\" → Reported: He said he had bought a car the day before.", "vi": "Trực tiếp: \"Hôm qua tôi đã mua một chiếc xe.\" → Gián tiếp: Anh ấy nói là hôm trước anh ấy đã mua một chiếc xe." },
+        { "en": "Direct: \"I'll call you tomorrow.\" → Reported: She said she would call me the next day.", "vi": "Trực tiếp: \"Ngày mai tôi sẽ gọi cho bạn.\" → Gián tiếp: Cô ấy nói là hôm sau cô ấy sẽ gọi cho tôi." }
+      ]
+    },
+    {
+      "heading": "Câu hỏi và câu mệnh lệnh",
+      "body": "Câu hỏi Yes/No dùng asked + if / whether; câu hỏi có từ để hỏi dùng asked + từ để hỏi. Trong cả hai trường hợp, trật tự từ trở về câu khẳng định (chủ ngữ + động từ), không đảo, không dùng do / does / did. Câu mệnh lệnh, yêu cầu: told / asked + người + (not) to + động từ nguyên mẫu.",
+      "examples": [
+        { "en": "Direct: \"Do you like coffee?\" → Reported: He asked me if I liked coffee.", "vi": "Trực tiếp: \"Bạn có thích cà phê không?\" → Gián tiếp: Anh ấy hỏi tôi có thích cà phê không." },
+        { "en": "Direct: \"Where do you live?\" → Reported: She asked me where I lived.", "vi": "Trực tiếp: \"Bạn sống ở đâu?\" → Gián tiếp: Cô ấy hỏi tôi sống ở đâu." },
+        { "en": "Direct: \"Open the door,\" the teacher said. → Reported: The teacher told us to open the door.", "vi": "Trực tiếp: \"Hãy mở cửa ra,\" cô giáo nói. → Gián tiếp: Cô giáo bảo chúng tôi mở cửa." }
+      ]
+    },
+    {
+      "heading": "Say và tell",
+      "body": "Say không cần tân ngữ chỉ người nghe (He said that...); nếu có người nghe thì phải dùng say to (He said to me that...). Tell luôn cần tân ngữ chỉ người nghe (He told me that...).",
+      "examples": [
+        { "en": "He said that he was busy.", "vi": "Anh ấy nói là anh ấy bận." },
+        { "en": "He told me that he was busy.", "vi": "Anh ấy bảo tôi là anh ấy bận." }
+      ]
+    }
+  ],
+  "tips": [
+    "Tiếng Việt không lùi thì khi thuật lại lời người khác (Cô ấy nói cô ấy mệt), nhưng tiếng Anh thường lùi thì: She said she was tired.",
+    "Trong câu hỏi gián tiếp, không đảo trật tự và không dùng do / does / did: nói She asked where I lived (không nói She asked where did I live).",
+    "Phân biệt say và tell: nói He told me that... hoặc He said that... (không nói He said me that...).",
+    "Dùng asked if / whether cho câu hỏi Yes/No (không nói asked that): He asked if I liked coffee."
+  ],
+  "exercises": [
+    { "id": "rs-1", "type": "choice", "question": "Direct: \"I am tired.\" → She said that she ___ tired.", "options": ["was", "am", "be", "were"], "answer": 0, "explanation": "Lùi thì: am → was; đại từ I đổi thành she nên dùng was." },
+    { "id": "rs-2", "type": "choice", "question": "He ___ me that he was busy.", "options": ["said", "told", "spoke", "talked"], "answer": 1, "explanation": "Tell đi với tân ngữ chỉ người nghe (told me that...); say không đi trực tiếp với me." },
+    { "id": "rs-3", "type": "choice", "question": "Direct: \"I bought a car yesterday.\" → He said that he had bought a car ___.", "options": ["yesterday", "the day before", "tomorrow", "the next day"], "answer": 1, "explanation": "Khi chuyển sang câu gián tiếp, yesterday đổi thành the day before." },
+    { "id": "rs-4", "type": "choice", "question": "Direct: \"Where do you live?\" → She asked me where ___.", "options": ["I lived", "did I live", "I do live", "do I live"], "answer": 0, "explanation": "Câu hỏi gián tiếp có trật tự khẳng định, không dùng trợ động từ, và lùi thì: where I lived." },
+    { "id": "rs-5", "type": "choice", "question": "Direct: \"Do you like coffee?\" → He asked me ___ I liked coffee.", "options": ["if", "that", "what", "do"], "answer": 0, "explanation": "Câu hỏi Yes/No khi thuật lại dùng if hoặc whether: asked me if I liked coffee." },
+    { "id": "rs-6", "type": "choice", "question": "Direct: \"Open the door,\" the teacher said to us. → The teacher told us ___ the door.", "options": ["to open", "open", "opened", "that open"], "answer": 0, "explanation": "Câu mệnh lệnh khi thuật lại dùng told + người + to + động từ nguyên mẫu: told us to open." }
+  ]
+}

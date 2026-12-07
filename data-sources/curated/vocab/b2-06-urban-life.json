@@ -1,0 +1,21 @@
+{
+  "id": "b2-06",
+  "level": "B2",
+  "title": "Đời sống đô thị & giao thông",
+  "titleEn": "Urban life & transport",
+  "icon": "🏙️",
+  "words": [
+    { "word": "urban", "pos": "adjective", "vi": "thuộc đô thị, thành thị", "example": "Urban areas are often more crowded than rural ones.", "exampleVi": "Các khu vực đô thị thường đông đúc hơn các vùng nông thôn." },
+    { "word": "rural", "pos": "adjective", "vi": "thuộc nông thôn", "example": "Life in rural areas is usually quieter.", "exampleVi": "Cuộc sống ở các vùng nông thôn thường yên tĩnh hơn." },
+    { "word": "infrastructure", "pos": "noun", "vi": "cơ sở hạ tầng", "example": "The city needs to invest in better infrastructure.", "exampleVi": "Thành phố cần đầu tư vào cơ sở hạ tầng tốt hơn." },
+    { "word": "congestion", "pos": "noun", "vi": "sự tắc nghẽn (giao thông)", "example": "Traffic congestion is a serious problem in big cities.", "exampleVi": "Tắc nghẽn giao thông là một vấn đề nghiêm trọng ở các thành phố lớn." },
+    { "word": "commute", "pos": "verb", "vi": "đi lại hằng ngày (đến nơi làm việc)", "example": "I commute to work by train every day.", "exampleVi": "Hằng ngày tôi đi làm bằng tàu hỏa." },
+    { "word": "pedestrian", "pos": "noun", "vi": "người đi bộ", "example": "Every pedestrian should use the crossing.", "exampleVi": "Mọi người đi bộ đều nên đi qua vạch sang đường." },
+    { "word": "suburb", "pos": "noun", "vi": "vùng ngoại ô", "example": "They live in a quiet suburb of London.", "exampleVi": "Họ sống ở một vùng ngoại ô yên tĩnh của Luân Đôn." },
+    { "word": "housing", "pos": "noun", "vi": "nhà ở", "example": "Housing is very expensive in the city centre.", "exampleVi": "Nhà ở rất đắt ở trung tâm thành phố." },
+    { "word": "neighbourhood", "pos": "noun", "vi": "khu phố, vùng lân cận", "example": "It is a friendly neighbourhood with many small shops.", "exampleVi": "Đó là một khu phố thân thiện với nhiều cửa hàng nhỏ." },
+    { "word": "facility", "pos": "noun", "vi": "cơ sở vật chất, tiện nghi", "example": "The hospital is a modern medical facility.", "exampleVi": "Bệnh viện là một cơ sở y tế hiện đại." },
+    { "word": "residential", "pos": "adjective", "vi": "thuộc khu dân cư", "example": "This is a quiet residential area.", "exampleVi": "Đây là một khu dân cư yên tĩnh." },
+    { "word": "vehicle", "pos": "noun", "vi": "phương tiện giao thông, xe cộ", "example": "No vehicle is allowed in the city centre on Sundays.", "exampleVi": "Không phương tiện nào được phép vào trung tâm thành phố vào Chủ nhật." }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "b1-06",
+  "level": "B1",
+  "title": "Du lịch nâng cao",
+  "titleEn": "Travel & tourism",
+  "icon": "🧳",
+  "words": [
+    { "word": "accommodation", "pos": "noun", "vi": "chỗ ở", "example": "The price includes accommodation and breakfast.", "exampleVi": "Giá đã bao gồm chỗ ở và bữa sáng." },
+    { "word": "destination", "pos": "noun", "vi": "điểm đến", "example": "Da Nang is a popular holiday destination.", "exampleVi": "Đà Nẵng là một điểm đến du lịch nổi tiếng." },
+    { "word": "souvenir", "pos": "noun", "vi": "quà lưu niệm", "example": "I bought a small souvenir for my mother.", "exampleVi": "Tôi đã mua một món quà lưu niệm nhỏ cho mẹ." },
+    { "word": "resort", "pos": "noun", "vi": "khu nghỉ dưỡng", "example": "We stayed at a beach resort for a week.", "exampleVi": "Chúng tôi ở một khu nghỉ dưỡng ven biển trong một tuần." },
+    { "word": "excursion", "pos": "noun", "vi": "chuyến tham quan ngắn", "example": "We went on an excursion to the old castle.", "exampleVi": "Chúng tôi đã đi một chuyến tham quan lâu đài cổ." },
+    { "word": "currency", "pos": "noun", "vi": "tiền tệ, đơn vị tiền", "example": "You can change your money into the local currency at the airport.", "exampleVi": "Bạn có thể đổi tiền sang đơn vị tiền địa phương ở sân bay." },
+    { "word": "brochure", "pos": "noun", "vi": "tờ rơi, sách giới thiệu", "example": "The hotel sent us a brochure with photos of the rooms.", "exampleVi": "Khách sạn đã gửi cho chúng tôi một tờ giới thiệu có ảnh các phòng." },
+    { "word": "visa", "pos": "noun", "vi": "thị thực, visa", "example": "You need a visa to visit that country.", "exampleVi": "Bạn cần có thị thực để đến thăm đất nước đó." },
+    { "word": "hostel", "pos": "noun", "vi": "nhà trọ, ký túc xá du lịch", "example": "We stayed in a cheap youth hostel in Prague.", "exampleVi": "Chúng tôi ở một nhà nghỉ thanh niên giá rẻ ở Praha." },
+    { "word": "departure", "pos": "noun", "vi": "sự khởi hành, chuyến đi", "example": "The departure of the flight was delayed by two hours.", "exampleVi": "Giờ khởi hành của chuyến bay bị hoãn hai tiếng." },
+    { "word": "cruise", "pos": "noun", "vi": "chuyến du ngoạn bằng tàu", "example": "They went on a cruise around the Mediterranean.", "exampleVi": "Họ đã đi một chuyến du thuyền quanh Địa Trung Hải." },
+    { "word": "tourism", "pos": "noun", "vi": "ngành du lịch", "example": "Tourism is an important part of the local economy.", "exampleVi": "Du lịch là một phần quan trọng của nền kinh tế địa phương." }
+  ]
+}

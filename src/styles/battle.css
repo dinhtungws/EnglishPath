@@ -1,0 +1,241 @@
+/* ===== Hoạt ảnh xương (Skeletal 2D SVG) cho nhân vật Chibi ===== */
+
+@keyframes chibi-breathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.025); }
+}
+
+@keyframes chibi-head-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-1.5deg); }
+}
+
+@keyframes chibi-cape-idle {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  50% { transform: skewX(6deg) rotate(4deg); }
+}
+
+@keyframes chibi-cape-dash {
+  0%, 100% { transform: skewX(24deg) rotate(18deg) scaleX(1.18); }
+  50% { transform: skewX(30deg) rotate(22deg) scaleX(1.25); }
+}
+
+@keyframes chibi-arm-idle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+/* Chạy lao tới (dash) */
+@keyframes chibi-leg-run-a {
+  0%, 100% { transform: rotate(28deg); }
+  50% { transform: rotate(-28deg); }
+}
+@keyframes chibi-leg-run-b {
+  0%, 100% { transform: rotate(-28deg); }
+  50% { transform: rotate(28deg); }
+}
+
+/* Chém vũ khí (Kỵ sĩ & Chiến binh rìu: giơ cao bổ mạnh xuống) */
+@keyframes chibi-swing-heavy {
+  0% { transform: rotate(-10deg); }
+  26% { transform: rotate(-118deg) translateY(-4px); }
+  52% { transform: rotate(62deg) translateX(6px); }
+  78% { transform: rotate(48deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Đâm/chém chớp nhoáng (Sát thủ: song kích liên hoàn) */
+@keyframes chibi-swing-swift {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-75deg); }
+  42% { transform: rotate(55deg) translateX(8px); }
+  62% { transform: rotate(-52deg); }
+  82% { transform: rotate(48deg) translateX(6px); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Nâng trượng niệm phép (Pháp sư) */
+@keyframes chibi-cast-staff {
+  0% { transform: rotate(0deg) translateY(0px); }
+  30% { transform: rotate(-55deg) translateY(-10px); }
+  65% { transform: rotate(-38deg) translateY(-12px); }
+  100% { transform: rotate(0deg) translateY(0px); }
+}
+
+/* Thân nghiêng theo đòn đánh */
+@keyframes chibi-body-attack {
+  0% { transform: rotate(0deg) translateX(0px); }
+  25% { transform: rotate(-10deg) translateX(-4px); }
+  52% { transform: rotate(16deg) translateX(8px); }
+  100% { transform: rotate(0deg) translateX(0px); }
+}
+
+/* Trúng đòn giật lùi + chớp trắng */
+@keyframes chibi-hurt {
+  0%, 100% { transform: translateX(0) rotate(0deg); filter: brightness(1); }
+  20% { transform: translateX(-10px) rotate(-14deg); filter: brightness(2.1) contrast(1.1); }
+  45% { transform: translateX(6px) rotate(-6deg); filter: brightness(1.4) hue-rotate(-25deg); }
+  70% { transform: translateX(-5px) rotate(-8deg); filter: brightness(1.6); }
+}
+
+/* Hạ gục (K.O.): ngã ngửa nằm bẹp xuống đất */
+@keyframes chibi-ko-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(-18px, -16px) rotate(-42deg); }
+  75% { transform: translate(-28px, 14px) rotate(-86deg); }
+  90% { transform: translate(-30px, 10px) rotate(-82deg); }
+  100% { transform: translate(-30px, 14px) rotate(-88deg); }
+}
+
+/* Nhảy ăn mừng chiến thắng */
+@keyframes chibi-victory {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-16px) scale(1.04); }
+  65% { transform: translateY(0px) scale(0.97); }
+}
+
+/* ===== Hiệu ứng Skill VFX động ===== */
+
+/* Nhát chém vầng trăng rộng (kiểu trong video mẫu) */
+@keyframes vfx-crescent-sweep {
+  0% { stroke-dashoffset: 420; opacity: 0; transform: scale(0.75) rotate(-18deg); }
+  20% { opacity: 1; }
+  55% { stroke-dashoffset: 0; opacity: 1; transform: scale(1.06) rotate(4deg); }
+  100% { stroke-dashoffset: -120; opacity: 0; transform: scale(1.14) rotate(10deg); }
+}
+
+/* Sóng chém rìu lửa + vỡ đất */
+@keyframes vfx-axe-cleave {
+  0% { opacity: 0; transform: scale(0.4) translateY(-28px); }
+  28% { opacity: 1; transform: scale(1.08) translateY(0px); }
+  72% { opacity: 1; transform: scale(1.18) translateY(2px); }
+  100% { opacity: 0; transform: scale(1.28) translateY(6px); }
+}
+
+/* Song trảm X của Sát thủ */
+@keyframes vfx-x-slash-1 {
+  0% { stroke-dashoffset: 260; opacity: 0; }
+  25% { opacity: 1; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -80; opacity: 0; }
+}
+
+/* Vòng phép & tia tinh thể của Pháp sư */
+@keyframes vfx-magic-ring {
+  0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  25% { opacity: 1; transform: scale(1) rotate(60deg); }
+  80% { opacity: 0.95; transform: scale(1.08) rotate(180deg); }
+  100% { opacity: 0; transform: scale(1.25) rotate(240deg); }
+}
+
+@keyframes vfx-magic-bolts {
+  0% { opacity: 0; transform: translate(-80px, -60px) scale(0.5); }
+  35% { opacity: 1; transform: translate(0px, 0px) scale(1.1); }
+  75% { opacity: 1; transform: translate(12px, 10px) scale(1.2); }
+  100% { opacity: 0; transform: translate(18px, 14px) scale(1.35); }
+}
+
+/* Khói bụi khi lao lên & tia lửa khi va chạm */
+@keyframes vfx-dust-puff {
+  0% { opacity: 0.9; transform: scale(0.4) translateX(0); }
+  100% { opacity: 0; transform: scale(1.6) translateX(-28px); }
+}
+
+@keyframes vfx-spark-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  30% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes vfx-debris-scatter {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(var(--dx, 24px), var(--dy, -24px)) scale(0.4); }
+}
+
+/* Rung màn hình khi đòn mạnh */
+@keyframes arena-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(6px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+
+/* Chữ bay lên (Combo / K.O. / Đếm ngược) */
+@keyframes battle-pop-in {
+  0% { transform: scale(0.4) translateY(10px); opacity: 0; }
+  60% { transform: scale(1.15) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes battle-float-dmg {
+  0% { transform: translate(-50%, 4px) scale(0.7); opacity: 0; }
+  22% { transform: translate(-50%, -14px) scale(1.15); opacity: 1; }
+  80% { transform: translate(-50%, -40px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -56px) scale(0.95); opacity: 0; }
+}
+
+/* ===== Môi trường Map động ===== */
+@keyframes map-petal-drift {
+  0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(72px, 88px) rotate(240deg); opacity: 0; }
+}
+
+@keyframes map-cloud-drift {
+  0% { transform: translateX(-30px); }
+  50% { transform: translateX(30px); }
+  100% { transform: translateX(-30px); }
+}
+
+@keyframes map-water-glint {
+  0%, 100% { opacity: 0.35; transform: translateX(0px); }
+  50% { opacity: 0.9; transform: translateX(10px); }
+}
+
+@keyframes map-lantern-bob {
+  0%, 100% { transform: translateY(0px); opacity: 0.9; }
+  50% { transform: translateY(-9px); opacity: 1; }
+}
+
+@keyframes map-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lớp tiện ích gắn animation */
+.chibi-breathe { animation: chibi-breathe 2.1s ease-in-out infinite; transform-origin: 60px 96px; }
+.chibi-head-bob { animation: chibi-head-bob 2.1s ease-in-out infinite; transform-origin: 60px 48px; }
+.chibi-cape-idle { animation: chibi-cape-idle 2.4s ease-in-out infinite; transform-origin: 48px 56px; }
+.chibi-cape-dash { animation: chibi-cape-dash 0.32s ease-in-out infinite; transform-origin: 48px 56px; }
+.chibi-arm-idle { animation: chibi-arm-idle 2.1s ease-in-out infinite; transform-origin: 69px 74px; }
+.chibi-leg-run-a { animation: chibi-leg-run-a 0.24s ease-in-out infinite; transform-origin: 54px 86px; }
+.chibi-leg-run-b { animation: chibi-leg-run-b 0.24s ease-in-out infinite; transform-origin: 65px 86px; }
+.chibi-swing-heavy { animation: chibi-swing-heavy 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 69px 74px; }
+.chibi-swing-swift { animation: chibi-swing-swift 0.48s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 69px 74px; }
+.chibi-cast-staff { animation: chibi-cast-staff 0.56s ease-out; transform-origin: 69px 74px; }
+.chibi-body-attack { animation: chibi-body-attack 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 60px 96px; }
+.chibi-hurt { animation: chibi-hurt 0.46s ease-in-out; transform-origin: 60px 96px; }
+.chibi-ko { animation: chibi-ko-fall 0.65s cubic-bezier(0.2, 0.85, 0.3, 1) forwards; transform-origin: 60px 96px; }
+.chibi-victory { animation: chibi-victory 0.8s ease-in-out infinite; transform-origin: 60px 96px; }
+
+.vfx-crescent { stroke-dasharray: 420; animation: vfx-crescent-sweep 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: center; }
+.vfx-axe-cleave { animation: vfx-axe-cleave 0.68s ease-out forwards; transform-origin: center; }
+.vfx-x-1 { stroke-dasharray: 260; animation: vfx-x-slash-1 0.44s ease-out forwards; }
+.vfx-x-2 { stroke-dasharray: 260; animation: vfx-x-slash-1 0.44s ease-out 0.1s forwards; opacity: 0; }
+.vfx-magic-ring { animation: vfx-magic-ring 0.66s ease-out forwards; transform-origin: center; }
+.vfx-magic-bolts { animation: vfx-magic-bolts 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.vfx-dust { animation: vfx-dust-puff 0.45s ease-out forwards; transform-origin: center; }
+.vfx-spark { animation: vfx-spark-pop 0.42s ease-out forwards; transform-origin: center; }
+.vfx-debris { animation: vfx-debris-scatter 0.65s ease-out forwards; }
+
+.anim-arena-shake { animation: arena-shake 0.36s ease-in-out; }
+.anim-battle-pop { animation: battle-pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-battle-float { animation: battle-float-dmg 0.85s ease-out forwards; }
+
+.map-petal { animation: map-petal-drift 5.5s linear infinite; }
+.map-cloud { animation: map-cloud-drift 18s ease-in-out infinite; }
+.map-glint { animation: map-water-glint 3.2s ease-in-out infinite; }
+.map-lantern { animation: map-lantern-bob 3.6s ease-in-out infinite; }
+.map-orbit { animation: map-orbit-slow 24s linear infinite; transform-origin: center; }

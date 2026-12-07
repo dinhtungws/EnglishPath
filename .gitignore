@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.tools/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env
+.env.local
+.env.*.local
+
+# dữ liệu người dùng (JSON DB cục bộ)
+storage/
+
+# dữ liệu thô tải về (có thể tải lại bằng scripts/download_sources.py)
+data-sources/nltk_data/
+data-sources/raw/cmudict.dict
+
+# python
+__pycache__/
+*.pyc
+
+# os
+.DS_Store
+Thumbs.db

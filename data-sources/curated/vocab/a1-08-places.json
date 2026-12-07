@@ -1,0 +1,21 @@
+{
+  "id": "a1-08",
+  "level": "A1",
+  "title": "Địa điểm & chỉ đường",
+  "titleEn": "Places & directions",
+  "icon": "📍",
+  "words": [
+    { "word": "school", "pos": "noun", "vi": "trường học", "example": "The school is near my house.", "exampleVi": "Trường học ở gần nhà tôi." },
+    { "word": "shop", "pos": "noun", "vi": "cửa hàng", "example": "There is a shop on the corner.", "exampleVi": "Có một cửa hàng ở góc đường." },
+    { "word": "park", "pos": "noun", "vi": "công viên", "example": "We walk in the park on Sundays.", "exampleVi": "Chúng tôi đi dạo trong công viên vào Chủ nhật." },
+    { "word": "hospital", "pos": "noun", "vi": "bệnh viện", "example": "My aunt works at the hospital.", "exampleVi": "Dì tôi làm việc ở bệnh viện." },
+    { "word": "station", "pos": "noun", "vi": "nhà ga, trạm", "example": "The train station is far from here.", "exampleVi": "Nhà ga xe lửa cách đây xa." },
+    { "word": "street", "pos": "noun", "vi": "đường phố", "example": "I live on Nguyen Hue Street.", "exampleVi": "Tôi sống trên phố Nguyễn Huệ." },
+    { "word": "city", "pos": "noun", "vi": "thành phố", "example": "Ho Chi Minh City is very busy.", "exampleVi": "Thành phố Hồ Chí Minh rất nhộn nhịp." },
+    { "word": "bank", "pos": "noun", "vi": "ngân hàng", "example": "The bank opens at eight.", "exampleVi": "Ngân hàng mở cửa lúc tám giờ." },
+    { "word": "left", "pos": "adverb", "vi": "bên trái", "example": "Turn left at the corner.", "exampleVi": "Rẽ trái ở góc đường." },
+    { "word": "right", "pos": "adverb", "vi": "bên phải", "example": "Turn right and go straight.", "exampleVi": "Rẽ phải rồi đi thẳng." },
+    { "word": "near", "pos": "preposition", "vi": "gần", "example": "Is there a bank near here?", "exampleVi": "Gần đây có ngân hàng nào không?" },
+    { "word": "far", "pos": "adverb", "vi": "xa", "example": "My office is not far from here.", "exampleVi": "Văn phòng của tôi không xa đây." }
+  ]
+}

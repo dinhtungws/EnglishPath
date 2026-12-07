@@ -1,0 +1,21 @@
+{
+  "id": "a1-04",
+  "level": "A1",
+  "title": "Đồ ăn & thức uống",
+  "titleEn": "Food & drink",
+  "icon": "🍎",
+  "words": [
+    { "word": "bread", "pos": "noun", "vi": "bánh mì", "example": "I eat bread for breakfast.", "exampleVi": "Tôi ăn bánh mì vào bữa sáng." },
+    { "word": "rice", "pos": "noun", "vi": "cơm, gạo", "example": "We eat rice every day.", "exampleVi": "Chúng tôi ăn cơm mỗi ngày." },
+    { "word": "egg", "pos": "noun", "vi": "trứng", "example": "She boiled two eggs.", "exampleVi": "Cô ấy luộc hai quả trứng." },
+    { "word": "milk", "pos": "noun", "vi": "sữa", "example": "Children need milk to grow.", "exampleVi": "Trẻ em cần sữa để lớn lên." },
+    { "word": "water", "pos": "noun", "vi": "nước", "example": "Can I have a glass of water?", "exampleVi": "Cho tôi một ly nước được không?" },
+    { "word": "coffee", "pos": "noun", "vi": "cà phê", "example": "He drinks coffee in the morning.", "exampleVi": "Anh ấy uống cà phê vào buổi sáng." },
+    { "word": "tea", "pos": "noun", "vi": "trà", "example": "Would you like some tea?", "exampleVi": "Bạn có muốn uống chút trà không?" },
+    { "word": "apple", "pos": "noun", "vi": "quả táo", "example": "An apple a day keeps the doctor away.", "exampleVi": "Mỗi ngày một quả táo giúp bạn tránh xa bác sĩ." },
+    { "word": "fish", "pos": "noun", "vi": "cá", "example": "My father likes fresh fish.", "exampleVi": "Bố tôi thích cá tươi." },
+    { "word": "meat", "pos": "noun", "vi": "thịt", "example": "She doesn't eat meat.", "exampleVi": "Cô ấy không ăn thịt." },
+    { "word": "chicken", "pos": "noun", "vi": "thịt gà, con gà", "example": "We had chicken for dinner.", "exampleVi": "Chúng tôi ăn thịt gà vào bữa tối." },
+    { "word": "vegetable", "pos": "noun", "vi": "rau củ", "example": "Eat more vegetables.", "exampleVi": "Hãy ăn nhiều rau củ hơn." }
+  ]
+}

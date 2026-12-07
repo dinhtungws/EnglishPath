@@ -1,0 +1,21 @@
+{
+  "id": "a2-04",
+  "level": "A2",
+  "title": "Thời tiết & mùa",
+  "titleEn": "Weather & seasons",
+  "icon": "⛅",
+  "words": [
+    { "word": "weather", "pos": "noun", "vi": "thời tiết", "example": "The weather is nice today.", "exampleVi": "Hôm nay thời tiết đẹp." },
+    { "word": "sunny", "pos": "adjective", "vi": "có nắng", "example": "It is a sunny day.", "exampleVi": "Hôm nay là một ngày nắng." },
+    { "word": "rainy", "pos": "adjective", "vi": "có mưa", "example": "It was a rainy afternoon.", "exampleVi": "Đó là một buổi chiều mưa." },
+    { "word": "cloudy", "pos": "adjective", "vi": "nhiều mây", "example": "The sky is cloudy.", "exampleVi": "Bầu trời nhiều mây." },
+    { "word": "windy", "pos": "adjective", "vi": "có gió", "example": "It's very windy outside.", "exampleVi": "Bên ngoài gió rất lớn." },
+    { "word": "snow", "pos": "noun", "vi": "tuyết", "example": "There is a lot of snow in winter.", "exampleVi": "Mùa đông có rất nhiều tuyết." },
+    { "word": "cold", "pos": "adjective", "vi": "lạnh", "example": "It's cold, put on your coat.", "exampleVi": "Trời lạnh, hãy mặc áo khoác vào." },
+    { "word": "hot", "pos": "adjective", "vi": "nóng", "example": "Summer in Vietnam is very hot.", "exampleVi": "Mùa hè ở Việt Nam rất nóng." },
+    { "word": "warm", "pos": "adjective", "vi": "ấm áp", "example": "It is warm in spring.", "exampleVi": "Mùa xuân trời ấm áp." },
+    { "word": "temperature", "pos": "noun", "vi": "nhiệt độ", "example": "The temperature is thirty degrees.", "exampleVi": "Nhiệt độ là ba mươi độ." },
+    { "word": "season", "pos": "noun", "vi": "mùa", "example": "Autumn is my favourite season.", "exampleVi": "Mùa thu là mùa yêu thích của tôi." },
+    { "word": "storm", "pos": "noun", "vi": "cơn bão, giông bão", "example": "A big storm is coming.", "exampleVi": "Một cơn bão lớn đang đến." }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "a1-02",
+  "level": "A1",
+  "title": "Gia đình",
+  "titleEn": "Family",
+  "icon": "👨‍👩‍👧",
+  "words": [
+    { "word": "family", "pos": "noun", "vi": "gia đình", "example": "I have a small family.", "exampleVi": "Tôi có một gia đình nhỏ." },
+    { "word": "mother", "pos": "noun", "vi": "mẹ", "example": "My mother is a teacher.", "exampleVi": "Mẹ tôi là giáo viên." },
+    { "word": "father", "pos": "noun", "vi": "bố, cha", "example": "My father works in a bank.", "exampleVi": "Bố tôi làm việc ở ngân hàng." },
+    { "word": "brother", "pos": "noun", "vi": "anh/em trai", "example": "I have one older brother.", "exampleVi": "Tôi có một anh trai." },
+    { "word": "sister", "pos": "noun", "vi": "chị/em gái", "example": "My sister lives in Hanoi.", "exampleVi": "Chị gái tôi sống ở Hà Nội." },
+    { "word": "son", "pos": "noun", "vi": "con trai", "example": "They have a son and a daughter.", "exampleVi": "Họ có một con trai và một con gái." },
+    { "word": "daughter", "pos": "noun", "vi": "con gái", "example": "Her daughter is five years old.", "exampleVi": "Con gái cô ấy năm tuổi." },
+    { "word": "parent", "pos": "noun", "vi": "cha mẹ (một trong hai người)", "example": "My parents are very kind.", "exampleVi": "Cha mẹ tôi rất tốt bụng." },
+    { "word": "husband", "pos": "noun", "vi": "chồng", "example": "Her husband is a doctor.", "exampleVi": "Chồng cô ấy là bác sĩ." },
+    { "word": "wife", "pos": "noun", "vi": "vợ", "example": "His wife cooks very well.", "exampleVi": "Vợ anh ấy nấu ăn rất giỏi." },
+    { "word": "baby", "pos": "noun", "vi": "em bé", "example": "The baby is sleeping.", "exampleVi": "Em bé đang ngủ." },
+    { "word": "grandmother", "pos": "noun", "vi": "bà (nội/ngoại)", "example": "My grandmother tells great stories.", "exampleVi": "Bà tôi kể những câu chuyện rất hay." }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "a2-05",
+  "level": "A2",
+  "title": "Sở thích & thời gian rảnh",
+  "titleEn": "Hobbies & free time",
+  "icon": "🎸",
+  "words": [
+    { "word": "hobby", "pos": "noun", "vi": "sở thích", "example": "My hobby is photography.", "exampleVi": "Sở thích của tôi là chụp ảnh." },
+    { "word": "music", "pos": "noun", "vi": "âm nhạc", "example": "I listen to music every day.", "exampleVi": "Tôi nghe nhạc mỗi ngày." },
+    { "word": "movie", "pos": "noun", "vi": "bộ phim", "example": "Let's watch a movie tonight.", "exampleVi": "Tối nay mình xem phim nhé." },
+    { "word": "sport", "pos": "noun", "vi": "môn thể thao", "example": "Football is a popular sport.", "exampleVi": "Bóng đá là môn thể thao phổ biến." },
+    { "word": "game", "pos": "noun", "vi": "trò chơi, trận đấu", "example": "We played a game of chess.", "exampleVi": "Chúng tôi đã chơi một ván cờ." },
+    { "word": "photo", "pos": "noun", "vi": "bức ảnh", "example": "She took a photo of the sunset.", "exampleVi": "Cô ấy chụp một bức ảnh hoàng hôn." },
+    { "word": "swim", "pos": "verb", "vi": "bơi", "example": "Can you swim?", "exampleVi": "Bạn biết bơi không?" },
+    { "word": "dance", "pos": "verb", "vi": "nhảy, khiêu vũ", "example": "They dance at parties.", "exampleVi": "Họ nhảy trong các buổi tiệc." },
+    { "word": "sing", "pos": "verb", "vi": "hát", "example": "She sings beautifully.", "exampleVi": "Cô ấy hát rất hay." },
+    { "word": "paint", "pos": "verb", "vi": "vẽ (bằng màu), sơn", "example": "He likes to paint landscapes.", "exampleVi": "Anh ấy thích vẽ phong cảnh." },
+    { "word": "collect", "pos": "verb", "vi": "sưu tầm, thu thập", "example": "My brother collects stamps.", "exampleVi": "Anh trai tôi sưu tầm tem." },
+    { "word": "cook", "pos": "verb", "vi": "nấu ăn", "example": "I love to cook for my family.", "exampleVi": "Tôi thích nấu ăn cho gia đình." }
+  ]
+}

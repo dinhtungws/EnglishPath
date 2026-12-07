@@ -1,0 +1,20 @@
+{
+  "id": "b2-02",
+  "level": "B2",
+  "title": "Khoa học & công nghệ",
+  "titleEn": "Science & technology",
+  "icon": "🔬",
+  "words": [
+    { "word": "experiment", "pos": "noun", "vi": "thí nghiệm", "example": "The students carried out an experiment in the laboratory.", "exampleVi": "Các sinh viên đã tiến hành một thí nghiệm trong phòng thí nghiệm." },
+    { "word": "device", "pos": "noun", "vi": "thiết bị", "example": "This small device can measure your heart rate.", "exampleVi": "Thiết bị nhỏ này có thể đo nhịp tim của bạn." },
+    { "word": "digital", "pos": "adjective", "vi": "kỹ thuật số", "example": "More people now read digital books than printed ones.", "exampleVi": "Giờ đây nhiều người đọc sách điện tử hơn sách in." },
+    { "word": "innovation", "pos": "noun", "vi": "sự đổi mới, sáng kiến", "example": "Technological innovation has changed the way we live.", "exampleVi": "Đổi mới công nghệ đã thay đổi cách chúng ta sống." },
+    { "word": "laboratory", "pos": "noun", "vi": "phòng thí nghiệm", "example": "She works in a laboratory at the university.", "exampleVi": "Cô ấy làm việc trong một phòng thí nghiệm ở trường đại học." },
+    { "word": "theory", "pos": "noun", "vi": "lý thuyết, học thuyết", "example": "Einstein developed the theory of relativity.", "exampleVi": "Einstein đã phát triển thuyết tương đối." },
+    { "word": "genetic", "pos": "adjective", "vi": "thuộc về di truyền", "example": "Scientists are studying genetic diseases.", "exampleVi": "Các nhà khoa học đang nghiên cứu các bệnh di truyền." },
+    { "word": "data", "pos": "noun", "vi": "dữ liệu", "example": "The company collects data about its customers.", "exampleVi": "Công ty thu thập dữ liệu về khách hàng của mình." },
+    { "word": "discovery", "pos": "noun", "vi": "sự khám phá, phát hiện", "example": "The discovery of penicillin saved millions of lives.", "exampleVi": "Việc phát hiện ra penicillin đã cứu sống hàng triệu người." },
+    { "word": "physics", "pos": "noun", "vi": "vật lý học", "example": "She is studying physics at university.", "exampleVi": "Cô ấy đang học vật lý ở trường đại học." },
+    { "word": "chemical", "pos": "noun", "vi": "hóa chất", "example": "Some cleaning products contain a dangerous chemical.", "exampleVi": "Một số sản phẩm tẩy rửa chứa một hóa chất nguy hiểm." }
+  ]
+}

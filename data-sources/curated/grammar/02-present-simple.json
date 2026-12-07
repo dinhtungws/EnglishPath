@@ -1,0 +1,68 @@
+{
+  "slug": "present-simple",
+  "level": "A1",
+  "order": 2,
+  "title": "Thì hiện tại đơn",
+  "titleEn": "Present simple",
+  "summary": "Thì hiện tại đơn dùng để nói về thói quen, sự thật hiển nhiên và những việc lặp đi lặp lại.",
+  "sections": [
+    {
+      "heading": "Cách dùng",
+      "body": "Dùng thì hiện tại đơn để nói về: (1) thói quen, hoạt động lặp lại hằng ngày; (2) sự thật, chân lý hiển nhiên; (3) lịch trình, thời gian biểu cố định (giờ tàu, giờ chiếu phim).",
+      "examples": [
+        { "en": "She works in a bank.", "vi": "Cô ấy làm việc ở ngân hàng." },
+        { "en": "Water boils at 100 degrees Celsius.", "vi": "Nước sôi ở 100 độ C." },
+        { "en": "The train leaves at 8 a.m.", "vi": "Tàu khởi hành lúc 8 giờ sáng." }
+      ]
+    },
+    {
+      "heading": "Cách chia động từ",
+      "body": "Với I / you / we / they, dùng động từ nguyên mẫu. Với he / she / it (ngôi thứ ba số ít), thêm -s hoặc -es vào cuối động từ.\nQuy tắc: động từ tận cùng bằng -s, -sh, -ch, -x, -o thì thêm -es (watch → watches, go → goes); tận cùng bằng phụ âm + y thì đổi y thành -ies (study → studies); have → has.",
+      "examples": [
+        { "en": "He plays football on Sundays.", "vi": "Anh ấy chơi bóng đá vào các ngày Chủ nhật." },
+        { "en": "My sister studies English.", "vi": "Em gái tôi học tiếng Anh." },
+        { "en": "She watches TV in the evening.", "vi": "Cô ấy xem ti vi vào buổi tối." }
+      ],
+      "table": {
+        "headers": ["Chủ ngữ", "Động từ"],
+        "rows": [
+          ["I / You / We / They", "work"],
+          ["He / She / It", "works"]
+        ]
+      }
+    },
+    {
+      "heading": "Câu phủ định và câu hỏi",
+      "body": "Phủ định: chủ ngữ + do not (don't) / does not (doesn't) + động từ nguyên mẫu. Câu hỏi Yes/No: Do / Does + chủ ngữ + động từ nguyên mẫu? Sau does / doesn't, động từ luôn ở dạng nguyên mẫu, không thêm -s.",
+      "examples": [
+        { "en": "I don't like coffee.", "vi": "Tôi không thích cà phê." },
+        { "en": "He doesn't live in Hanoi.", "vi": "Anh ấy không sống ở Hà Nội." },
+        { "en": "Do they speak English?", "vi": "Họ có nói tiếng Anh không?" },
+        { "en": "What time does the film start?", "vi": "Mấy giờ thì bộ phim bắt đầu?" }
+      ]
+    },
+    {
+      "heading": "Trạng từ chỉ tần suất",
+      "body": "Các trạng từ như always, usually, often, sometimes, never thường đứng trước động từ thường nhưng đứng sau to be. Các cụm như every day, once a week, on Mondays thường đứng ở cuối câu.",
+      "examples": [
+        { "en": "I always get up at six.", "vi": "Tôi luôn dậy lúc sáu giờ." },
+        { "en": "She is never late.", "vi": "Cô ấy không bao giờ đến muộn." },
+        { "en": "We visit our grandparents once a month.", "vi": "Chúng tôi thăm ông bà mỗi tháng một lần." }
+      ]
+    }
+  ],
+  "tips": [
+    "Tiếng Việt không chia động từ nên người học hay quên thêm -s/-es với he/she/it: nói She works (không nói She work).",
+    "Sau does / doesn't, động từ trở về nguyên mẫu: He doesn't like (không nói He doesn't likes); Does she work? (không nói Does she works?).",
+    "Không dùng do/does với to be: She isn't at home (không nói She doesn't be at home).",
+    "Trạng từ tần suất đứng trước động từ thường: I often play tennis (không nói I play often tennis)."
+  ],
+  "exercises": [
+    { "id": "ps-1", "type": "choice", "question": "She ___ to school every day.", "options": ["go", "goes", "going", "gone"], "answer": 1, "explanation": "Chủ ngữ she là ngôi thứ ba số ít nên động từ thêm -es: goes." },
+    { "id": "ps-2", "type": "choice", "question": "He ___ like coffee.", "options": ["don't", "doesn't", "isn't", "not"], "answer": 1, "explanation": "Chủ ngữ he đi với trợ động từ doesn't, sau đó là động từ nguyên mẫu: He doesn't like coffee." },
+    { "id": "ps-3", "type": "choice", "question": "___ they live in London?", "options": ["Do", "Does", "Are", "Is"], "answer": 0, "explanation": "Chủ ngữ they dùng trợ động từ Do để đặt câu hỏi ở thì hiện tại đơn." },
+    { "id": "ps-4", "type": "choice", "question": "My brother ___ English at university.", "options": ["study", "studys", "studies", "studying"], "answer": 2, "explanation": "Study tận cùng bằng phụ âm + y nên đổi y thành -ies khi chia với ngôi thứ ba số ít: studies." },
+    { "id": "ps-5", "type": "choice", "question": "What time ___ the film start?", "options": ["do", "does", "is", "are"], "answer": 1, "explanation": "The film là ngôi thứ ba số ít nên dùng does: What time does the film start?" },
+    { "id": "ps-6", "type": "choice", "question": "Water ___ at 100 degrees Celsius.", "options": ["boil", "boils", "is boiling", "boiled"], "answer": 1, "explanation": "Đây là sự thật hiển nhiên nên dùng hiện tại đơn; water là ngôi thứ ba số ít nên thêm -s: boils." }
+  ]
+}

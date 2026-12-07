@@ -1,0 +1,19 @@
+{
+  "id": "a1-01",
+  "level": "A1",
+  "title": "Chào hỏi & làm quen",
+  "titleEn": "Greetings & meeting people",
+  "icon": "👋",
+  "words": [
+    { "word": "hello", "pos": "exclamation", "vi": "xin chào", "example": "Hello, my name is Anna.", "exampleVi": "Xin chào, tên tôi là Anna." },
+    { "word": "goodbye", "pos": "exclamation", "vi": "tạm biệt", "example": "Goodbye! See you tomorrow.", "exampleVi": "Tạm biệt! Hẹn gặp bạn ngày mai." },
+    { "word": "please", "pos": "adverb", "vi": "làm ơn, xin vui lòng", "example": "Please sit down.", "exampleVi": "Xin mời ngồi." },
+    { "word": "sorry", "pos": "adjective", "vi": "xin lỗi, lấy làm tiếc", "example": "I'm sorry I am late.", "exampleVi": "Tôi xin lỗi vì đến muộn." },
+    { "word": "thank", "pos": "verb", "vi": "cảm ơn", "example": "I want to thank you for your help.", "exampleVi": "Tôi muốn cảm ơn bạn đã giúp đỡ." },
+    { "word": "name", "pos": "noun", "vi": "tên", "example": "What is your name?", "exampleVi": "Tên bạn là gì?" },
+    { "word": "friend", "pos": "noun", "vi": "bạn bè", "example": "She is my best friend.", "exampleVi": "Cô ấy là bạn thân nhất của tôi." },
+    { "word": "morning", "pos": "noun", "vi": "buổi sáng", "example": "Good morning, teacher!", "exampleVi": "Chào buổi sáng, thưa thầy!" },
+    { "word": "night", "pos": "noun", "vi": "buổi tối, ban đêm", "example": "Good night and sweet dreams.", "exampleVi": "Chúc ngủ ngon và mơ đẹp." },
+    { "word": "meet", "pos": "verb", "vi": "gặp, làm quen", "example": "Nice to meet you.", "exampleVi": "Rất vui được gặp bạn." }
+  ]
+}

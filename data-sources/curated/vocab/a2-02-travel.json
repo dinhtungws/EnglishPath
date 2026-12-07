@@ -1,0 +1,21 @@
+{
+  "id": "a2-02",
+  "level": "A2",
+  "title": "Du lịch & di chuyển",
+  "titleEn": "Travel & transport",
+  "icon": "✈️",
+  "words": [
+    { "word": "airport", "pos": "noun", "vi": "sân bay", "example": "We arrived at the airport early.", "exampleVi": "Chúng tôi đến sân bay sớm." },
+    { "word": "ticket", "pos": "noun", "vi": "vé", "example": "I need to buy a train ticket.", "exampleVi": "Tôi cần mua một vé tàu." },
+    { "word": "trip", "pos": "noun", "vi": "chuyến đi", "example": "We are planning a trip to Da Nang.", "exampleVi": "Chúng tôi đang lên kế hoạch cho chuyến đi Đà Nẵng." },
+    { "word": "hotel", "pos": "noun", "vi": "khách sạn", "example": "The hotel is near the beach.", "exampleVi": "Khách sạn ở gần bãi biển." },
+    { "word": "passport", "pos": "noun", "vi": "hộ chiếu", "example": "Don't forget your passport.", "exampleVi": "Đừng quên hộ chiếu của bạn." },
+    { "word": "luggage", "pos": "noun", "vi": "hành lý", "example": "My luggage is very heavy.", "exampleVi": "Hành lý của tôi rất nặng." },
+    { "word": "flight", "pos": "noun", "vi": "chuyến bay", "example": "The flight takes two hours.", "exampleVi": "Chuyến bay mất hai tiếng." },
+    { "word": "tourist", "pos": "noun", "vi": "khách du lịch", "example": "Many tourists visit Ha Long Bay.", "exampleVi": "Nhiều khách du lịch đến thăm vịnh Hạ Long." },
+    { "word": "map", "pos": "noun", "vi": "bản đồ", "example": "Let's look at the map.", "exampleVi": "Hãy xem bản đồ nào." },
+    { "word": "arrive", "pos": "verb", "vi": "đến nơi", "example": "The train arrives at six.", "exampleVi": "Tàu đến lúc sáu giờ." },
+    { "word": "leave", "pos": "verb", "vi": "rời đi, để lại", "example": "The bus leaves in ten minutes.", "exampleVi": "Xe buýt rời bến sau mười phút nữa." },
+    { "word": "travel", "pos": "verb", "vi": "đi du lịch, di chuyển", "example": "I love to travel by train.", "exampleVi": "Tôi thích đi du lịch bằng tàu hỏa." }
+  ]
+}

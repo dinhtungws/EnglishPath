@@ -1,0 +1,21 @@
+{
+  "id": "b2-03",
+  "level": "B2",
+  "title": "Kinh tế & kinh doanh",
+  "titleEn": "Economy & business",
+  "icon": "📈",
+  "words": [
+    { "word": "economy", "pos": "noun", "vi": "nền kinh tế", "example": "The economy grew by three percent last year.", "exampleVi": "Nền kinh tế đã tăng trưởng ba phần trăm vào năm ngoái." },
+    { "word": "profit", "pos": "noun", "vi": "lợi nhuận", "example": "The company made a profit of two million dollars.", "exampleVi": "Công ty đã đạt lợi nhuận hai triệu đô la." },
+    { "word": "investment", "pos": "noun", "vi": "sự đầu tư, khoản đầu tư", "example": "Education is a good investment for the future.", "exampleVi": "Giáo dục là một khoản đầu tư tốt cho tương lai." },
+    { "word": "inflation", "pos": "noun", "vi": "lạm phát", "example": "High inflation makes everyday goods more expensive.", "exampleVi": "Lạm phát cao khiến hàng hóa hằng ngày đắt đỏ hơn." },
+    { "word": "export", "pos": "verb", "vi": "xuất khẩu", "example": "Vietnam plans to export more rice next year.", "exampleVi": "Việt Nam có kế hoạch xuất khẩu nhiều gạo hơn vào năm sau." },
+    { "word": "import", "pos": "verb", "vi": "nhập khẩu", "example": "The country has to import most of its oil.", "exampleVi": "Quốc gia này phải nhập khẩu phần lớn dầu mỏ." },
+    { "word": "tax", "pos": "noun", "vi": "thuế", "example": "Workers pay income tax every month.", "exampleVi": "Người lao động nộp thuế thu nhập hằng tháng." },
+    { "word": "consumer", "pos": "noun", "vi": "người tiêu dùng", "example": "The average consumer is buying fewer luxury goods this year.", "exampleVi": "Người tiêu dùng bình thường năm nay mua ít hàng xa xỉ hơn." },
+    { "word": "demand", "pos": "noun", "vi": "nhu cầu, sức cầu", "example": "There is a growing demand for electric cars.", "exampleVi": "Nhu cầu về xe điện đang ngày càng tăng." },
+    { "word": "supply", "pos": "noun", "vi": "nguồn cung", "example": "A shortage of supply pushed prices up.", "exampleVi": "Sự thiếu hụt nguồn cung đã đẩy giá lên." },
+    { "word": "revenue", "pos": "noun", "vi": "doanh thu", "example": "The company's annual revenue fell by ten percent.", "exampleVi": "Doanh thu hằng năm của công ty giảm mười phần trăm." },
+    { "word": "recession", "pos": "noun", "vi": "suy thoái kinh tế", "example": "Many people lost their jobs during the recession.", "exampleVi": "Nhiều người mất việc trong thời kỳ suy thoái kinh tế." }
+  ]
+}

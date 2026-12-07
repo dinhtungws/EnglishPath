@@ -1,0 +1,21 @@
+{
+  "id": "a2-03",
+  "level": "A2",
+  "title": "Sức khoẻ",
+  "titleEn": "Health",
+  "icon": "🩺",
+  "words": [
+    { "word": "health", "pos": "noun", "vi": "sức khoẻ", "example": "Good health is very important.", "exampleVi": "Sức khoẻ tốt là rất quan trọng." },
+    { "word": "ill", "pos": "adjective", "vi": "ốm, bệnh", "example": "He was ill last week.", "exampleVi": "Tuần trước anh ấy bị ốm." },
+    { "word": "medicine", "pos": "noun", "vi": "thuốc", "example": "Take this medicine twice a day.", "exampleVi": "Hãy uống thuốc này hai lần một ngày." },
+    { "word": "pain", "pos": "noun", "vi": "cơn đau", "example": "I have a pain in my back.", "exampleVi": "Tôi bị đau ở lưng." },
+    { "word": "hurt", "pos": "verb", "vi": "đau, làm bị thương", "example": "My leg hurts.", "exampleVi": "Chân tôi bị đau." },
+    { "word": "exercise", "pos": "noun", "vi": "sự tập thể dục, bài tập", "example": "Regular exercise keeps you fit.", "exampleVi": "Tập thể dục đều đặn giúp bạn khoẻ mạnh." },
+    { "word": "diet", "pos": "noun", "vi": "chế độ ăn uống", "example": "A healthy diet includes fruit and vegetables.", "exampleVi": "Chế độ ăn lành mạnh gồm trái cây và rau củ." },
+    { "word": "tired", "pos": "adjective", "vi": "mệt mỏi", "example": "I feel tired after work.", "exampleVi": "Tôi thấy mệt sau giờ làm." },
+    { "word": "hungry", "pos": "adjective", "vi": "đói", "example": "The children are hungry.", "exampleVi": "Bọn trẻ đang đói." },
+    { "word": "thirsty", "pos": "adjective", "vi": "khát", "example": "I am thirsty. Can I have some water?", "exampleVi": "Tôi khát. Cho tôi xin chút nước được không?" },
+    { "word": "headache", "pos": "noun", "vi": "chứng đau đầu", "example": "I have a terrible headache.", "exampleVi": "Tôi bị đau đầu kinh khủng." },
+    { "word": "cough", "pos": "noun", "vi": "cơn ho", "example": "She has a bad cough.", "exampleVi": "Cô ấy bị ho nặng." }
+  ]
+}

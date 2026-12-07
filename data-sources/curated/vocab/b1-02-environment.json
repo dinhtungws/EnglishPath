@@ -1,0 +1,21 @@
+{
+  "id": "b1-02",
+  "level": "B1",
+  "title": "Môi trường",
+  "titleEn": "Environment",
+  "icon": "🌍",
+  "words": [
+    { "word": "climate", "pos": "noun", "vi": "khí hậu", "example": "The climate in this region is hot and humid.", "exampleVi": "Khí hậu ở vùng này nóng và ẩm." },
+    { "word": "waste", "pos": "noun", "vi": "rác thải, sự lãng phí", "example": "We should reduce the amount of plastic waste.", "exampleVi": "Chúng ta nên giảm lượng rác thải nhựa." },
+    { "word": "wildlife", "pos": "noun", "vi": "động vật hoang dã", "example": "The national park is full of wildlife.", "exampleVi": "Vườn quốc gia này có rất nhiều động vật hoang dã." },
+    { "word": "resource", "pos": "noun", "vi": "tài nguyên, nguồn lực", "example": "Water is a precious natural resource.", "exampleVi": "Nước là một nguồn tài nguyên thiên nhiên quý giá." },
+    { "word": "damage", "pos": "verb", "vi": "làm hư hại, gây hại", "example": "Heavy rain can damage crops.", "exampleVi": "Mưa lớn có thể làm hư hại mùa màng." },
+    { "word": "fuel", "pos": "noun", "vi": "nhiên liệu", "example": "Many cars still run on fossil fuel.", "exampleVi": "Nhiều xe hơi vẫn chạy bằng nhiên liệu hóa thạch." },
+    { "word": "environmental", "pos": "adjective", "vi": "thuộc về môi trường", "example": "Environmental problems affect everyone on the planet.", "exampleVi": "Các vấn đề môi trường ảnh hưởng đến mọi người trên hành tinh." },
+    { "word": "preserve", "pos": "verb", "vi": "bảo tồn, giữ gìn", "example": "We must preserve the forests for future generations.", "exampleVi": "Chúng ta phải bảo tồn các khu rừng cho các thế hệ tương lai." },
+    { "word": "disaster", "pos": "noun", "vi": "thảm họa, thiên tai", "example": "The flood was the worst natural disaster in years.", "exampleVi": "Trận lũ là thiên tai tồi tệ nhất trong nhiều năm." },
+    { "word": "habitat", "pos": "noun", "vi": "môi trường sống", "example": "Pollution is destroying the habitat of many animals.", "exampleVi": "Ô nhiễm đang phá hủy môi trường sống của nhiều loài động vật." },
+    { "word": "endanger", "pos": "verb", "vi": "gây nguy hiểm cho, đe dọa", "example": "Hunting continues to endanger many rare species.", "exampleVi": "Nạn săn bắn tiếp tục đe dọa nhiều loài quý hiếm." },
+    { "word": "shortage", "pos": "noun", "vi": "sự thiếu hụt, tình trạng khan hiếm", "example": "There is a serious shortage of clean water in the region.", "exampleVi": "Khu vực này đang thiếu nước sạch nghiêm trọng." }
+  ]
+}

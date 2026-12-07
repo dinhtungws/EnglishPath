@@ -1,0 +1,21 @@
+{
+  "id": "a2-07",
+  "level": "A2",
+  "title": "Cảm xúc",
+  "titleEn": "Feelings & emotions",
+  "icon": "😊",
+  "words": [
+    { "word": "angry", "pos": "adjective", "vi": "tức giận", "example": "He was angry about the mistake.", "exampleVi": "Anh ấy tức giận vì lỗi sai đó." },
+    { "word": "afraid", "pos": "adjective", "vi": "sợ hãi", "example": "She is afraid of dogs.", "exampleVi": "Cô ấy sợ chó." },
+    { "word": "excited", "pos": "adjective", "vi": "hào hứng, phấn khích", "example": "The kids are excited about the trip.", "exampleVi": "Bọn trẻ rất hào hứng về chuyến đi." },
+    { "word": "bored", "pos": "adjective", "vi": "chán, buồn tẻ", "example": "I am bored. There is nothing to do.", "exampleVi": "Tôi chán quá. Chẳng có gì để làm." },
+    { "word": "worried", "pos": "adjective", "vi": "lo lắng", "example": "She is worried about her exam.", "exampleVi": "Cô ấy lo lắng về kỳ thi." },
+    { "word": "surprised", "pos": "adjective", "vi": "ngạc nhiên", "example": "I was surprised to see him.", "exampleVi": "Tôi ngạc nhiên khi thấy anh ấy." },
+    { "word": "lonely", "pos": "adjective", "vi": "cô đơn", "example": "He felt lonely in the big city.", "exampleVi": "Anh ấy cảm thấy cô đơn ở thành phố lớn." },
+    { "word": "proud", "pos": "adjective", "vi": "tự hào", "example": "I am proud of you.", "exampleVi": "Tôi tự hào về bạn." },
+    { "word": "nervous", "pos": "adjective", "vi": "hồi hộp, lo lắng", "example": "I feel nervous before a test.", "exampleVi": "Tôi cảm thấy hồi hộp trước bài kiểm tra." },
+    { "word": "sad", "pos": "adjective", "vi": "buồn", "example": "She looks sad today.", "exampleVi": "Hôm nay cô ấy trông buồn." },
+    { "word": "glad", "pos": "adjective", "vi": "vui mừng", "example": "I'm glad you could come.", "exampleVi": "Tôi mừng vì bạn đến được." },
+    { "word": "feel", "pos": "verb", "vi": "cảm thấy", "example": "How do you feel today?", "exampleVi": "Hôm nay bạn cảm thấy thế nào?" }
+  ]
+}

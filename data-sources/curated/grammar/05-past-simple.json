@@ -1,0 +1,76 @@
+{
+  "slug": "past-simple",
+  "level": "A2",
+  "order": 5,
+  "title": "Thì quá khứ đơn",
+  "titleEn": "Past simple",
+  "summary": "Thì quá khứ đơn dùng để nói về hành động hoặc sự việc đã xảy ra và kết thúc hẳn trong quá khứ.",
+  "sections": [
+    {
+      "heading": "Cách dùng",
+      "body": "Dùng thì quá khứ đơn để nói về hành động đã xảy ra và đã chấm dứt tại một thời điểm xác định trong quá khứ, hoặc một chuỗi hành động nối tiếp nhau trong quá khứ. Các dấu hiệu thường gặp: yesterday, last night / week / year, two days ago, in 2015, when I was a child.",
+      "examples": [
+        { "en": "I visited my grandparents last weekend.", "vi": "Cuối tuần trước tôi đã đến thăm ông bà." },
+        { "en": "She moved to London in 2015.", "vi": "Cô ấy chuyển đến London vào năm 2015." },
+        { "en": "He got up, had breakfast and left home.", "vi": "Anh ấy thức dậy, ăn sáng rồi rời khỏi nhà." }
+      ]
+    },
+    {
+      "heading": "Động từ có quy tắc",
+      "body": "Với động từ có quy tắc, thêm -ed vào động từ nguyên mẫu. Quy tắc chính tả: tận cùng bằng -e thì chỉ thêm -d (like → liked); phụ âm + y thì đổi y thành -ied (study → studied); động từ một âm tiết tận cùng bằng nguyên âm + phụ âm thì gấp đôi phụ âm (stop → stopped). Dạng quá khứ đơn giống nhau cho mọi chủ ngữ.",
+      "examples": [
+        { "en": "They played tennis yesterday.", "vi": "Hôm qua họ đã chơi quần vợt." },
+        { "en": "She studied for the exam.", "vi": "Cô ấy đã học cho kỳ thi." },
+        { "en": "The bus stopped at the corner.", "vi": "Xe buýt đã dừng ở góc phố." }
+      ]
+    },
+    {
+      "heading": "Một số động từ bất quy tắc thường gặp",
+      "body": "Nhiều động từ thông dụng không thêm -ed mà có dạng quá khứ riêng và bạn cần học thuộc. Be có hai dạng quá khứ: was (I / he / she / it) và were (you / we / they).",
+      "examples": [
+        { "en": "We went to the cinema yesterday.", "vi": "Hôm qua chúng tôi đã đi xem phim." },
+        { "en": "He bought a new bike last week.", "vi": "Tuần trước anh ấy đã mua một chiếc xe đạp mới." },
+        { "en": "They were at home last night.", "vi": "Tối qua họ ở nhà." }
+      ],
+      "table": {
+        "headers": ["Nguyên mẫu", "Quá khứ đơn", "Nghĩa"],
+        "rows": [
+          ["go", "went", "đi"],
+          ["have", "had", "có, ăn"],
+          ["see", "saw", "nhìn thấy"],
+          ["do", "did", "làm"],
+          ["make", "made", "làm ra, chế tạo"],
+          ["take", "took", "lấy, mất (thời gian)"],
+          ["come", "came", "đến"],
+          ["buy", "bought", "mua"],
+          ["eat", "ate", "ăn"],
+          ["get", "got", "nhận được, trở nên"]
+        ]
+      }
+    },
+    {
+      "heading": "Câu phủ định và câu hỏi",
+      "body": "Phủ định: chủ ngữ + did not (didn't) + động từ nguyên mẫu. Câu hỏi Yes/No: Did + chủ ngữ + động từ nguyên mẫu? Câu hỏi có từ để hỏi: What / Where... + did + chủ ngữ + động từ nguyên mẫu? Sau did / didn't, động từ luôn ở dạng nguyên mẫu. Với to be, phủ định là wasn't / weren't và câu hỏi đảo was / were lên trước chủ ngữ.",
+      "examples": [
+        { "en": "I didn't do my homework last night.", "vi": "Tối qua tôi đã không làm bài tập về nhà." },
+        { "en": "Did you see Tom at the party?", "vi": "Bạn có thấy Tom ở bữa tiệc không?" },
+        { "en": "Where did she go on holiday?", "vi": "Cô ấy đã đi đâu vào kỳ nghỉ?" },
+        { "en": "Was the film interesting?", "vi": "Bộ phim có thú vị không?" }
+      ]
+    }
+  ],
+  "tips": [
+    "Tiếng Việt dùng 'đã' hoặc không đánh dấu thì, còn tiếng Anh bắt buộc phải đổi dạng động từ: nói I went (không nói I go yesterday).",
+    "Sau did / didn't, động từ trở về nguyên mẫu: Did you go? (không nói Did you went?); She didn't buy (không nói She didn't bought).",
+    "Không dùng was / were cùng với động từ thường: nói I watched TV (không nói I was watch TV).",
+    "Động từ bất quy tắc phải học thuộc; đừng tự thêm -ed: nói went, bought (không nói goed, buyed)."
+  ],
+  "exercises": [
+    { "id": "pa-1", "type": "choice", "question": "We ___ to the cinema yesterday.", "options": ["go", "goed", "went", "gone"], "answer": 2, "explanation": "Yesterday là dấu hiệu quá khứ đơn; go là động từ bất quy tắc, quá khứ là went." },
+    { "id": "pa-2", "type": "choice", "question": "She ___ her homework last night.", "options": ["didn't do", "didn't did", "not did", "doesn't did"], "answer": 0, "explanation": "Phủ định quá khứ đơn: didn't + động từ nguyên mẫu, nên dùng didn't do." },
+    { "id": "pa-3", "type": "choice", "question": "___ you see Tom at the party?", "options": ["Do", "Did", "Were", "Have"], "answer": 1, "explanation": "Câu hỏi quá khứ đơn với động từ thường dùng Did + chủ ngữ + động từ nguyên mẫu: Did you see...?" },
+    { "id": "pa-4", "type": "choice", "question": "He ___ a new bike last week.", "options": ["buyed", "bought", "buy", "buys"], "answer": 1, "explanation": "Last week là dấu hiệu quá khứ đơn; buy là động từ bất quy tắc, quá khứ là bought." },
+    { "id": "pa-5", "type": "choice", "question": "They ___ at home last night.", "options": ["was", "were", "are", "be"], "answer": 1, "explanation": "Last night là quá khứ, chủ ngữ they đi với were." },
+    { "id": "pa-6", "type": "choice", "question": "She ___ in London in 2015.", "options": ["lived", "lives", "was live", "did lived"], "answer": 0, "explanation": "In 2015 là thời điểm xác định trong quá khứ; live là động từ có quy tắc nên thêm -d: lived." }
+  ]
+}

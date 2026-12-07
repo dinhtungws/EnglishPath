@@ -1,0 +1,21 @@
+{
+  "id": "a1-06",
+  "level": "A1",
+  "title": "Động từ hằng ngày",
+  "titleEn": "Everyday verbs",
+  "icon": "🏃",
+  "words": [
+    { "word": "eat", "pos": "verb", "vi": "ăn", "example": "We eat dinner at seven.", "exampleVi": "Chúng tôi ăn tối lúc bảy giờ." },
+    { "word": "drink", "pos": "verb", "vi": "uống", "example": "I drink a lot of water.", "exampleVi": "Tôi uống rất nhiều nước." },
+    { "word": "sleep", "pos": "verb", "vi": "ngủ", "example": "The baby sleeps all night.", "exampleVi": "Em bé ngủ suốt đêm." },
+    { "word": "work", "pos": "verb", "vi": "làm việc", "example": "She works in a hospital.", "exampleVi": "Cô ấy làm việc trong một bệnh viện." },
+    { "word": "study", "pos": "verb", "vi": "học, nghiên cứu", "example": "He studies English every evening.", "exampleVi": "Anh ấy học tiếng Anh mỗi buổi tối." },
+    { "word": "read", "pos": "verb", "vi": "đọc", "example": "I like to read books.", "exampleVi": "Tôi thích đọc sách." },
+    { "word": "write", "pos": "verb", "vi": "viết", "example": "Please write your name here.", "exampleVi": "Vui lòng viết tên bạn ở đây." },
+    { "word": "play", "pos": "verb", "vi": "chơi", "example": "The children play in the park.", "exampleVi": "Bọn trẻ chơi trong công viên." },
+    { "word": "walk", "pos": "verb", "vi": "đi bộ", "example": "I walk to school.", "exampleVi": "Tôi đi bộ đến trường." },
+    { "word": "run", "pos": "verb", "vi": "chạy", "example": "He runs every morning.", "exampleVi": "Anh ấy chạy bộ mỗi sáng." },
+    { "word": "open", "pos": "verb", "vi": "mở", "example": "Open your books to page ten.", "exampleVi": "Hãy mở sách ra trang mười." },
+    { "word": "close", "pos": "verb", "vi": "đóng", "example": "The shop closes at nine.", "exampleVi": "Cửa hàng đóng cửa lúc chín giờ." }
+  ]
+}

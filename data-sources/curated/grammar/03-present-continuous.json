@@ -1,0 +1,69 @@
+{
+  "slug": "present-continuous",
+  "level": "A1",
+  "order": 3,
+  "title": "Thì hiện tại tiếp diễn",
+  "titleEn": "Present continuous",
+  "summary": "Thì hiện tại tiếp diễn dùng để nói về hành động đang diễn ra ngay lúc nói hoặc trong khoảng thời gian hiện tại.",
+  "sections": [
+    {
+      "heading": "Cách dùng",
+      "body": "Dùng thì hiện tại tiếp diễn để nói về: (1) hành động đang xảy ra ngay lúc nói; (2) hành động đang diễn ra quanh thời điểm hiện tại, chưa chắc ngay lúc nói; (3) tình huống tạm thời; (4) sự thay đổi đang diễn ra. Các dấu hiệu thường gặp: now, at the moment, right now, today, these days, Look!, Listen!",
+      "examples": [
+        { "en": "Look! It is raining.", "vi": "Nhìn kìa! Trời đang mưa." },
+        { "en": "I am reading a good book these days.", "vi": "Dạo này tôi đang đọc một cuốn sách hay." },
+        { "en": "He is staying with his aunt this week.", "vi": "Tuần này anh ấy đang ở nhà dì của mình." }
+      ]
+    },
+    {
+      "heading": "Cách thành lập",
+      "body": "Cấu trúc: chủ ngữ + am / is / are + động từ-ing.\nQuy tắc thêm -ing: động từ tận cùng bằng -e thì bỏ e rồi thêm -ing (make → making); động từ một âm tiết tận cùng bằng một nguyên âm + một phụ âm thì gấp đôi phụ âm cuối (run → running); tận cùng bằng -ie thì đổi thành -ying (lie → lying).",
+      "examples": [
+        { "en": "They are playing football.", "vi": "Họ đang chơi bóng đá." },
+        { "en": "She is writing an email.", "vi": "Cô ấy đang viết một email." },
+        { "en": "The children are running in the garden.", "vi": "Bọn trẻ đang chạy trong vườn." }
+      ],
+      "table": {
+        "headers": ["Động từ", "Thêm -ing"],
+        "rows": [
+          ["work", "working"],
+          ["make", "making"],
+          ["run", "running"],
+          ["lie", "lying"]
+        ]
+      }
+    },
+    {
+      "heading": "Câu phủ định và câu hỏi",
+      "body": "Phủ định: chủ ngữ + am / is / are + not + động từ-ing. Câu hỏi: Am / Is / Are + chủ ngữ + động từ-ing? Câu hỏi có từ để hỏi: What / Where... + am / is / are + chủ ngữ + động từ-ing?",
+      "examples": [
+        { "en": "She isn't watching TV right now.", "vi": "Lúc này cô ấy không xem ti vi." },
+        { "en": "Are you studying?", "vi": "Bạn đang học bài à?" },
+        { "en": "What are they doing?", "vi": "Họ đang làm gì vậy?" }
+      ]
+    },
+    {
+      "heading": "Động từ chỉ trạng thái",
+      "body": "Một số động từ chỉ trạng thái, cảm xúc, suy nghĩ hoặc sự sở hữu thường không dùng ở thì tiếp diễn, mà dùng hiện tại đơn, ví dụ: know, understand, believe, like, love, hate, want, need, have (nghĩa là 'có, sở hữu').",
+      "examples": [
+        { "en": "I know the answer.", "vi": "Tôi biết câu trả lời." },
+        { "en": "She wants a glass of water.", "vi": "Cô ấy muốn một cốc nước." },
+        { "en": "We have a big house.", "vi": "Chúng tôi có một ngôi nhà lớn." }
+      ]
+    }
+  ],
+  "tips": [
+    "Đừng quên am / is / are: nói She is watching TV (không nói She watching TV).",
+    "Không dùng thì tiếp diễn với động từ chỉ trạng thái: I know (không nói I am knowing); I want (không nói I am wanting).",
+    "Phân biệt: hiện tại đơn nói về thói quen (She watches TV every evening), còn hiện tại tiếp diễn nói về việc đang xảy ra (She is watching TV now).",
+    "Chú ý chính tả khi thêm -ing: write → writing (bỏ e), run → running (gấp đôi n)."
+  ],
+  "exercises": [
+    { "id": "pc-1", "type": "choice", "question": "Look! It ___ now.", "options": ["is raining", "rains", "rain", "are raining"], "answer": 0, "explanation": "Look! và now cho biết hành động đang diễn ra, dùng hiện tại tiếp diễn: is raining." },
+    { "id": "pc-2", "type": "choice", "question": "I ___ a book at the moment.", "options": ["read", "am reading", "reads", "reading"], "answer": 1, "explanation": "At the moment là dấu hiệu của hiện tại tiếp diễn: am reading." },
+    { "id": "pc-3", "type": "choice", "question": "She ___ TV right now.", "options": ["isn't watching", "doesn't watching", "not watching", "aren't watching"], "answer": 0, "explanation": "Phủ định hiện tại tiếp diễn với she dùng isn't + V-ing: isn't watching." },
+    { "id": "pc-4", "type": "choice", "question": "___ they playing football in the park?", "options": ["Do", "Are", "Is", "Does"], "answer": 1, "explanation": "Chủ ngữ they đi với are; câu hỏi đảo are lên trước chủ ngữ: Are they playing...?" },
+    { "id": "pc-5", "type": "choice", "question": "I ___ the answer.", "options": ["am knowing", "know", "knowing", "is knowing"], "answer": 1, "explanation": "Know là động từ chỉ trạng thái nên không dùng ở thì tiếp diễn; dùng hiện tại đơn: know." },
+    { "id": "pc-6", "type": "choice", "question": "He is ___ a letter.", "options": ["writeing", "writting", "writing", "write"], "answer": 2, "explanation": "Write tận cùng bằng -e nên bỏ e rồi thêm -ing: writing." }
+  ]
+}
