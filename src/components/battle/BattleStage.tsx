@@ -113,10 +113,10 @@ export function BattleStage({
         <div className="shrink-0">{topControls}</div>
       </div>
 
-      {/* Khung sân đấu 16:9 WebGL 3D Toon-Shading (thoáng 100%, không bị nút che) */}
+      {/* Khung sân đấu 16:9 Sprite-Stacking 3D (thoáng 100%, không bị nút hay câu hỏi che) */}
       <div
         className={cn(
-          "relative aspect-[16/9] w-full overflow-hidden bg-emerald-950",
+          "relative aspect-[16/9] max-h-[430px] w-full overflow-hidden bg-emerald-950",
           shaking && !activeVfx && "anim-arena-shake",
         )}
       >
@@ -217,15 +217,8 @@ export function BattleStage({
           </div>
         ) : null}
 
-        {/* Thẻ câu hỏi nổi gọn ở dải cỏ dưới cùng trên màn hình rộng (lg+) — KHÔNG chạm vào nhân vật! */}
-        {quizOverlay ? (
-          <div className="absolute inset-x-0 bottom-[38px] z-30 hidden justify-center px-4 lg:flex">
-            <div className="w-full max-w-[490px]">{quizOverlay}</div>
-          </div>
-        ) : null}
-
         {/* Thanh máu đối kháng mảnh sát mép dưới + đồng hồ trung tâm (có vệt đỏ rút chậm) */}
-        <div className="absolute inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-zinc-950/90 px-2.5 py-1.5 text-white">
+        <div className="absolute inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-zinc-950/92 px-2.5 py-1.5 text-white">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div className="flex items-center gap-1.5">
               {playerAvatar !== undefined ? (
@@ -286,9 +279,11 @@ export function BattleStage({
         </div>
       </div>
 
-      {/* Trên màn hình nhỏ / tablet (< lg): đặt thẻ câu hỏi gọn ngay DƯỚI sân đấu, tuyệt đối không che nhân vật */}
+      {/* Đặt thẻ câu hỏi gọn ngay DƯỚI thanh máu trên MỌI màn hình (PC & điện thoại) -> tuyệt đối không che 2 nhân vật 3D */}
       {quizOverlay ? (
-        <div className="border-t-2 border-ink bg-paper p-3 lg:hidden">{quizOverlay}</div>
+        <div className="border-t-2 border-ink bg-paper p-3 sm:px-5 sm:py-3.5">
+          <div className="mx-auto max-w-2xl">{quizOverlay}</div>
+        </div>
       ) : null}
     </div>
   );
