@@ -19,10 +19,21 @@ export default async function BattlePage() {
   ) as Record<CefrLevel, VocabWord[]>;
 
   const [user, topRankings] = await Promise.all([
-    getCurrentUser(),
-    getPublicPvpRankings(6),
+    getCurrentUser().catch((err) => {
+      console.error("[battle] getCurrentUser failed:", err);
+      return null;
+    }),
+    getPublicPvpRankings(6).catch((err) => {
+      console.error("[battle] getPublicPvpRankings failed:", err);
+      return [];
+    }),
   ]);
-  const myPvpStats = user ? await getPlayerPvpStats(user.id) : null;
+  const myPvpStats = user
+    ? await getPlayerPvpStats(user.id).catch((err) => {
+        console.error("[battle] getPlayerPvpStats failed:", err);
+        return null;
+      })
+    : null;
 
   return (
     <div className="space-y-6">

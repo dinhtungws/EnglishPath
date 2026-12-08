@@ -1,16 +1,11 @@
 import SwiftUI
 
 struct ContentView: View {
+    private static let defaultProdUrl = "https://english-path-six.vercel.app"
     private static let defaultLanUrl = "http://192.168.1.13:3000"
     private static let defaultSimUrl = "http://127.0.0.1:3000"
 
-    @AppStorage("englishpath_server_url") private var serverUrl: String = {
-        #if targetEnvironment(simulator)
-        return "http://127.0.0.1:3000"
-        #else
-        return "http://192.168.1.13:3000"
-        #endif
-    }()
+    @AppStorage("englishpath_server_url_v2") private var serverUrl: String = "https://english-path-six.vercel.app"
 
     @StateObject private var store = WebViewStore()
     @State private var showSettings = false

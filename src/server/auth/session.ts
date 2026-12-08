@@ -10,20 +10,25 @@ import { authOptions } from "./options";
  * (vai trò, trạng thái khoá) để thay đổi của admin có hiệu lực ngay.
  */
 export async function getCurrentUser(): Promise<SessionUser | null> {
-  const session = await getServerSession(authOptions);
-  const id = session?.user?.id;
-  if (!id) return null;
+  try {
+    const session = await getServerSession(authOptions);
+    const id = session?.user?.id;
+    if (!id) return null;
 
-  const stored = await getUserById(id);
-  if (!stored || stored.disabled) return null;
+    const stored = await getUserById(id);
+    if (!stored || stored.disabled) return null;
 
-  return {
-    id: stored.id,
-    name: stored.name,
-    email: stored.email,
-    image: stored.image,
-    role: effectiveRole(stored),
-  };
+    return {
+      id: stored.id,
+      name: stored.name,
+      email: stored.email,
+      image: stored.image,
+      role: effectiveRole(stored),
+    };
+  } catch (err) {
+    console.error("[auth] getCurrentUser failed:", err);
+    return null;
+  }
 }
 
 /** Dùng trong Server Component: bắt buộc đăng nhập. */

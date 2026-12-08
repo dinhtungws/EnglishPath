@@ -46,7 +46,8 @@ import java.util.Locale;
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
 
     private static final String PREFS_NAME = "englishpath_prefs";
-    private static final String KEY_SERVER_URL = "server_url";
+    private static final String KEY_SERVER_URL = "server_url_v2";
+    private static final String DEFAULT_PROD_URL = "https://english-path-six.vercel.app";
     private static final String DEFAULT_LAN_URL = "http://192.168.1.13:3000";
     private static final String DEFAULT_EMU_URL = "http://10.0.2.2:3000";
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
@@ -191,23 +192,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 ViewGroup.LayoutParams.MATCH_PARENT
         ));
 
-        // 4. Nút nhỏ đổi máy chủ ở góc trái dưới (tránh đụng Chatbot Gấu Pathy ở góc phải dưới)
-        Button serverBtn = new Button(this);
-        serverBtn.setText("⚙");
-        serverBtn.setTextSize(14f);
-        serverBtn.setTextColor(Color.parseColor("#18181B"));
-        serverBtn.setPadding(0, 0, 0, 0);
-        serverBtn.setAlpha(0.72f);
-        GradientDrawable btnBg = new GradientDrawable();
-        btnBg.setShape(GradientDrawable.OVAL);
-        btnBg.setColor(Color.parseColor("#FEF3C7"));
-        btnBg.setStroke(dp(2), Color.parseColor("#18181B"));
-        serverBtn.setBackground(btnBg);
-        serverBtn.setOnClickListener(v -> showServerConfigDialog());
-        FrameLayout.LayoutParams gearParams = new FrameLayout.LayoutParams(dp(36), dp(36), Gravity.BOTTOM | Gravity.START);
-        gearParams.setMargins(dp(12), 0, 0, dp(16));
-        root.addView(serverBtn, gearParams);
-
+        // 4. Ẩn nút cài đặt server khỏi màn hình chính để giao diện sạch như app chuẩn cho bạn bè
+        // (Khi mất kết nối, màn hình lỗi vẫn có nút đổi máy chủ nếu cần)
         setContentView(root);
 
         if (savedInstanceState != null) {
@@ -285,10 +271,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     private void showErrorPanel(String reason) {
         errorDetailText.setText(
-                "Địa chỉ hiện tại: " + currentServerUrl + "\n"
+                "Không thể kết nối tới EnglishPath Online.\n"
                         + "Chi tiết: " + reason + "\n\n"
-                        + "• Nếu test trên cùng Wi-Fi: mở server trên PC và chọn " + DEFAULT_LAN_URL + "\n"
-                        + "• Nếu dùng mạng 4G/từ xa: chạy mo-web-online.bat rồi dán link trycloudflare.com vào đây."
+                        + "Vui lòng kiểm tra kết nối Wi-Fi hoặc 4G/5G rồi nhấn \"Thử kết nối lại\"."
         );
         errorPanel.setVisibility(View.VISIBLE);
     }
@@ -299,7 +284,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         box.setPadding(dp(20), dp(14), dp(20), dp(8));
 
         TextView hint = new TextView(this);
-        hint.setText("Nhập link trang web EnglishPath (Cloudflare Tunnel, Vercel hoặc IP Wi-Fi cục bộ):");
+        hint.setText("Nhập link trang web EnglishPath (mặc định là EnglishPath Online trên Vercel):");
         hint.setTextSize(13f);
         hint.setTextColor(Color.parseColor("#3F3F46"));
         box.addView(hint);
@@ -314,6 +299,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         LinearLayout presets = new LinearLayout(this);
         presets.setOrientation(LinearLayout.HORIZONTAL);
         presets.setPadding(0, dp(8), 0, 0);
+
+        Button prodBtn = new Button(this);
+        prodBtn.setText("Online");
+        prodBtn.setAllCaps(false);
+        prodBtn.setOnClickListener(v -> urlInput.setText(DEFAULT_PROD_URL));
+        presets.addView(prodBtn);
 
         Button lanBtn = new Button(this);
         lanBtn.setText("Wi-Fi PC");
@@ -357,7 +348,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (saved != null && !saved.trim().isEmpty()) {
             return saved.trim();
         }
-        return isEmulator() ? DEFAULT_EMU_URL : DEFAULT_LAN_URL;
+        return DEFAULT_PROD_URL;
     }
 
     private void saveServerUrl(String url) {

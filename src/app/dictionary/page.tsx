@@ -10,7 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default async function DictionaryPage() {
-  const overrides = await getOverrides();
+  const overrides = await getOverrides().catch((err) => {
+    console.error("[dictionary] getOverrides failed:", err);
+    return {} as Record<string, string>;
+  });
   const initial = searchDictionary({ limit: 24, offset: 0, overrides });
   const partsOfSpeech = listPartsOfSpeech();
 

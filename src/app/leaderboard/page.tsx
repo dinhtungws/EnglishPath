@@ -15,9 +15,18 @@ export const metadata: Metadata = {
 
 export default async function LeaderboardPage() {
   const [users, progressList, byRank] = await Promise.all([
-    listUsers(),
-    listAllProgress(),
-    getPublicPvpRankings(20),
+    listUsers().catch((err) => {
+      console.error("[leaderboard] listUsers failed:", err);
+      return [];
+    }),
+    listAllProgress().catch((err) => {
+      console.error("[leaderboard] listAllProgress failed:", err);
+      return [];
+    }),
+    getPublicPvpRankings(20).catch((err) => {
+      console.error("[leaderboard] getPublicPvpRankings failed:", err);
+      return [];
+    }),
   ]);
   const progressMap = new Map(progressList.map((item) => [item.userId, item.progress]));
   const today = todayKey();

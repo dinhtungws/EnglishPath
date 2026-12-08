@@ -15,7 +15,10 @@ export async function GET(request: NextRequest) {
   const limit = Number(searchParams.get("limit") ?? "30");
   const offset = Number(searchParams.get("offset") ?? "0");
 
-  const overrides = await getOverrides();
+  const overrides = await getOverrides().catch((err) => {
+    console.error("[api/dictionary] getOverrides failed:", err);
+    return {} as Record<string, string>;
+  });
   const page = searchDictionary({
     q,
     level,

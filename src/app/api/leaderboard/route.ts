@@ -16,7 +16,16 @@ export interface LeaderboardEntry {
 }
 
 export async function GET() {
-  const [users, progressList] = await Promise.all([listUsers(), listAllProgress()]);
+  const [users, progressList] = await Promise.all([
+    listUsers().catch((err) => {
+      console.error("[api/leaderboard] listUsers failed:", err);
+      return [];
+    }),
+    listAllProgress().catch((err) => {
+      console.error("[api/leaderboard] listAllProgress failed:", err);
+      return [];
+    }),
+  ]);
   const progressMap = new Map(progressList.map((item) => [item.userId, item.progress]));
   const today = todayKey();
 
