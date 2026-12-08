@@ -23,6 +23,7 @@ export function Footer() {
             <li><Link href="/dictionary" className="hover:underline">Từ điển CEFR Anh–Việt</Link></li>
             <li><Link href="/battle" className="hover:underline">Đấu trí từ vựng</Link></li>
             <li><Link href="/review" className="hover:underline">Ôn tập SRS ngắt quãng</Link></li>
+            <li><Link href="/privacy" className="hover:underline">Chính sách bảo mật</Link></li>
           </ul>
         </div>
 
