@@ -30,6 +30,11 @@ class BattleBgmEngine {
   private ducked = false;
   private unlockBound = false;
   private visibilityBound = false;
+  private unlockHandler: (() => void) | null = null;
+
+  getContext(): AudioContext | null {
+    return this.ensureContext();
+  }
 
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -95,26 +100,65 @@ class BattleBgmEngine {
     this.visibilityBound = true;
     document.addEventListener("visibilitychange", () => {
       this.ducked = document.hidden;
+      if (!document.hidden && this.playing && this.ctx && this.ctx.state !== "running") {
+        void this.ctx.resume().catch(() => undefined);
+      }
       if (this.playing) this.applyMasterGain(0.18);
     });
+  }
+
+  /** Phát 1 mẫu im lặng để mở khóa Web Audio trên iOS Safari / Android WebView. */
+  private primeSilentBuffer(ctx: AudioContext): void {
+    try {
+      const silent = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = silent;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // Bỏ qua nếu trình duyệt chưa cho phép
+    }
+  }
+
+  private unbindUnlock(): void {
+    if (!this.unlockBound || !this.unlockHandler || typeof window === "undefined") return;
+    const events: Array<keyof WindowEventMap> = ["touchstart", "touchend", "click", "pointerdown", "keydown"];
+    for (const ev of events) {
+      window.removeEventListener(ev, this.unlockHandler, true);
+    }
+    this.unlockBound = false;
+    this.unlockHandler = null;
   }
 
   private bindUnlockOnce(): void {
     if (this.unlockBound || typeof window === "undefined") return;
     this.unlockBound = true;
     const resume = () => {
-      this.unlockBound = false;
-      if (this.ctx && this.ctx.state === "suspended" && this.playing) {
-        void this.ctx.resume().then(() => {
-          if (this.ctx && this.playing) {
-            this.nextStepTime = Math.max(this.nextStepTime, this.ctx.currentTime + 0.04);
-            this.applyMasterGain(0.28);
-          }
-        });
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      this.primeSilentBuffer(ctx);
+      if (ctx.state !== "running") {
+        void ctx
+          .resume()
+          .then(() => {
+            if (this.ctx && this.ctx.state === "running") {
+              this.unbindUnlock();
+              if (this.playing) {
+                this.nextStepTime = Math.max(this.nextStepTime, this.ctx.currentTime + 0.04);
+                this.applyMasterGain(0.28);
+              }
+            }
+          })
+          .catch(() => undefined);
+      } else {
+        this.unbindUnlock();
       }
     };
-    window.addEventListener("pointerdown", resume, { once: true, passive: true });
-    window.addEventListener("keydown", resume, { once: true, passive: true });
+    this.unlockHandler = resume;
+    const events: Array<keyof WindowEventMap> = ["touchstart", "touchend", "click", "pointerdown", "keydown"];
+    for (const ev of events) {
+      window.addEventListener(ev, resume, { capture: true, passive: true });
+    }
   }
 
   private targetGain(): number {
@@ -132,8 +176,24 @@ class BattleBgmEngine {
 
   unlock(): void {
     const ctx = this.ensureContext();
-    if (ctx && ctx.state === "suspended") {
-      void ctx.resume();
+    if (!ctx) return;
+    this.primeSilentBuffer(ctx);
+    if (ctx.state !== "running") {
+      void ctx
+        .resume()
+        .then(() => {
+          if (this.ctx && this.ctx.state === "running") {
+            this.unbindUnlock();
+            if (this.playing) {
+              this.nextStepTime = Math.max(this.nextStepTime, this.ctx.currentTime + 0.04);
+              this.applyMasterGain(0.25);
+            }
+          }
+        })
+        .catch(() => undefined);
+      this.bindUnlockOnce();
+    } else {
+      this.unbindUnlock();
     }
   }
 
@@ -157,8 +217,8 @@ class BattleBgmEngine {
 
     const alreadySame = this.playing && this.activeLevel === level;
     if (alreadySame) {
-      if (ctx.state === "suspended") {
-        void ctx.resume();
+      if (ctx.state !== "running") {
+        void ctx.resume().catch(() => undefined);
         this.bindUnlockOnce();
       }
       this.applyMasterGain(0.25);
@@ -176,7 +236,7 @@ class BattleBgmEngine {
       this.echoWet.gain.setValueAtTime(track.echoWet, now);
     }
 
-    if (ctx.state === "suspended") {
+    if (ctx.state !== "running") {
       void ctx.resume().catch(() => undefined);
       this.bindUnlockOnce();
     }
@@ -435,6 +495,10 @@ export function setBattleBgmVolume(vol: number): void {
 
 export function unlockBattleAudio(): void {
   getEngine().unlock();
+}
+
+export function getSharedAudioContext(): AudioContext | null {
+  return getEngine().getContext();
 }
 
 export function getActiveBgmLevel(): CefrLevel | null {

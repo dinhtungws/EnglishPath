@@ -9,6 +9,8 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -66,6 +68,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         currentServerUrl = loadSavedServerUrl();
         tts = new TextToSpeech(this, this);
@@ -370,28 +373,49 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            tts.setLanguage(Locale.US);
-            ttsReady = true;
+        if (status == TextToSpeech.SUCCESS && tts != null) {
+            tts.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build());
+            int res = tts.setLanguage(Locale.US);
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                res = tts.setLanguage(Locale.UK);
+            }
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                res = tts.setLanguage(Locale.ENGLISH);
+            }
+            ttsReady = (res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED);
         }
     }
 
     /** Cầu nối JS gọi thẳng TextToSpeech bản địa của Android khi nhấn nút 🔊 trên web. */
     private class AndroidTtsBridge {
         @JavascriptInterface
+        public boolean isReady() {
+            return ttsReady && tts != null;
+        }
+
+        @JavascriptInterface
         public void speak(String text, String accent, float rate) {
-            if (!ttsReady || text == null || text.trim().isEmpty()) return;
+            if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) return;
             runOnUiThread(() -> {
                 Locale loc = "en-GB".equalsIgnoreCase(accent) ? Locale.UK : Locale.US;
-                tts.setLanguage(loc);
+                int res = tts.setLanguage(loc);
+                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    tts.setLanguage(Locale.US);
+                }
                 tts.setSpeechRate(Math.max(0.5f, Math.min(2.0f, rate)));
-                tts.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, null, "ep_tts_" + System.currentTimeMillis());
+                Bundle params = new Bundle();
+                params.putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC);
+                params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f);
+                tts.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, params, "ep_tts_" + System.currentTimeMillis());
             });
         }
 
         @JavascriptInterface
         public void stop() {
-            if (!ttsReady) return;
+            if (!ttsReady || tts == null) return;
             runOnUiThread(() -> tts.stop());
         }
     }

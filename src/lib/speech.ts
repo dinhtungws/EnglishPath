@@ -9,6 +9,7 @@ export interface SpeakOptions {
 interface AndroidTtsBridge {
   speak: (text: string, accent: string, rate: number) => void;
   stop?: () => void;
+  isReady?: () => boolean;
 }
 
 interface IosMessageHandler {
@@ -18,7 +19,16 @@ interface IosMessageHandler {
 function getAndroidTts(): AndroidTtsBridge | null {
   if (typeof window === "undefined") return null;
   const bridge = (window as unknown as { AndroidTTS?: AndroidTtsBridge }).AndroidTTS;
-  return bridge && typeof bridge.speak === "function" ? bridge : null;
+  if (!bridge || typeof bridge.speak !== "function") return null;
+  // Nếu APK mới có isReady() và TTS bản địa chưa cài gói giọng tiếng Anh -> fallback sang Web Speech
+  if (typeof bridge.isReady === "function") {
+    try {
+      if (!bridge.isReady()) return null;
+    } catch {
+      return null;
+    }
+  }
+  return bridge;
 }
 
 function getIosTts(): IosMessageHandler | null {
@@ -33,9 +43,23 @@ function getIosTts(): IosMessageHandler | null {
 }
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
+let voicesListenerBound = false;
+// Giữ tham chiếu utterance đang đọc để tránh Chrome/Android GC cắt ngang giọng nói
+let activeUtterance: SpeechSynthesisUtterance | null = null;
 
 function loadVoices(): SpeechSynthesisVoice[] {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  if (!voicesListenerBound) {
+    voicesListenerBound = true;
+    try {
+      window.speechSynthesis.addEventListener?.("voiceschanged", () => {
+        const list = window.speechSynthesis.getVoices();
+        if (list.length > 0) cachedVoices = list;
+      });
+    } catch {
+      // Một số trình duyệt cũ không hỗ trợ addEventListener trên speechSynthesis
+    }
+  }
   const voices = window.speechSynthesis.getVoices();
   if (voices.length > 0) cachedVoices = voices;
   return cachedVoices;
@@ -74,22 +98,39 @@ export function speakEnglish(text: string, options: SpeakOptions = {}): void {
 
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  // Tránh lỗi Safari iOS / Chrome Android: chỉ cancel khi thực sự đang đọc hoặc đang xếp hàng
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+  }
+  if (synth.paused) {
+    synth.resume();
+  }
+
   const utterance = new SpeechSynthesisUtterance(clean);
   utterance.lang = accent;
   utterance.rate = rate;
+  utterance.volume = 1;
 
   const voices = loadVoices();
-  const exact = voices.find((v) => v.lang.toLowerCase() === accent.toLowerCase());
-  const fallback = voices.find((v) => v.lang.toLowerCase().startsWith("en"));
+  const norm = accent.toLowerCase();
+  const exact =
+    voices.find((v) => v.lang.toLowerCase() === norm && v.localService) ??
+    voices.find((v) => v.lang.toLowerCase() === norm);
+  const fallback =
+    voices.find((v) => v.lang.toLowerCase().startsWith("en") && v.localService) ??
+    voices.find((v) => v.lang.toLowerCase().startsWith("en"));
   if (exact ?? fallback) utterance.voice = exact ?? fallback ?? null;
 
-  if (options.onEnd) {
-    utterance.onend = options.onEnd;
-    utterance.onerror = options.onEnd;
-  }
+  activeUtterance = utterance;
+  const finish = () => {
+    if (activeUtterance === utterance) activeUtterance = null;
+    options.onEnd?.();
+  };
+  utterance.onend = finish;
+  utterance.onerror = finish;
 
-  window.speechSynthesis.speak(utterance);
+  synth.speak(utterance);
 }
 
 export function stopSpeaking(): void {
@@ -103,6 +144,7 @@ export function stopSpeaking(): void {
     iosTts.postMessage({ action: "stop" });
     return;
   }
+  activeUtterance = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
