@@ -48,11 +48,16 @@ export default function PrivacyPolicyPage() {
       <section className="space-y-2 text-sm leading-relaxed text-ink/90">
         <h2 className="text-base font-bold text-ink">4. Liên hệ</h2>
         <p>
-          Mọi thắc mắc về quyền riêng tư và dữ liệu trên <strong>EnglishPath</strong> (
+          Mọi thắc mắc về quyền riêng tư, hỗ trợ kỹ thuật hoặc yêu cầu xóa dữ liệu trên{" "}
+          <strong>EnglishPath</strong> (
           <a href="https://english-path-six.vercel.app" className="font-semibold text-amber-700 underline">
             english-path-six.vercel.app
           </a>
-          ), vui lòng liên hệ quản trị viên ứng dụng qua địa chỉ email hỗ trợ được hiển thị trên màn hình đăng nhập Google.
+          ), vui lòng liên hệ qua email:{" "}
+          <a href="mailto:tuannhyc1@gmail.com" className="font-semibold text-amber-700 underline">
+            tuannhyc1@gmail.com
+          </a>
+          .
         </p>
       </section>
     </article>

@@ -13,6 +13,12 @@ export function Footer() {
             {dataMeta.lessons} bài từ vựng · {dataMeta.grammarTopics} chuyên đề ngữ pháp · {dataMeta.sounds} âm IPA ·{" "}
             {dataMeta.dictionary.total.toLocaleString("vi-VN")} mục từ điển CEFR.
           </p>
+          <p className="mt-2 text-xs text-muted">
+            Liên hệ:{" "}
+            <a href="mailto:tuannhyc1@gmail.com" className="font-semibold text-ink underline decoration-dotted hover:text-brand">
+              tuannhyc1@gmail.com
+            </a>
+          </p>
         </div>
 
         <div>
