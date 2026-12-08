@@ -343,15 +343,16 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
   const quizOverlay =
     match.status === "active" && match.question ? (
       <div className="rounded-xl border-2 border-ink bg-[#FAF6EE]/95 px-3 py-2 text-zinc-950 shadow-neo-sm">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-          <span>
-            Câu {match.round + 1} / {match.totalRounds}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold">
+          <span className="whitespace-nowrap">
+            Câu {match.round + 1}/{match.totalRounds}
           </span>
-          <span className="rounded border border-ink/70 bg-white px-1.5 py-0.5 text-[10px]">
-            {match.question.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · Đúng trước đánh {ARENA_FLAT_DAMAGE}
+          <span className="whitespace-nowrap rounded border border-ink/70 bg-white px-1.5 py-0.5 text-[10px]">
+            {match.question.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · -{ARENA_FLAT_DAMAGE} HP
           </span>
           <span
             className={cn(
+              "whitespace-nowrap",
               match.roundWinnerId === match.me.userId || match.opponent?.answeredCurrent
                 ? "text-emerald-700"
                 : match.roundWinnerId
@@ -363,16 +364,16 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
           </span>
         </div>
 
-        <p className="mt-1 text-center font-display text-xl font-bold leading-tight sm:text-2xl">
+        <p className="mt-1.5 text-center font-display text-xl font-bold leading-tight sm:text-2xl">
           {match.question.prompt}
         </p>
-        <p className="truncate text-center text-[10px] font-medium text-zinc-600">
+        <p className="mt-0.5 line-clamp-2 text-center text-[11px] font-medium leading-snug text-zinc-600">
           {match.myAnswer?.reason === "tab_switch"
             ? "⚠️ Chấm sai do chuyển tab!"
             : match.lastEvent?.message ?? `Ai trả lời đúng trước sẽ giành quyền tấn công (-${ARENA_FLAT_DAMAGE} HP)!`}
         </p>
 
-        <div className="mt-2 grid grid-cols-2 gap-1.5">
+        <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {match.question.options.map((opt, idx) => {
             const answerIndex = match.question?.answerIndex;
             let style = "bg-white hover:bg-amber-50";
@@ -390,14 +391,14 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
                 disabled={isLocked}
                 onClick={() => void submitChoice(idx)}
                 className={cn(
-                  "inline-flex items-center justify-start gap-1.5 rounded-lg border-2 border-ink px-2.5 py-1.5 text-left text-xs font-semibold text-zinc-950 transition active:translate-y-[1px] disabled:cursor-not-allowed",
+                  "inline-flex items-center justify-start gap-2 rounded-lg border-2 border-ink px-2.5 py-2 text-left text-xs font-semibold leading-snug text-zinc-950 transition active:translate-y-[1px] disabled:cursor-not-allowed sm:py-1.5",
                   style,
                 )}
               >
-                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-ink bg-paper text-[10px] font-bold">
+                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-ink bg-paper text-[10px] font-bold sm:h-4 sm:w-4">
                   {idx + 1}
                 </span>
-                <span className="truncate">{opt}</span>
+                <span className="break-words">{opt}</span>
               </button>
             );
           })}
@@ -473,7 +474,7 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
             <button
               type="button"
               onClick={() => void leaveOrForfeit()}
-              className="rounded-md border-2 border-ink bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm hover:bg-rose-100"
+              className="whitespace-nowrap rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm hover:bg-rose-100 sm:px-2.5"
             >
               {match.status === "finished" ? "← Về sảnh" : "🏳️ Đầu hàng"}
             </button>

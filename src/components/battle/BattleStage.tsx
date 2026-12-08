@@ -90,7 +90,30 @@ export function BattleStage({
 
   return (
     <div className="neo-card overflow-hidden p-0 select-none">
-      {/* Khung sân đấu 16:9 WebGL 3D Toon-Shading */}
+      {/* Thanh HUD phía trên tách riêng khỏi sân 3D -> KHÔNG bao giờ che nhân vật hay bản đồ trên điện thoại */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-[#FAF6EE] px-2.5 py-2 text-zinc-950 sm:px-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <span className="shrink-0 rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+            {map.level}
+          </span>
+          <span className="max-w-[165px] truncate rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm sm:max-w-none sm:px-2.5">
+            {map.name}
+          </span>
+          <span
+            title="Rời tab/cửa sổ bị chấm sai câu hiện tại; quá 3 lần tự động xử thua"
+            className={cn(
+              "shrink-0 whitespace-nowrap rounded-md border-2 border-ink px-2 py-0.5 text-[11px] font-bold shadow-neo-sm",
+              tabWarnings > 0 ? "bg-rose-500 text-white" : "bg-white text-zinc-900",
+            )}
+          >
+            🛡️ <span className="hidden sm:inline">Rời tab: </span>
+            {tabWarnings}/{maxTabWarnings}
+          </span>
+        </div>
+        <div className="shrink-0">{topControls}</div>
+      </div>
+
+      {/* Khung sân đấu 16:9 WebGL 3D Toon-Shading (thoáng 100%, không bị nút che) */}
       <div
         className={cn(
           "relative aspect-[16/9] w-full overflow-hidden bg-emerald-950",
@@ -117,28 +140,6 @@ export function BattleStage({
           className="pointer-events-none absolute inset-0 z-20 bg-white opacity-0"
           aria-hidden="true"
         />
-
-        {/* Điều khiển góc trên */}
-        <div className="relative z-30 flex items-center justify-between gap-2 px-3 pt-2.5 sm:px-4">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
-              {map.level}
-            </span>
-            <span className="rounded-md border-2 border-ink bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
-              {map.name}
-            </span>
-            <span
-              title="Rời tab/cửa sổ bị chấm sai câu hiện tại; quá 3 lần tự động xử thua"
-              className={cn(
-                "rounded-md border-2 border-ink px-2 py-0.5 text-[11px] font-bold shadow-neo-sm",
-                tabWarnings > 0 ? "bg-rose-500 text-white" : "bg-white/90 text-zinc-900",
-              )}
-            >
-              🛡️ Rời tab: {tabWarnings}/{maxTabWarnings}
-            </span>
-          </div>
-          {topControls}
-        </div>
 
         {/* Banner cảnh báo gian lận khi chuyển tab */}
         {cheatBanner ? (

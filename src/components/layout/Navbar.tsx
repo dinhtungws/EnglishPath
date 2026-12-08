@@ -55,8 +55,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-card/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2 font-display text-xl font-bold text-ink">
-          <MascotSvg className="mascot-wiggle h-9 w-9" />
+        <Link href="/" className="group flex shrink-0 items-center gap-1.5 font-display text-lg font-bold text-ink sm:gap-2 sm:text-xl">
+          <MascotSvg className="mascot-wiggle h-8 w-8 sm:h-9 sm:w-9" />
           <span className="transition-colors group-hover:text-brand">{SITE_NAME}</span>
           <span className="hidden rounded-md border-2 border-ink bg-accent px-1.5 py-0.5 text-[11px] font-bold text-zinc-950 transition-transform duration-200 group-hover:-rotate-3 sm:inline">
             A1→B2
@@ -144,7 +144,7 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <Link href="/login" className="neo-btn bg-ink px-3.5 py-1.5 text-sm text-card">
+            <Link href="/login" className="neo-btn shrink-0 whitespace-nowrap bg-ink px-2.5 py-1.5 text-xs text-card sm:px-3.5 sm:text-sm">
               Đăng nhập
             </Link>
           )}
