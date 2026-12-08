@@ -106,6 +106,11 @@ alter table public.pvp_history enable row level security;
 alter table public.pvp_queue enable row level security;
 alter table public.pvp_matches enable row level security;
 
+-- Cấp quyền đọc/ghi bảng trong schema public cho riêng service_role (giữ khóa tuyệt đối với anon/authenticated)
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+
 -- ============================================================================
 -- STORAGE BUCKET cho ảnh Avatar tải lên (public read, server-only write)
 -- ============================================================================

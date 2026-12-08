@@ -36,7 +36,6 @@ export async function GET() {
     ok: true,
     storage: configured ? "supabase" : "local-json",
     db: dbStatus,
-    ...(dbHint ? { dbHint } : {}),
     timestamp: new Date().toISOString(),
   });
 }
