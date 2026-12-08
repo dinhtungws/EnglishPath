@@ -6,7 +6,6 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const configured = isSupabaseConfigured();
   let dbStatus: "local" | "ok" | "missing_tables" | "auth_error" | "unreachable" = configured ? "ok" : "local";
-  let dbHint: string | undefined;
 
   if (configured) {
     try {
@@ -14,9 +13,7 @@ export async function GET() {
       if (sb) {
         const { error, status } = await sb.from("users").select("id").limit(1);
         if (error) {
-          const rawMsg = (error.message || "").slice(0, 120);
-          const msg = rawMsg.toLowerCase();
-          dbHint = `${status ?? "err"}:${error.code ?? "none"}:${rawMsg}`;
+          const msg = (error.message || "").toLowerCase();
           if (msg.includes("does not exist") || msg.includes("could not find the table") || msg.includes("schema cache") || error.code === "42P01" || error.code === "PGRST205") {
             dbStatus = "missing_tables";
           } else if (status === 401 || status === 403 || msg.includes("jwt") || msg.includes("api key") || msg.includes("invalid") || msg.includes("unauthorized")) {
@@ -26,9 +23,8 @@ export async function GET() {
           }
         }
       }
-    } catch (e) {
+    } catch {
       dbStatus = "unreachable";
-      dbHint = e instanceof Error ? e.message.slice(0, 120) : "network_error";
     }
   }
 
