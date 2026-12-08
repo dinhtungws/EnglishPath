@@ -1,5 +1,11 @@
 import crypto from "node:crypto";
-import { computeHeroStrike, HERO_BY_ID } from "../../components/battle/battle-data";
+import {
+  ARENA_FLAT_DAMAGE,
+  ARENA_MAX_HP,
+  ARENA_TOTAL_ROUNDS,
+  computeHeroStrike,
+  HERO_BY_ID,
+} from "../../components/battle/battle-data";
 import { evaluateTabPenalty, MAX_TAB_WARNINGS } from "../../lib/anti-cheat";
 import type { QuizQuestion } from "../../lib/quiz";
 import type { CefrLevel } from "../../types/content";
@@ -11,12 +17,12 @@ import type {
   PvpPlayerState,
 } from "./types";
 
-export const PVP_MAX_HP = 100;
-export const PVP_TOTAL_ROUNDS = 12;
+export const PVP_MAX_HP = ARENA_MAX_HP;
+export const PVP_TOTAL_ROUNDS = ARENA_TOTAL_ROUNDS;
 export const PVP_ROUND_SECONDS = 10;
 export const COUNTDOWN_MS = 1600;
-export const ROUND_TRANSITION_MS = 950;
-export const TAB_PENALTY_DAMAGE = 12;
+export const ROUND_TRANSITION_MS = 1050;
+export const TAB_PENALTY_DAMAGE = ARENA_FLAT_DAMAGE;
 export const TAB_DEBOUNCE_MS = 350;
 export const WAITING_TTL_MS = 10 * 60 * 1000;
 export const FINISHED_TTL_MS = 30 * 60 * 1000;
@@ -80,6 +86,7 @@ export function createWaitingMatch(
     round: 0,
     roundStartedAt: 0,
     roundAdvanceAt: null,
+    roundWinnerId: null,
     roundSeconds: PVP_ROUND_SECONDS,
     questions,
     players: [makePlayer(host, now), null],
@@ -112,6 +119,7 @@ export function createStartedMatch(
     round: 0,
     roundStartedAt: now + COUNTDOWN_MS,
     roundAdvanceAt: null,
+    roundWinnerId: null,
     roundSeconds: PVP_ROUND_SECONDS,
     questions,
     players: [makePlayer(a, now), makePlayer(b, now)],
@@ -201,6 +209,7 @@ export function applySyncTimers(match: PvpMatch, now: number): { changed: boolea
     match.round += 1;
     match.roundStartedAt = now;
     match.roundAdvanceAt = null;
+    match.roundWinnerId = null;
     changed = true;
   }
 
@@ -229,8 +238,9 @@ export function applySubmitAnswer(
   round: number,
   optionIndex: number,
   now: number,
-  random: () => number = Math.random,
+  _random: () => number = Math.random,
 ): TransitionResult {
+  void _random;
   const pair = pairFor(match, userId);
   if (!pair) return { ok: false, status: 403, error: "Bạn không thuộc trận đấu này." };
 
@@ -246,6 +256,9 @@ export function applySubmitAnswer(
   }
 
   const { me, opponent } = pair;
+  if (match.roundWinnerId) {
+    return { ok: false, status: 409, error: "Câu này đã có người trả lời đúng trước và giành quyền tấn công!" };
+  }
   if (me.answers[round]) {
     return { ok: false, status: 409, error: "Bạn chỉ được chọn đáp án 1 lần cho mỗi câu hỏi." };
   }
@@ -259,14 +272,15 @@ export function applySubmitAnswer(
   me.answers[round] = { picked: optionIndex, correct: isCorrect, reason: "choice", at: now };
 
   if (isCorrect) {
-    const elapsed = Math.max(0, (now - match.roundStartedAt) / 1000);
-    const timeLeft = Math.max(0, match.roundSeconds - elapsed);
+    // Người trả lời đúng ĐẦU TIÊN giành toàn quyền tấn công ở câu hỏi này!
+    match.roundWinnerId = me.userId;
     me.combo += 1;
     me.hits += 1;
+    opponent.combo = 0;
+
     const hero = HERO_BY_ID[me.heroId];
-    const strike = computeHeroStrike(hero, timeLeft, me.combo, random);
+    const strike = computeHeroStrike(hero);
     opponent.hp = Math.max(0, opponent.hp - strike.damage);
-    me.hp = Math.min(me.maxHp, me.hp + strike.heal);
 
     match.eventSeq += 1;
     match.lastEvent = {
@@ -276,10 +290,10 @@ export function applySubmitAnswer(
       defenderId: opponent.userId,
       heroId: me.heroId,
       damage: strike.damage,
-      heal: strike.heal,
-      isCrit: strike.isCrit,
+      heal: 0,
+      isCrit: false,
       reason: "hit",
-      message: `${me.name}: ${strike.label}`,
+      message: `⚡ ${me.name} trả lời đúng trước! ${strike.label}`,
       at: now,
     };
 
@@ -287,9 +301,14 @@ export function applySubmitAnswer(
       markFinished(match, me.userId, "ko", now);
       return { ok: true, changed: true, justFinished: true };
     }
-  } else {
-    me.combo = 0;
+
+    // Khóa lượt ngay sau khi có người đáp đúng trước & chuyển sang câu tiếp theo
+    match.roundAdvanceAt = now + ROUND_TRANSITION_MS;
+    return { ok: true, changed: true, justFinished: synced.justFinished };
   }
+
+  // Trả lời sai: mất chuỗi combo, đối thủ vẫn còn quyền trả lời câu này
+  me.combo = 0;
 
   if (opponent.answers[round] && match.roundAdvanceAt === null) {
     match.roundAdvanceAt = now + ROUND_TRANSITION_MS;
@@ -331,7 +350,7 @@ export function applyTabSwitch(match: PvpMatch, userId: string, now: number): Tr
       heroId: opponent.heroId,
       damage: 999,
       heal: 0,
-      isCrit: true,
+      isCrit: false,
       reason: "tab_forfeit",
       message: `🚫 ${me.name} bị xử thua vì rời cửa sổ quá ${MAX_TAB_WARNINGS} lần!`,
       at: now,
@@ -400,9 +419,10 @@ export function toPublicMatch(match: PvpMatch, viewerId: string, now: number = D
 
   const { me, opponent, isA } = pair;
   const myAnswer = me.answers[match.round] ?? null;
+  const roundWinnerId = match.roundWinnerId ?? null;
   const rawQ =
     match.status === "active" || match.status === "finished" ? match.questions[match.round] ?? null : null;
-  const revealAnswer = Boolean(myAnswer) || match.status === "finished";
+  const revealAnswer = Boolean(myAnswer) || Boolean(roundWinnerId) || match.status === "finished";
 
   const mapPlayer = (p: PvpPlayerState, playerIsA: boolean): PublicPvpPlayer => ({
     userId: p.userId,
@@ -444,6 +464,7 @@ export function toPublicMatch(match: PvpMatch, viewerId: string, now: number = D
     totalRounds: match.questions.length,
     roundSeconds: match.roundSeconds,
     roundTimeLeft,
+    roundWinnerId,
     question: rawQ
       ? {
           id: rawQ.id,

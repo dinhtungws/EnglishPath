@@ -1,0 +1,177 @@
+{
+  "slug": "mixed-conditionals",
+  "level": "B2",
+  "order": 19,
+  "title": "Câu điều kiện loại 3 & Điều kiện hỗn hợp",
+  "titleEn": "Third & Mixed Conditionals",
+  "summary": "Diễn tả sự tiếc nuối về quá khứ (loại 3) và mối liên hệ nhân quả giữa quá khứ không có thật với kết quả ở hiện tại (điều kiện hỗn hợp chuẩn B2).",
+  "sections": [
+    {
+      "heading": "Câu điều kiện loại 3 (Quá khứ hoàn toàn không có thật)",
+      "body": "Cấu trúc: If + S + had + V3/ed, S + would/could/might + have + V3/ed. Dùng để giả định điều trái ngược với những gì đã xảy ra trong quá khứ.",
+      "examples": [
+        {
+          "en": "If we had left earlier, we would have caught the ferry.",
+          "vi": "Nếu lúc đó chúng ta rời đi sớm hơn thì đã bắt kịp chuyến phà rồi."
+        },
+        {
+          "en": "She wouldn't have missed the deadline if she had backed up her files.",
+          "vi": "Cô ấy đã không trễ hạn nếu đã sao lưu tệp trước đó."
+        }
+      ]
+    },
+    {
+      "heading": "Câu điều kiện hỗn hợp (Mixed Conditionals)",
+      "body": "Loại phổ biến nhất: Giả định QUÁ KHỨ (If + had + V3) -> Kết quả HIỆN TẠI (would + V0, thường có 'now / today'). Dạng ngược lại: Tính cách/trạng thái HIỆN TẠI (If + V2/were) -> Kết quả QUÁ KHỨ (would have + V3).",
+      "examples": [
+        {
+          "en": "If I had accepted that scholarship, I would live in Berlin now.",
+          "vi": "Nếu ngày trước tôi nhận học bổng đó thì bây giờ tôi đã sống ở Berlin rồi."
+        },
+        {
+          "en": "If he were more careful, he wouldn't have broken the glass yesterday.",
+          "vi": "Nếu anh ấy cẩn thận hơn thì hôm qua đã không làm vỡ ly rồi."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Dạng",
+          "Mệnh đề If",
+          "Mệnh đề chính",
+          "Dấu hiệu"
+        ],
+        "rows": [
+          [
+            "Loại 3",
+            "had + V3",
+            "would have + V3",
+            "yesterday, last year"
+          ],
+          [
+            "Hỗn hợp 3 → 2",
+            "had + V3",
+            "would + V0",
+            "now, today, still"
+          ],
+          [
+            "Hỗn hợp 2 → 3",
+            "V2 / were",
+            "would have + V3",
+            "tính cách + mốc quá khứ"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Thấy 'now / today / right now' ở mệnh đề chính đi cùng 'If + had + V3' -> chọn ngay 'would + V0' (hỗn hợp 3 → 2).",
+    "Có thể đảo ngữ rút gọn 'If' ở loại 3: 'Had I known earlier, I would have helped.'",
+    "Tránh nhầm 'would have' vào mệnh đề If — mệnh đề If của loại 3 luôn dùng 'had + V3'."
+  ],
+  "exercises": [
+    {
+      "id": "mc-1",
+      "type": "choice",
+      "question": "If they ___ the map, they wouldn't have got lost yesterday.",
+      "options": [
+        "check",
+        "checked",
+        "had checked",
+        "would check"
+      ],
+      "answer": 2,
+      "explanation": "Điều kiện loại 3 (trái quá khứ) -> If + had + V3 (had checked)."
+    },
+    {
+      "id": "mc-2",
+      "type": "choice",
+      "question": "If I had studied medicine, I ___ a doctor now.",
+      "options": [
+        "would be",
+        "would have been",
+        "will be",
+        "am"
+      ],
+      "answer": 0,
+      "explanation": "Hỗn hợp 3 → 2: nguyên nhân quá khứ, kết quả ở hiện tại ('now') -> would be."
+    },
+    {
+      "id": "mc-3",
+      "type": "choice",
+      "question": "We ___ the match if our goalkeeper hadn't been injured.",
+      "options": [
+        "will win",
+        "would win",
+        "would have won",
+        "won"
+      ],
+      "answer": 2,
+      "explanation": "Loại 3 chuẩn: mệnh đề chính dùng would have + V3 -> would have won."
+    },
+    {
+      "id": "mc-4",
+      "type": "choice",
+      "question": "___ I known about the traffic jam, I would have taken the subway.",
+      "options": [
+        "If",
+        "Were",
+        "Had",
+        "Should"
+      ],
+      "answer": 2,
+      "explanation": "Đảo ngữ điều kiện loại 3 bỏ 'If' -> Had + S + V3."
+    },
+    {
+      "id": "mc-5",
+      "type": "choice",
+      "question": "If she weren't afraid of heights, she ___ the mountain tour last week.",
+      "options": [
+        "would join",
+        "would have joined",
+        "joined",
+        "will join"
+      ],
+      "answer": 1,
+      "explanation": "Hỗn hợp 2 → 3: đặc điểm hiện tại (afraid of heights) ảnh hưởng sự kiện quá khứ ('last week') -> would have joined."
+    },
+    {
+      "id": "mc-6",
+      "type": "choice",
+      "question": "If you hadn't stayed up so late, you ___ so sleepy right now.",
+      "options": [
+        "wouldn't feel",
+        "wouldn't have felt",
+        "won't feel",
+        "didn't feel"
+      ],
+      "answer": 0,
+      "explanation": "Kết quả ở hiện tại ('right now') -> wouldn't feel."
+    },
+    {
+      "id": "mc-7",
+      "type": "choice",
+      "question": "He could have passed the exam if he ___ more carefully.",
+      "options": [
+        "prepared",
+        "prepares",
+        "had prepared",
+        "would prepare"
+      ],
+      "answer": 2,
+      "explanation": "Mệnh đề chính 'could have passed' (loại 3) -> mệnh đề If dùng 'had prepared'."
+    },
+    {
+      "id": "mc-8",
+      "type": "choice",
+      "question": "If we hadn't missed the flight, we ___ on the beach right now.",
+      "options": [
+        "would relax",
+        "would be relaxing",
+        "would have relaxed",
+        "relaxed"
+      ],
+      "answer": 1,
+      "explanation": "Hành động giả định đang diễn ra ngay lúc này ('right now') -> would be relaxing."
+    }
+  ]
+}

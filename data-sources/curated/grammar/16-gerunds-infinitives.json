@@ -1,0 +1,181 @@
+{
+  "slug": "gerunds-infinitives",
+  "level": "B1",
+  "order": 13,
+  "title": "Danh động từ (V-ing) & Động từ nguyên mẫu (to V)",
+  "titleEn": "Gerunds & Infinitives",
+  "summary": "Nắm chắc nhóm động từ đi với V-ing, nhóm đi với to V và các động từ đổi nghĩa (remember, stop, try, forget) để viết và nói chính xác ở trình độ B1.",
+  "sections": [
+    {
+      "heading": "Khi nào dùng V-ing (Gerund)?",
+      "body": "Dùng V-ing làm chủ ngữ câu, đứng ngay sau MỌI giới từ (in, on, at, about, of, without, look forward to) và sau nhóm động từ: enjoy, avoid, finish, mind, suggest, keep, practice, consider.",
+      "examples": [
+        {
+          "en": "Reading every night improves your vocabulary.",
+          "vi": "Đọc sách mỗi tối giúp cải thiện vốn từ vựng của bạn."
+        },
+        {
+          "en": "She is interested in learning foreign cultures.",
+          "vi": "Cô ấy thích thú với việc tìm hiểu các nền văn hóa nước ngoài."
+        },
+        {
+          "en": "They suggested taking the earlier train.",
+          "vi": "Họ gợi ý đi chuyến tàu sớm hơn."
+        }
+      ]
+    },
+    {
+      "heading": "Khi nào dùng to V (Infinitive) & Động từ đổi nghĩa?",
+      "body": "Dùng 'to V' để chỉ mục đích, sau tính từ (happy to help, easy to learn) và sau nhóm động từ: decide, plan, hope, promise, refuse, manage, afford, agree, expect. Lưu ý một số động từ đổi nghĩa rõ rệt khi đổi dạng!",
+      "examples": [
+        {
+          "en": "We decided to move to a quieter neighbourhood.",
+          "vi": "Chúng tôi quyết định chuyển sang khu dân cư yên tĩnh hơn."
+        },
+        {
+          "en": "I stopped smoking last year. (bỏ hẳn)",
+          "vi": "Tôi đã bỏ hút thuốc năm ngoái."
+        },
+        {
+          "en": "I stopped to buy a bottle of water. (dừng lại để làm việc khác)",
+          "vi": "Tôi dừng lại để mua một chai nước."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Động từ",
+          "+ V-ing",
+          "+ to V"
+        ],
+        "rows": [
+          [
+            "remember / forget",
+            "nhớ/quên việc ĐÃ làm",
+            "nhớ/quên việc PHẢI làm"
+          ],
+          [
+            "stop",
+            "dừng hẳn việc đang làm",
+            "dừng lại để làm việc khác"
+          ],
+          [
+            "try",
+            "thử nghiệm một cách mới",
+            "cố gắng nỗ lực làm gì"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Sau 'look forward to', 'be used to', 'object to', chữ 'to' là GIỚI TỪ nên theo sau phải là V-ing (I look forward to seeing you).",
+    "Ghi nhớ câu thần chú sau giới từ luôn cộng V-ing — áp dụng đúng tới 95% bài tập.",
+    "Phân biệt 'remember locking the door' (nhớ mình đã khóa rồi) vs 'remember to lock the door' (nhớ phải khóa cửa trước khi đi)."
+  ],
+  "exercises": [
+    {
+      "id": "gi-1",
+      "type": "choice",
+      "question": "I really enjoy ___ podcasts while commuting.",
+      "options": [
+        "listen",
+        "to listen",
+        "listening",
+        "listened"
+      ],
+      "answer": 2,
+      "explanation": "Sau 'enjoy' luôn dùng V-ing -> listening."
+    },
+    {
+      "id": "gi-2",
+      "type": "choice",
+      "question": "She promised ___ me as soon as she arrived.",
+      "options": [
+        "calling",
+        "to call",
+        "call",
+        "called"
+      ],
+      "answer": 1,
+      "explanation": "Sau 'promise' dùng to V -> to call."
+    },
+    {
+      "id": "gi-3",
+      "type": "choice",
+      "question": "We look forward to ___ you at the conference.",
+      "options": [
+        "meet",
+        "met",
+        "meeting",
+        "to meet"
+      ],
+      "answer": 2,
+      "explanation": "Trong 'look forward to', 'to' là giới từ nên theo sau là V-ing -> meeting."
+    },
+    {
+      "id": "gi-4",
+      "type": "choice",
+      "question": "Please remember ___ off the lights before leaving.",
+      "options": [
+        "turning",
+        "to turn",
+        "turn",
+        "turned"
+      ],
+      "answer": 1,
+      "explanation": "Nhắc nhở việc cần phải làm sắp tới -> remember to turn."
+    },
+    {
+      "id": "gi-5",
+      "type": "choice",
+      "question": "He avoided ___ eye contact during the interview.",
+      "options": [
+        "make",
+        "to make",
+        "making",
+        "made"
+      ],
+      "answer": 2,
+      "explanation": "Sau 'avoid' luôn dùng V-ing -> making."
+    },
+    {
+      "id": "gi-6",
+      "type": "choice",
+      "question": "On our way home, we stopped ___ some fresh fruit.",
+      "options": [
+        "buying",
+        "buy",
+        "to buy",
+        "bought"
+      ],
+      "answer": 2,
+      "explanation": "Dừng hành trình lại để làm việc khác -> stop to buy."
+    },
+    {
+      "id": "gi-7",
+      "type": "choice",
+      "question": "It is important ___ regularly if you want to keep your streak.",
+      "options": [
+        "practice",
+        "practicing",
+        "to practice",
+        "practiced"
+      ],
+      "answer": 2,
+      "explanation": "Cấu trúc 'It is + tính từ + to V' -> to practice."
+    },
+    {
+      "id": "gi-8",
+      "type": "choice",
+      "question": "Thank you for ___ me solve this tricky problem.",
+      "options": [
+        "help",
+        "to help",
+        "helped",
+        "helping"
+      ],
+      "answer": 3,
+      "explanation": "Sau giới từ 'for' dùng V-ing -> helping."
+    }
+  ]
+}

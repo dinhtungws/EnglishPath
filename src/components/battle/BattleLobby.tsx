@@ -1,23 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { LEVEL_IDS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { CefrLevel } from "@/types/content";
-import { BATTLE_HEROES, BATTLE_MAPS, pickOpponentHero } from "./battle-data";
-import { AnimatedMapBg } from "./maps/AnimatedMapBg";
+import { ARENA_FLAT_DAMAGE, BATTLE_HEROES, BATTLE_MAPS, pickOpponentHero } from "./battle-data";
+import { playSkillSfx } from "./battle-sfx";
+import { MAP_BGM_TRACKS } from "./bgm-tracks";
 import { ChibiFighter } from "./sprites/ChibiFighter";
-import type { BattleHero, HeroId } from "./types";
-import { SkillVfxLayer } from "./vfx/SkillVfxLayer";
+import { BattleScene3D } from "./three/BattleScene3D";
+import type { ActiveTurnFx, BattleHero, FighterState } from "./types";
 
 interface BattleLobbyProps {
   level: CefrLevel;
   hero: BattleHero;
   totalRounds: number;
   roundSeconds: number;
+  previewingBgm: boolean;
+  onTogglePreviewBgm: () => void;
   onSelectLevel: (level: CefrLevel) => void;
   onSelectHero: (hero: BattleHero) => void;
   onStart: () => void;
@@ -28,29 +31,140 @@ export function BattleLobby({
   hero,
   totalRounds,
   roundSeconds,
+  previewingBgm,
+  onTogglePreviewBgm,
   onSelectLevel,
   onSelectHero,
   onStart,
 }: BattleLobbyProps) {
-  const [previewSkill, setPreviewSkill] = useState<{ heroId: HeroId; seq: number } | null>(null);
+  const [previewState, setPreviewState] = useState<FighterState>("idle");
+  const [oppPreviewState, setOppPreviewState] = useState<FighterState>("idle");
+  const [previewDash, setPreviewDash] = useState(false);
+  const [previewVfx, setPreviewVfx] = useState<ActiveTurnFx | null>(null);
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
   const activeMap = BATTLE_MAPS[level];
+  const activeTrack = MAP_BGM_TRACKS[level];
   const opponent = pickOpponentHero(level, hero.id);
 
+  useEffect(() => {
+    return () => timersRef.current.forEach(clearTimeout);
+  }, []);
+
+  function clearPreviewTimers() {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  }
+
+  /** Nhấn chọn nhân vật -> cho nhân vật 3D lao lên tung chiêu 3D thật ngay trên sân khấu xem trước! */
   function triggerPreview(target: BattleHero) {
     onSelectHero(target);
+    clearPreviewTimers();
     const seq = Date.now();
-    setPreviewSkill({ heroId: target.id, seq });
-    setTimeout(() => {
-      setPreviewSkill((cur) => (cur?.seq === seq ? null : cur));
-    }, 680);
+    setPreviewState("dash");
+    setPreviewDash(true);
+
+    timersRef.current.push(
+      setTimeout(() => {
+        setPreviewState("attack");
+        setOppPreviewState("hurt");
+        setPreviewVfx({
+          seq,
+          attacker: "player",
+          heroId: target.id,
+          damage: ARENA_FLAT_DAMAGE,
+          heal: 0,
+          isCrit: false,
+        });
+        playSkillSfx(target.id, false);
+      }, 170),
+    );
+    timersRef.current.push(
+      setTimeout(() => {
+        setPreviewDash(false);
+        setPreviewState("idle");
+        setOppPreviewState("idle");
+        setPreviewVfx(null);
+      }, 860),
+    );
   }
 
   return (
     <div className="space-y-6">
-      {/* 1. Chọn bản đồ động theo cấp độ */}
+      {/* Khung xem trước sân đấu 3D Toon-Shading trực tiếp (1 WebGL context duy nhất) */}
+      <Card className="overflow-hidden p-0">
+        <div className="relative aspect-[16/9] max-h-[360px] w-full overflow-hidden bg-emerald-950">
+          <BattleScene3D
+            level={level}
+            playerHeroId={hero.id}
+            opponentHeroId={opponent.id}
+            playerAttackStyle={hero.attackStyle}
+            opponentAttackStyle={opponent.attackStyle}
+            playerState={previewState}
+            opponentState={oppPreviewState}
+            playerDashingIn={previewDash}
+            opponentDashingIn={false}
+            activeVfx={previewVfx}
+            className="absolute inset-0 h-full w-full"
+          />
+
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+                3D TOON · {activeMap.level}
+              </span>
+              <span className="rounded-md border-2 border-ink bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+                {activeMap.name}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onTogglePreviewBgm}
+              title={`Nhạc nền ${activeMap.level}: ${activeTrack.title} (${activeTrack.mood})`}
+              className={cn(
+                "pointer-events-auto neo-btn px-3 py-1 text-xs",
+                previewingBgm ? "bg-ink text-card" : "bg-white/95 text-zinc-950 hover:bg-amber-100",
+              )}
+            >
+              {previewingBgm ? (
+                <>
+                  <span className="bgm-eq" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span>Dừng · {activeTrack.title}</span>
+                </>
+              ) : (
+                <>
+                  <span>🎵</span>
+                  <span>Nghe thử nhạc {activeMap.level}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-zinc-950/80 via-zinc-950/35 to-transparent px-4 py-3 text-white">
+            <p className="text-xs font-semibold sm:text-sm">
+              <strong className="text-amber-300">{hero.name}</strong> vs{" "}
+              <strong className="text-rose-300">{opponent.name}</strong> · Nhấn chọn nhân vật bên dưới để xem thử chiêu 3D!
+            </p>
+            <Button
+              variant="bad"
+              size="md"
+              onClick={onStart}
+              className="pointer-events-auto shrink-0"
+            >
+              ⚔️ Vào đấu ngay
+            </Button>
+          </div>
+        </div>
+      </Card>
+
+      {/* 1. Chọn bản đồ 3D theo cấp độ */}
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">1. Chọn bản đồ đấu trường (A1–B2)</h2>
+          <h2 className="text-xl font-bold">1. Chọn bản đồ đấu trường 3D (A1–B2)</h2>
           <Badge className="bg-accent">
             {activeMap.level} · Đối thủ: {opponent.name} ({activeMap.bossHp} HP)
           </Badge>
@@ -59,33 +173,51 @@ export function BattleLobby({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {LEVEL_IDS.map((lvl) => {
             const map = BATTLE_MAPS[lvl];
+            const track = MAP_BGM_TRACKS[lvl];
             const selected = lvl === level;
+            const themeBg: Record<CefrLevel, string> = {
+              A1: "from-[#6ECAC0] via-[#3F8E5C] to-[#DFD3A6]",
+              A2: "from-[#38BDF8] via-[#0EA5B7] to-[#EFE6CE]",
+              B1: "from-[#282857] via-[#6B4C8A] to-[#E69D5C]",
+              B2: "from-[#19173E] via-[#52256E] to-[#F5A45B]",
+            };
             return (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => onSelectLevel(lvl)}
                 className={cn(
-                  "neo-surface group overflow-hidden rounded-2xl border-2 border-ink text-left transition",
+                  "neo-surface group overflow-hidden rounded-2xl border-2 border-ink text-left active:translate-x-[1px] active:translate-y-[1px] active:shadow-neo-sm",
                   selected
-                    ? "ring-4 ring-accent shadow-neo-lg -translate-y-0.5"
-                    : "bg-card shadow-neo-sm hover:-translate-y-0.5",
+                    ? "-translate-y-1 ring-4 ring-accent shadow-neo-lg"
+                    : "bg-card shadow-neo-sm hover:-translate-x-[1px] hover:-translate-y-1 hover:shadow-neo-lg",
                 )}
               >
-                <div className="relative h-28 w-full overflow-hidden border-b-2 border-ink bg-zinc-900">
-                  <AnimatedMapBg level={lvl} className="h-full w-full" />
+                <div className={cn("relative h-16 w-full bg-gradient-to-br border-b-2 border-ink", themeBg[lvl])}>
                   <span className="absolute left-2 top-2 rounded-lg border-2 border-ink bg-accent px-2 py-0.5 text-xs font-bold text-zinc-950">
                     {map.level}
                   </span>
                   {selected ? (
-                    <span className="absolute right-2 top-2 rounded-lg border-2 border-ink bg-good px-2 py-0.5 text-[11px] font-bold text-white">
-                      Đã chọn
+                    <span className="motion-pop absolute right-2 top-2 rounded-lg border-2 border-ink bg-good px-2 py-0.5 text-[11px] font-bold text-white">
+                      Đang xem 3D
                     </span>
                   ) : null}
                 </div>
                 <div className="p-3">
                   <p className="font-display text-base font-bold">{map.name}</p>
                   <p className="text-xs text-muted">{map.subtitle}</p>
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-ink/25 bg-paper px-1.5 py-0.5 text-[10px] font-semibold text-ink">
+                    {selected && previewingBgm ? (
+                      <span className="bgm-eq text-brand" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : (
+                      <span>🎵</span>
+                    )}
+                    <span className="truncate">{track.title}</span>
+                  </p>
                 </div>
               </button>
             );
@@ -93,43 +225,33 @@ export function BattleLobby({
         </div>
       </Card>
 
-      {/* 2. Chọn nhân vật (hoạt ảnh sống + xem trước chiêu thức khi nhấn) */}
+      {/* 2. Chọn nhân vật (nhấn để xem tung chiêu 3D trực tiếp ở khung trên) */}
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">2. Chọn nhân vật (nhấn để xem hoạt ảnh chiêu thức)</h2>
-          <span className="text-xs text-muted">Mỗi nhân vật có hoạt ảnh đánh & hiệu ứng skill riêng</span>
+          <h2 className="text-xl font-bold">2. Chọn nhân vật 3D (nhấn để thử chiêu thức 3D)</h2>
+          <span className="text-xs text-muted">
+            Mọi tướng gây đồng đều {ARENA_FLAT_DAMAGE} sát thương · Không bạo kích · Đáp đúng trước được tấn công
+          </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BATTLE_HEROES.map((item) => {
             const selected = item.id === hero.id;
-            const previewing = previewSkill?.heroId === item.id;
-
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => triggerPreview(item)}
                 className={cn(
-                  "neo-surface flex flex-col justify-between rounded-2xl border-2 border-ink p-3 text-left transition",
+                  "neo-surface group flex flex-col justify-between rounded-2xl border-2 border-ink p-3 text-left active:translate-x-[1px] active:translate-y-[1px] active:shadow-neo-sm",
                   selected
-                    ? `${item.accentClass} text-zinc-950 shadow-neo-lg -translate-y-0.5`
-                    : "bg-card text-ink shadow-neo-sm hover:-translate-y-0.5 hover:bg-paper",
+                    ? `${item.accentClass} -translate-y-1 text-zinc-950 shadow-neo-lg`
+                    : "bg-card text-ink shadow-neo-sm hover:-translate-x-[1px] hover:-translate-y-1 hover:bg-paper hover:shadow-neo-lg",
                 )}
               >
                 <div>
-                  <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border-2 border-ink/20 bg-paper">
-                    <ChibiFighter
-                      heroId={item.id}
-                      state={previewing ? "attack" : "idle"}
-                      facing="right"
-                      className="h-28 w-28"
-                    />
-                    {previewing ? (
-                      <div key={previewSkill.seq} className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <SkillVfxLayer heroId={item.id} direction="right" isCrit={false} />
-                      </div>
-                    ) : null}
+                  <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-xl border-2 border-ink/20 bg-paper">
+                    <ChibiFighter heroId={item.id} state="idle" facing="right" className="h-24 w-24" />
                   </div>
 
                   <div className="mt-3 flex items-center justify-between">
@@ -156,7 +278,8 @@ export function BattleLobby({
           <div className="text-sm text-muted">
             Trận đấu: <strong className="text-ink">{hero.name}</strong> vs{" "}
             <strong className="text-ink">{opponent.name}</strong> tại{" "}
-            <strong className="text-ink">{activeMap.name}</strong> ({totalRounds} câu · {roundSeconds}s/câu · Thắng{" "}
+            <strong className="text-ink">{activeMap.name}</strong> ({totalRounds} câu · {roundSeconds}s/câu · Đúng
+            trước đánh <strong className="text-ink">{ARENA_FLAT_DAMAGE} HP</strong> · Thắng{" "}
             <strong className="text-good">+15 XP</strong>)
           </div>
           <Button variant="bad" size="lg" onClick={onStart}>

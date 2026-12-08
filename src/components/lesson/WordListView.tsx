@@ -15,13 +15,16 @@ export function WordListView({ words }: WordListViewProps) {
   const { progress } = useProgress();
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="motion-stagger grid gap-4 md:grid-cols-2">
       {words.map((item) => {
         const card = progress.words[item.id];
         const box = card?.box ?? 0;
 
         return (
-          <Card key={item.id} className="flex flex-col justify-between gap-3">
+          <Card
+            key={item.id}
+            className="flex flex-col justify-between gap-3 hover:-translate-y-0.5 hover:shadow-neo-lg"
+          >
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div>

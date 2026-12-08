@@ -1,0 +1,173 @@
+{
+  "slug": "cleft-subjunctive",
+  "level": "B2",
+  "order": 22,
+  "title": "Câu chẻ nhấn mạnh & Thức giả định (Cleft & Subjunctive)",
+  "titleEn": "Cleft Sentences & Subjunctive Mood",
+  "summary": "Nhấn mạnh đúng trọng tâm thông tin bằng câu chẻ (It is... that / What... is) và sử dụng thức giả định trang trọng (suggest / essential that S + V0) chuẩn viết luận B2.",
+  "sections": [
+    {
+      "heading": "Câu chẻ nhấn mạnh (It-cleft & What-cleft)",
+      "body": "Dùng 'It is/was + [thành phần cần nhấn] + that/who + ...' hoặc 'What + S + V + is/was + ...' để làm nổi bật chủ thể, thời gian, nơi chốn hoặc ý kiến quan trọng nhất.",
+      "examples": [
+        {
+          "en": "It was her calm attitude that impressed the judges.",
+          "vi": "Chính thái độ điềm tĩnh của cô ấy là điều gây ấn tượng với ban giám khảo."
+        },
+        {
+          "en": "What learners need most is consistent daily practice.",
+          "vi": "Điều người học cần nhất chính là sự luyện tập đều đặn mỗi ngày."
+        }
+      ]
+    },
+    {
+      "heading": "Thức giả định trang trọng (Mandative Subjunctive)",
+      "body": "Sau các động từ (suggest, recommend, insist, demand, propose, require) và tính từ (essential, vital, important, crucial, necessary) + that + S + (should) + V0 (luôn nguyên mẫu không chia -s, to be giữ nguyên 'be'!).",
+      "examples": [
+        {
+          "en": "The committee recommended that every applicant submit a portfolio.",
+          "vi": "Hội đồng khuyến nghị mọi ứng viên nộp hồ sơ năng lực."
+        },
+        {
+          "en": "It is essential that the data be verified before publication.",
+          "vi": "Việc dữ liệu được xác minh trước khi công bố là vô cùng thiết yếu."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Cấu trúc",
+          "Công thức",
+          "Ví dụ chuẩn B2"
+        ],
+        "rows": [
+          [
+            "It-cleft",
+            "It is/was + X + that/who + ...",
+            "It is practice that builds fluency."
+          ],
+          [
+            "What-cleft",
+            "What + S + V + is/was + X",
+            "What matters most is clarity."
+          ],
+          [
+            "Subjunctive",
+            "V/Adj + that + S + (not) V0",
+            "It is vital that he be on time."
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Trong thức giả định, động từ đứng sau 'that + he/she/it' KHÔNG thêm -s và phủ định chỉ thêm 'not' ngay trước V0 (that he not leave).",
+    "Với thể bị động trong thức giả định, luôn dùng 'be + V3' (that the report be submitted).",
+    "Dùng 'What + S + V + is...' rất hay để mở đầu câu luận điểm trong văn viết học thuật B2."
+  ],
+  "exercises": [
+    {
+      "id": "cfs-1",
+      "type": "choice",
+      "question": "It was the final question ___ decided the winner.",
+      "options": [
+        "who",
+        "where",
+        "that",
+        "what"
+      ],
+      "answer": 2,
+      "explanation": "Câu chẻ nhấn mạnh sự vật 'the final question' -> dùng 'that'."
+    },
+    {
+      "id": "cfs-2",
+      "type": "choice",
+      "question": "___ I appreciate most about this platform is the clear roadmap.",
+      "options": [
+        "That",
+        "What",
+        "Which",
+        "It"
+      ],
+      "answer": 1,
+      "explanation": "Câu chẻ nhấn mạnh 'Điều mà tôi đánh giá cao nhất' -> What + S + V + is..."
+    },
+    {
+      "id": "cfs-3",
+      "type": "choice",
+      "question": "The doctor recommended that he ___ more vegetables.",
+      "options": [
+        "eats",
+        "ate",
+        "eat",
+        "eating"
+      ],
+      "answer": 2,
+      "explanation": "Thức giả định sau 'recommend that': động từ luôn nguyên mẫu V0 -> eat."
+    },
+    {
+      "id": "cfs-4",
+      "type": "choice",
+      "question": "It is essential that every passenger ___ present twenty minutes early.",
+      "options": [
+        "is",
+        "are",
+        "be",
+        "was"
+      ],
+      "answer": 2,
+      "explanation": "Thức giả định với 'to be' luôn giữ nguyên dạng 'be' cho mọi chủ ngữ."
+    },
+    {
+      "id": "cfs-5",
+      "type": "choice",
+      "question": "The manager insisted that the report ___ submitted by Friday.",
+      "options": [
+        "is",
+        "be",
+        "was",
+        "being"
+      ],
+      "answer": 1,
+      "explanation": "Thức giả định thể bị động sau 'insist that' -> be + V3 (be submitted)."
+    },
+    {
+      "id": "cfs-6",
+      "type": "choice",
+      "question": "It was in 2024 ___ they launched the green energy project.",
+      "options": [
+        "when",
+        "which",
+        "that",
+        "what"
+      ],
+      "answer": 2,
+      "explanation": "Câu chẻ nhấn mạnh trạng ngữ 'in 2024' chuẩn nhất dùng 'that'."
+    },
+    {
+      "id": "cfs-7",
+      "type": "choice",
+      "question": "The teacher suggested that she ___ give up too soon.",
+      "options": [
+        "doesn't",
+        "didn't",
+        "not",
+        "isn't"
+      ],
+      "answer": 2,
+      "explanation": "Phủ định của thức giả định đặt 'not' trực tiếp trước V0 -> that she not give up."
+    },
+    {
+      "id": "cfs-8",
+      "type": "choice",
+      "question": "What the city urgently needs ___ reliable public transport.",
+      "options": [
+        "are",
+        "is",
+        "were",
+        "be"
+      ],
+      "answer": 1,
+      "explanation": "Mệnh đề 'What...' làm chủ ngữ số ít đi với danh từ không đếm được -> is."
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 import type { CefrLevel } from "@/types/content";
 
 export const SITE_NAME = "EnglishPath";
-export const SITE_TAGLINE = "Học tiếng Anh từ con số 0 đến IELTS 6.5";
+export const SITE_TAGLINE = "Học tiếng Anh chuẩn CEFR từ A1 đến B2";
 
 export interface LevelInfo {
   id: CefrLevel;
   name: string;
   /** Mô tả ngắn bằng tiếng Việt. */
   description: string;
-  /** Mức IELTS tham khảo tương ứng. */
-  ielts: string;
-  /** Số từ vựng ước tính cần nắm ở cấp độ (CEFR-J). */
+  /** Nhãn mục tiêu năng lực chuẩn CEFR. */
+  cefrTag: string;
+  /** Kỹ năng trọng tâm ở cấp độ. */
   skills: string[];
   /** Lớp CSS màu cho huy hiệu cấp độ. */
   badgeClass: string;
@@ -20,33 +20,33 @@ export const LEVELS: LevelInfo[] = [
   {
     id: "A1",
     name: "Sơ cấp",
-    description: "Giao tiếp rất cơ bản: chào hỏi, giới thiệu bản thân, nói về đồ vật quen thuộc.",
-    ielts: "Dưới 3.0",
-    skills: ["Chào hỏi, giới thiệu", "Câu đơn giản với to be", "Số đếm, thời gian, đồ ăn"],
+    description: "Giao tiếp rất cơ bản: chào hỏi, giới thiệu bản thân, lớp học và đồ vật quen thuộc.",
+    cefrTag: "CEFR A1 · Khởi đầu",
+    skills: ["Chào hỏi, giới thiệu", "Câu đơn giản với to be & hiện tại đơn", "Từ vựng đời sống cơ bản"],
     badgeClass: "bg-emerald-300",
   },
   {
     id: "A2",
     name: "Cơ bản",
-    description: "Nói về sinh hoạt hằng ngày, mua sắm, du lịch, sức khoẻ bằng câu ngắn.",
-    ielts: "Khoảng 3.0 – 4.0",
-    skills: ["Quá khứ & tương lai đơn giản", "So sánh", "Hội thoại thường ngày"],
+    description: "Nói về sinh hoạt hằng ngày, mua sắm, du lịch, sức khoẻ, thể thao và giao tiếp tự tin hơn.",
+    cefrTag: "CEFR A2 · Giao tiếp cơ bản",
+    skills: ["Quá khứ đơn, tiếp diễn & tương lai", "So sánh & động từ khuyết thiếu", "Hội thoại thường ngày"],
     badgeClass: "bg-sky-300",
   },
   {
     id: "B1",
     name: "Trung cấp",
-    description: "Diễn đạt ý kiến, kể trải nghiệm, hiểu ý chính của văn bản quen thuộc.",
-    ielts: "Khoảng 4.0 – 5.0",
-    skills: ["Hiện tại hoàn thành", "Câu điều kiện", "Viết đoạn văn ngắn"],
+    description: "Diễn đạt ý kiến, kể trải nghiệm, phân tích tình huống và hiểu ý chính văn bản quen thuộc.",
+    cefrTag: "CEFR B1 · Độc lập",
+    skills: ["Hiện tại hoàn thành & tiếp diễn", "Câu điều kiện, V-ing / to V", "Viết đoạn văn mạch lạc"],
     badgeClass: "bg-amber-300",
   },
   {
     id: "B2",
     name: "Trung - cao cấp",
-    description: "Hiểu văn bản phức tạp, tranh luận, viết bài luận. Đây là mục tiêu IELTS 6.5.",
-    ielts: "Khoảng 5.5 – 6.5",
-    skills: ["Câu bị động, mệnh đề quan hệ", "Từ nối học thuật", "Viết Task 1 & Task 2"],
+    description: "Hiểu văn bản phức tạp, tranh luận học thuật, viết luận chặt chẽ và giao tiếp tự tin ở chuẩn B2.",
+    cefrTag: "CEFR B2 · Thành thạo",
+    skills: ["Bị động, mệnh đề quan hệ, đảo ngữ", "Điều kiện hỗn hợp, câu chẻ & giả định", "Lập luận & viết luận học thuật"],
     badgeClass: "bg-rose-300",
   },
 ];

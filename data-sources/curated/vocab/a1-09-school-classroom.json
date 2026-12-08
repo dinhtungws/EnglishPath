@@ -1,0 +1,93 @@
+{
+  "id": "a1-09",
+  "level": "A1",
+  "title": "Lớp học & đồ dùng học tập",
+  "titleEn": "School & classroom objects",
+  "icon": "🎒",
+  "words": [
+    {
+      "word": "book",
+      "pos": "noun",
+      "vi": "quyển sách",
+      "example": "Please open your book to page ten.",
+      "exampleVi": "Vui lòng mở sách của bạn ra trang mười."
+    },
+    {
+      "word": "pen",
+      "pos": "noun",
+      "vi": "cây bút mực",
+      "example": "Can I borrow your blue pen?",
+      "exampleVi": "Tôi có thể mượn cây bút xanh của bạn không?"
+    },
+    {
+      "word": "pencil",
+      "pos": "noun",
+      "vi": "bút chì",
+      "example": "She draws a house with a pencil.",
+      "exampleVi": "Cô ấy vẽ một ngôi nhà bằng bút chì."
+    },
+    {
+      "word": "desk",
+      "pos": "noun",
+      "vi": "bàn học, bàn làm việc",
+      "example": "My notebook is on the desk.",
+      "exampleVi": "Quyển vở của tôi đang ở trên bàn học."
+    },
+    {
+      "word": "class",
+      "pos": "noun",
+      "vi": "lớp học, tiết học",
+      "example": "Our English class starts at eight.",
+      "exampleVi": "Tiết học tiếng Anh của chúng tôi bắt đầu lúc tám giờ."
+    },
+    {
+      "word": "student",
+      "pos": "noun",
+      "vi": "học sinh, sinh viên",
+      "example": "Every student has a new textbook.",
+      "exampleVi": "Mỗi học sinh đều có một quyển sách giáo khoa mới."
+    },
+    {
+      "word": "board",
+      "pos": "noun",
+      "vi": "tấm bảng",
+      "example": "Look at the words on the board.",
+      "exampleVi": "Hãy nhìn các từ viết trên bảng."
+    },
+    {
+      "word": "paper",
+      "pos": "noun",
+      "vi": "tờ giấy",
+      "example": "Write your answer on a sheet of paper.",
+      "exampleVi": "Hãy viết câu trả lời của bạn lên một tờ giấy."
+    },
+    {
+      "word": "lesson",
+      "pos": "noun",
+      "vi": "bài học",
+      "example": "Today we have a fun lesson.",
+      "exampleVi": "Hôm nay chúng ta có một bài học thú vị."
+    },
+    {
+      "word": "homework",
+      "pos": "noun",
+      "vi": "bài tập về nhà",
+      "example": "I always finish my homework before dinner.",
+      "exampleVi": "Tôi luôn làm xong bài tập về nhà trước bữa tối."
+    },
+    {
+      "word": "question",
+      "pos": "noun",
+      "vi": "câu hỏi",
+      "example": "Raise your hand if you have a question.",
+      "exampleVi": "Giơ tay lên nếu bạn có câu hỏi."
+    },
+    {
+      "word": "answer",
+      "pos": "noun",
+      "vi": "câu trả lời",
+      "example": "Your answer is completely right.",
+      "exampleVi": "Câu trả lời của bạn hoàn toàn chính xác."
+    }
+  ]
+}

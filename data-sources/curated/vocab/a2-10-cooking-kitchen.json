@@ -1,0 +1,93 @@
+{
+  "id": "a2-10",
+  "level": "A2",
+  "title": "Nấu ăn & hương vị món ăn",
+  "titleEn": "Cooking & flavors",
+  "icon": "🍳",
+  "words": [
+    {
+      "word": "recipe",
+      "pos": "noun",
+      "vi": "công thức nấu ăn",
+      "example": "This soup recipe is very easy to follow.",
+      "exampleVi": "Công thức nấu súp này rất dễ làm theo."
+    },
+    {
+      "word": "ingredient",
+      "pos": "noun",
+      "vi": "nguyên liệu nấu ăn",
+      "example": "Fresh tomatoes are the main ingredient.",
+      "exampleVi": "Cà chua tươi là nguyên liệu chính."
+    },
+    {
+      "word": "boil",
+      "pos": "verb",
+      "vi": "đun sôi, luộc",
+      "example": "Boil the water before adding the noodles.",
+      "exampleVi": "Đun sôi nước trước khi cho mì vào."
+    },
+    {
+      "word": "fry",
+      "pos": "verb",
+      "vi": "chiên, rán",
+      "example": "She likes to fry eggs with a little butter.",
+      "exampleVi": "Cô ấy thích chiên trứng với một chút bơ."
+    },
+    {
+      "word": "bake",
+      "pos": "verb",
+      "vi": "nướng (bánh)",
+      "example": "We will bake a chocolate cake tonight.",
+      "exampleVi": "Tối nay chúng tôi sẽ nướng một chiếc bánh sô-cô-la."
+    },
+    {
+      "word": "slice",
+      "pos": "verb",
+      "vi": "cắt lát mỏng",
+      "example": "Please slice the cucumber into thin rounds.",
+      "exampleVi": "Vui lòng cắt dưa chuột thành những lát mỏng tròn."
+    },
+    {
+      "word": "mix",
+      "pos": "verb",
+      "vi": "trộn đều",
+      "example": "Mix the flour and sugar in a large bowl.",
+      "exampleVi": "Trộn đều bột mì và đường trong một cái tô lớn."
+    },
+    {
+      "word": "spicy",
+      "pos": "adjective",
+      "vi": "cay nồng",
+      "example": "Thai curry is delicious but quite spicy.",
+      "exampleVi": "Cà ri Thái rất ngon nhưng khá cay."
+    },
+    {
+      "word": "sweet",
+      "pos": "adjective",
+      "vi": "ngọt",
+      "example": "These ripe mangoes taste very sweet.",
+      "exampleVi": "Những quả xoài chín này có vị rất ngọt."
+    },
+    {
+      "word": "sour",
+      "pos": "adjective",
+      "vi": "chua",
+      "example": "Fresh lemon juice is extremely sour.",
+      "exampleVi": "Nước cốt chanh tươi rất chua."
+    },
+    {
+      "word": "bowl",
+      "pos": "noun",
+      "vi": "cái bát, cái tô",
+      "example": "He ate a warm bowl of noodle soup.",
+      "exampleVi": "Anh ấy ăn một bát phở nóng hổi."
+    },
+    {
+      "word": "spoon",
+      "pos": "noun",
+      "vi": "cái thìa, cái muỗng",
+      "example": "Stir the coffee gently with a spoon.",
+      "exampleVi": "Khuấy nhẹ ly cà phê bằng chiếc thìa."
+    }
+  ]
+}

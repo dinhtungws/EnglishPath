@@ -10,7 +10,7 @@ export function Card({ interactive = false, className, ...props }: CardProps) {
     <div
       className={cn(
         "neo-card p-5",
-        interactive && "hover:-translate-y-0.5 hover:shadow-neo-lg cursor-pointer",
+        interactive && "group neo-card-interactive",
         className,
       )}
       {...props}

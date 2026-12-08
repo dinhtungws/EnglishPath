@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Itim } from "next/font/google";
 import { getServerSession } from "next-auth";
 import type { ReactNode } from "react";
+import { ChatAssistant } from "@/components/chat/ChatAssistant";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ProgressProvider } from "@/components/providers/ProgressProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { PageTransition } from "@/components/ui/PageTransition";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
 import { authOptions } from "@/server/auth/options";
 import "./globals.css";
@@ -25,10 +27,22 @@ const displayFont = Itim({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#F59E0B",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
-    "Nền tảng học tiếng Anh chuẩn CEFR A1 đến B2 (IELTS 6.5) với dữ liệu CEFR-J, phát âm IPA từ CMUdict, Flashcard, SRS, Ngữ pháp và Đấu trí từ vựng.",
+    "Nền tảng học tiếng Anh chuẩn CEFR A1 đến B2 với dữ liệu CEFR-J, phát âm IPA từ CMUdict, Flashcard, SRS, Ngữ pháp và Đấu trí từ vựng.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: SITE_NAME,
+  },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -41,8 +55,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <ThemeProvider>
             <ProgressProvider>
               <Navbar />
-              <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+              <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+                <PageTransition>{children}</PageTransition>
+              </main>
               <Footer />
+              <ChatAssistant />
             </ProgressProvider>
           </ThemeProvider>
         </AuthProvider>

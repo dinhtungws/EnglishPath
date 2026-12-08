@@ -1,0 +1,173 @@
+{
+  "slug": "used-to-would",
+  "level": "B1",
+  "order": 15,
+  "title": "Thói quen quá khứ & Sự quen thuộc (used to / be used to)",
+  "titleEn": "used to, be used to & get used to",
+  "summary": "Phân biệt chuẩn xác 3 cấu trúc cực dễ nhầm trong tiếng Anh: used to + V0 (đã từng), be used to + V-ing (đã quen với) và get used to + V-ing (đang dần quen với).",
+  "sections": [
+    {
+      "heading": "used to + V0: Thói quen hoặc trạng thái trong quá khứ",
+      "body": "Dùng để nói về việc ĐÃ TỪNG xảy ra thường xuyên hoặc đúng trong quá khứ nhưng BÂY GIỜ KHÔNG CÒN NỮA. Phủ định: didn't use to + V0; Nghi vấn: Did + S + use to + V0?",
+      "examples": [
+        {
+          "en": "I used to live in a small coastal town.",
+          "vi": "Trước đây tôi từng sống ở một thị trấn nhỏ ven biển."
+        },
+        {
+          "en": "She didn't use to drink coffee, but now she loves it.",
+          "vi": "Trước đây cô ấy không hay uống cà phê, nhưng giờ cô ấy rất thích."
+        }
+      ]
+    },
+    {
+      "heading": "be used to / get used to + V-ing hoặc Danh từ",
+      "body": "'be used to + N/V-ing' diễn tả trạng thái ĐÃ QUEN với việc gì ở hiện tại/quá khứ/tương lai. 'get used to + N/V-ing' nhấn mạnh quá trình ĐANG DẦN THÍCH NGHI với điều mới.",
+      "examples": [
+        {
+          "en": "He is used to waking up at 5:30 a.m.",
+          "vi": "Anh ấy đã quen với việc thức dậy lúc 5 giờ 30 sáng."
+        },
+        {
+          "en": "It took me a month to get used to the cold weather.",
+          "vi": "Tôi mất một tháng để quen dần với thời tiết lạnh."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Cấu trúc",
+          "Theo sau bởi",
+          "Nghĩa tiếng Việt"
+        ],
+        "rows": [
+          [
+            "S + used to",
+            "V0 (nguyên mẫu)",
+            "Đã từng (nay không còn)"
+          ],
+          [
+            "S + be used to",
+            "Danh từ / V-ing",
+            "Đã quen với việc gì"
+          ],
+          [
+            "S + get used to",
+            "Danh từ / V-ing",
+            "Đang dần quen với việc gì"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Trong phủ định 'didn't use to' và câu hỏi 'Did you use to', bỏ chữ 'd' ở 'use'!",
+    "Hễ thấy có 'be' (am/is/are/was/were) hoặc 'get' đứng trước 'used to' -> phía sau CHẮC CHẮN là V-ing hoặc danh từ.",
+    "Có thể dùng 'would + V0' cho hành động lặp lại trong quá khứ (We would play by the river), nhưng KHÔNG dùng 'would' cho trạng thái (live, have, be)."
+  ],
+  "exercises": [
+    {
+      "id": "ut-1",
+      "type": "choice",
+      "question": "When I was a child, I ___ ride my bike to school every day.",
+      "options": [
+        "am used to",
+        "used to",
+        "get used to",
+        "use to"
+      ],
+      "answer": 1,
+      "explanation": "Thói quen trong quá khứ + V0 (ride) -> used to."
+    },
+    {
+      "id": "ut-2",
+      "type": "choice",
+      "question": "She is used to ___ in front of large audiences.",
+      "options": [
+        "speak",
+        "spoke",
+        "speaking",
+        "spoken"
+      ],
+      "answer": 2,
+      "explanation": "'be used to' + V-ing -> speaking."
+    },
+    {
+      "id": "ut-3",
+      "type": "choice",
+      "question": "Did you ___ play video games when you were younger?",
+      "options": [
+        "used to",
+        "use to",
+        "using to",
+        "were used to"
+      ],
+      "answer": 1,
+      "explanation": "Sau trợ động từ 'Did' dùng dạng nguyên mẫu 'use to'."
+    },
+    {
+      "id": "ut-4",
+      "type": "choice",
+      "question": "After moving to London, he quickly got used to ___ on the left.",
+      "options": [
+        "drive",
+        "drove",
+        "driving",
+        "driven"
+      ],
+      "answer": 2,
+      "explanation": "'get used to' + V-ing -> driving."
+    },
+    {
+      "id": "ut-5",
+      "type": "choice",
+      "question": "There ___ be an old cinema on this corner.",
+      "options": [
+        "used to",
+        "was used to",
+        "would",
+        "is used to"
+      ],
+      "answer": 0,
+      "explanation": "Trạng thái tồn tại trong quá khứ (be) -> dùng 'used to' (không dùng 'would')."
+    },
+    {
+      "id": "ut-6",
+      "type": "choice",
+      "question": "I ___ spicy food now, even though I hated it as a kid.",
+      "options": [
+        "used to",
+        "am used to",
+        "use to",
+        "would"
+      ],
+      "answer": 1,
+      "explanation": "Đã quen với danh từ 'spicy food' ở hiện tại -> am used to."
+    },
+    {
+      "id": "ut-7",
+      "type": "choice",
+      "question": "They ___ live near the beach, did they?",
+      "options": [
+        "didn't use to",
+        "didn't used to",
+        "weren't used to",
+        "don't use to"
+      ],
+      "answer": 0,
+      "explanation": "Phủ định của 'used to' là 'didn't use to' (khớp câu hỏi đuôi 'did they?')."
+    },
+    {
+      "id": "ut-8",
+      "type": "choice",
+      "question": "Don't worry—you will soon ___ the new timetable.",
+      "options": [
+        "used to",
+        "get used to",
+        "use to",
+        "be use to"
+      ],
+      "answer": 1,
+      "explanation": "Quá trình dần thích nghi trong tương lai -> will soon get used to."
+    }
+  ]
+}

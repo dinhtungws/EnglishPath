@@ -22,7 +22,7 @@ export const AVATAR_PRESETS: AvatarPreset[] = [
   { id: "owl", label: "Cú học giả", value: "preset:owl", bgClass: "bg-amber-200", emoji: "🦉" },
   { id: "fox", label: "Cáo thông minh", value: "preset:fox", bgClass: "bg-orange-200", emoji: "🦊" },
   { id: "cat", label: "Mèo chăm chỉ", value: "preset:cat", bgClass: "bg-sky-200", emoji: "🐱" },
-  { id: "dragon", label: "Rồng IELTS", value: "preset:dragon", bgClass: "bg-teal-200", emoji: "🐉" },
+  { id: "dragon", label: "Rồng B2", value: "preset:dragon", bgClass: "bg-teal-200", emoji: "🐉" },
 ];
 
 export function isValidAvatarPreset(value: string): boolean {

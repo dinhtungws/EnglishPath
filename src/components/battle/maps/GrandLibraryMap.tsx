@@ -26,6 +26,10 @@ export function GrandLibraryMap({ className }: { className: string }) {
       </defs>
 
       <rect width="1280" height="312" fill="url(#gl-sky)" />
+      {/* Ánh trăng lưỡi liềm & tia sáng hoàng hôn ấm */}
+      <circle cx="1090" cy="46" r="24" fill="#FEF9C3" opacity="0.85" />
+      <circle cx="1100" cy="41" r="21" fill="#282857" />
+      <polygon points="480,0 680,0 790,308 390,308" fill="#FDE68A" opacity="0.08" />
 
       {/* Mặt tiền thư viện gothic với 5 vòm kính màu ấm & giá sách */}
       <g stroke={MAP_INK} strokeWidth="1.8" strokeLinejoin="round">

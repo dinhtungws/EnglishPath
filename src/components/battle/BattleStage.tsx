@@ -1,12 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import gsap from "gsap";
+import { useEffect, useRef, type ReactNode } from "react";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { cn } from "@/lib/utils";
-import { AnimatedMapBg } from "./maps/AnimatedMapBg";
-import { ChibiFighter } from "./sprites/ChibiFighter";
+import { BattleScene3D } from "./three/BattleScene3D";
 import type { ActiveTurnFx, BattleHero, BattleMapConfig, FighterState } from "./types";
-import { SkillVfxLayer } from "./vfx/SkillVfxLayer";
 
 interface BattleStageProps {
   map: BattleMapConfig;
@@ -43,12 +42,9 @@ function formatClock(sec: number): string {
 }
 
 /**
- * Sân khấu 2.5D tỷ lệ 16:9 cố định (khớp 1:1 với viewBox 1280×720 của 4 bản đồ).
- * - Bãi giao chiến trên cả 4 map nằm ở y = 314..456 (43.6%..63.3% từ trên xuống).
- * - Đế ủng & bóng của hai nhân vật được KHÓA CỐ ĐỊNH tại y = 382 (bottom: 45.5% của khung 16:9)
- *   → luôn đứng vững giữa mặt đất ở mọi kích thước màn hình, không bao giờ lơ lửng.
- * - Trên màn hình rộng (lg+), thẻ câu hỏi gọn nằm ở dải cỏ dưới cùng (bottom: 42px, dưới y = 456)
- *   nên KHÔNG BAO GIỜ che nhân vật hay bãi cát. Trên màn hình nhỏ, thẻ nằm ngay bên dưới sân đấu.
+ * Sân khấu đấu trường 16:9 dùng WebGL 3D Toon-Shading (Three.js + GSAP):
+ * - Cả bản đồ, 2 nhân vật chibi 3D khớp xương, skill VFX 3D, cánh hoa & confetti chạy đồng bộ 60fps.
+ * - Lớp HUD gọn sắc nét bám sát video: thẻ câu hỏi màu kem ở dải cỏ dưới cùng (lg+) và 2 thanh HP cam-đỏ kẹp đồng hồ.
  */
 export function BattleStage({
   map,
@@ -77,29 +73,53 @@ export function BattleStage({
   topControls,
   quizOverlay,
 }: BattleStageProps) {
+  const flashRef = useRef<HTMLDivElement | null>(null);
+
   const playerPct = Math.max(0, Math.min(100, (playerHp / maxPlayerHp) * 100));
   const botPct = Math.max(0, Math.min(100, (botHp / maxBotHp) * 100));
 
-  // Vị trí đứng trên bãi cát trung tâm (giống 2 đấu sĩ trong video mẫu: ~41% và ~59%)
-  const playerLeft = playerDashingIn
-    ? playerHero.attackStyle === "melee"
-      ? "53%"
-      : "43%"
-    : "39%";
-  const opponentLeft = opponentDashingIn
-    ? opponentHero.attackStyle === "melee"
-      ? "47%"
-      : "57%"
-    : "61%";
+  // Chớp sáng cực ngắn trên mặt kính khi tung đòn mạnh / bạo kích
+  useEffect(() => {
+    if (!activeVfx || !flashRef.current) return;
+    gsap.fromTo(
+      flashRef.current,
+      { opacity: activeVfx.isCrit ? 0.24 : 0.1 },
+      { opacity: 0, duration: activeVfx.isCrit ? 0.18 : 0.12, ease: "power2.out" },
+    );
+  }, [activeVfx]);
 
   return (
-    <div className={cn("neo-card overflow-hidden p-0 select-none", shaking && "anim-arena-shake")}>
-      {/* Khung bản đồ 16:9 dùng chung hệ tọa độ tuyệt đối với nhân vật & VFX */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-emerald-950">
-        <AnimatedMapBg level={map.level} className="absolute inset-0 h-full w-full" />
+    <div className="neo-card overflow-hidden p-0 select-none">
+      {/* Khung sân đấu 16:9 WebGL 3D Toon-Shading */}
+      <div
+        className={cn(
+          "relative aspect-[16/9] w-full overflow-hidden bg-emerald-950",
+          shaking && !activeVfx && "anim-arena-shake",
+        )}
+      >
+        <BattleScene3D
+          level={map.level}
+          playerHeroId={playerHero.id}
+          opponentHeroId={opponentHero.id}
+          playerAttackStyle={playerHero.attackStyle}
+          opponentAttackStyle={opponentHero.attackStyle}
+          playerState={playerState}
+          opponentState={opponentState}
+          playerDashingIn={playerDashingIn}
+          opponentDashingIn={opponentDashingIn}
+          activeVfx={activeVfx}
+          className="absolute inset-0 h-full w-full"
+        />
+
+        {/* Chớp sáng va chạm ngắn */}
+        <div
+          ref={flashRef}
+          className="pointer-events-none absolute inset-0 z-20 bg-white opacity-0"
+          aria-hidden="true"
+        />
 
         {/* Điều khiển góc trên */}
-        <div className="relative z-20 flex items-center justify-between gap-2 px-3 pt-2.5 sm:px-4">
+        <div className="relative z-30 flex items-center justify-between gap-2 px-3 pt-2.5 sm:px-4">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
               {map.level}
@@ -129,94 +149,49 @@ export function BattleStage({
           </div>
         ) : null}
 
-        {/* Huy hiệu Combo bên mép trái (y hệt vị trí 2连击! trong video) */}
+        {/* Huy hiệu Combo bên mép trái (y hệt nhãn vàng bên trái trong video) */}
         {combo >= 2 ? (
           <div
             key={`combo-${combo}`}
-            className="anim-battle-pop absolute left-3 top-[40%] z-20 rounded-full border-2 border-ink bg-amber-300 px-3 py-0.5 font-display text-xs font-bold text-zinc-950 shadow-neo-sm sm:text-sm"
+            className="anim-battle-pop absolute left-3 top-[38%] z-30 rounded-full border-2 border-ink bg-amber-300 px-3 py-0.5 font-display text-xs font-bold text-zinc-950 shadow-neo-sm sm:text-sm"
           >
             🔥 {combo} COMBO!
           </div>
         ) : null}
 
-        {/* === NGƯỜI CHƠI (chân khóa cứng tại y = 382 trên bãi cát) === */}
-        <div
-          style={{ left: playerLeft, bottom: "45.5%" }}
-          className="pointer-events-none absolute z-10 h-[20%] aspect-[120/106] -translate-x-1/2 transition-[left] duration-200 ease-out"
-        >
-          <ChibiFighter heroId={playerHero.id} state={playerState} facing="right" className="h-full w-full" />
-        </div>
-
-        {/* === ĐỐI THỦ (chân khóa cứng tại y = 382 trên bãi cát) === */}
-        <div
-          style={{ left: opponentLeft, bottom: "45.5%" }}
-          className="pointer-events-none absolute z-10 h-[20%] aspect-[120/106] -translate-x-1/2 transition-[left] duration-200 ease-out"
-        >
-          <ChibiFighter heroId={opponentHero.id} state={opponentState} facing="left" className="h-full w-full" />
-        </div>
-
-        {/* === HIỆU ỨNG SKILL HOẠT ẢNH (trùm ngay vị trí giao tranh trên bãi cát) === */}
-        {activeVfx ? (
-          <div
-            key={`vfx-${activeVfx.seq}`}
-            style={{
-              left: activeVfx.attacker === "player" ? "55%" : "45%",
-              bottom: "43%",
-            }}
-            className="pointer-events-none absolute z-20 h-[39%] aspect-[280/220] -translate-x-1/2"
-          >
-            <SkillVfxLayer
-              heroId={activeVfx.heroId}
-              direction={activeVfx.attacker === "player" ? "right" : "left"}
-              isCrit={activeVfx.isCrit}
-              className="h-full w-full"
-            />
-          </div>
-        ) : null}
-
-        {/* === LỚP CHỮ NỔI (sát thương / hồi máu / K.O.) luôn nằm TRÊN cùng (z-30), không bị vệt chém che === */}
+        {/* === LỚP CHỮ NỔI (sát thương đồng đều / K.O.) luôn nằm TRÊN cùng (z-30) === */}
         {activeVfx?.attacker === "player" ? (
           <span
             key={`dmg-b-${activeVfx.seq}`}
-            style={{ left: opponentLeft, bottom: "67%" }}
-            className={cn(
-              "anim-battle-float pointer-events-none absolute z-30 whitespace-nowrap rounded-md border-2 border-ink px-2 py-0.5 font-display font-bold shadow-neo-sm",
-              activeVfx.isCrit ? "bg-amber-300 text-base text-zinc-950" : "bg-white text-sm text-rose-600",
-            )}
+            style={{ left: "61%", bottom: "64%" }}
+            className="anim-battle-float pointer-events-none absolute z-30 whitespace-nowrap rounded-md border-2 border-ink bg-white px-2 py-0.5 font-display text-sm font-bold text-rose-600 shadow-neo-sm"
           >
-            {activeVfx.isCrit ? `CRIT -${activeVfx.damage}!` : `-${activeVfx.damage}`}
-          </span>
-        ) : null}
-        {activeVfx?.attacker === "player" && activeVfx.heal > 0 ? (
-          <span
-            key={`heal-p-${activeVfx.seq}`}
-            style={{ left: playerLeft, bottom: "67%" }}
-            className="anim-battle-float pointer-events-none absolute z-30 whitespace-nowrap rounded-md border-2 border-ink bg-emerald-400 px-2 py-0.5 font-display text-xs font-bold text-zinc-950 shadow-neo-sm"
-          >
-            +{activeVfx.heal} HP
+            -{activeVfx.damage}
           </span>
         ) : null}
         {activeVfx?.attacker === "bot" ? (
           <span
             key={`dmg-p-${activeVfx.seq}`}
-            style={{ left: playerLeft, bottom: "67%" }}
+            style={{ left: "39%", bottom: "64%" }}
             className="anim-battle-float pointer-events-none absolute z-30 whitespace-nowrap rounded-md border-2 border-ink bg-rose-500 px-2 py-0.5 font-display text-sm font-bold text-white shadow-neo-sm"
           >
             -{activeVfx.damage}
           </span>
         ) : null}
+
+        {/* Nhãn K.O. / HẠ GỤC! nổi đậm hồng-đỏ viền trắng giống chữ 击倒! trong video */}
         {playerState === "ko" ? (
           <span
-            style={{ left: playerLeft, bottom: "66%" }}
-            className="anim-battle-pop pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-ink bg-rose-500 px-2.5 py-0.5 font-display text-base font-bold text-white shadow-neo-sm"
+            style={{ left: "50%", bottom: "50%" }}
+            className="anim-battle-pop pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap font-display text-3xl font-bold tracking-wide text-rose-500 [text-shadow:_-2px_-2px_0_#fff,_2px_-2px_0_#fff,_-2px_2px_0_#fff,_2px_2px_0_#fff,_0_4px_0_#18181B] sm:text-4xl"
           >
             K.O.!
           </span>
         ) : null}
         {opponentState === "ko" ? (
           <span
-            style={{ left: opponentLeft, bottom: "66%" }}
-            className="anim-battle-pop pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-ink bg-rose-500 px-2.5 py-0.5 font-display text-base font-bold text-white shadow-neo-sm"
+            style={{ left: "50%", bottom: "50%" }}
+            className="anim-battle-pop pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap font-display text-3xl font-bold tracking-wide text-rose-500 [text-shadow:_-2px_-2px_0_#fff,_2px_-2px_0_#fff,_-2px_2px_0_#fff,_2px_2px_0_#fff,_0_4px_0_#18181B] sm:text-4xl"
           >
             HẠ GỤC!
           </span>
@@ -241,9 +216,9 @@ export function BattleStage({
           </div>
         ) : null}
 
-        {/* Thẻ câu hỏi nổi gọn ở dải cỏ dưới cùng trên màn hình rộng (lg+) — KHÔNG chạm vào bãi cát! */}
+        {/* Thẻ câu hỏi nổi gọn ở dải cỏ dưới cùng trên màn hình rộng (lg+) — KHÔNG chạm vào nhân vật! */}
         {quizOverlay ? (
-          <div className="absolute inset-x-0 bottom-[38px] z-20 hidden justify-center px-4 lg:flex">
+          <div className="absolute inset-x-0 bottom-[38px] z-30 hidden justify-center px-4 lg:flex">
             <div className="w-full max-w-[490px]">{quizOverlay}</div>
           </div>
         ) : null}
@@ -253,7 +228,12 @@ export function BattleStage({
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div className="flex items-center gap-1.5">
               {playerAvatar !== undefined ? (
-                <UserAvatar name={playerLabel ?? "Bạn"} image={playerAvatar} size="xs" className="hidden h-5 w-5 border border-white/60 sm:inline-flex" />
+                <UserAvatar
+                  name={playerLabel ?? "Bạn"}
+                  image={playerAvatar}
+                  size="xs"
+                  className="hidden h-5 w-5 border border-white/60 sm:inline-flex"
+                />
               ) : null}
               <span className="hidden max-w-[130px] truncate text-[11px] font-bold sm:inline">
                 {playerLabel ?? `Bạn · ${playerHero.name}`}
@@ -293,7 +273,12 @@ export function BattleStage({
                 {opponentLabel ?? `Máy · ${opponentHero.name}`}
               </span>
               {opponentAvatar !== undefined ? (
-                <UserAvatar name={opponentLabel ?? "Đối thủ"} image={opponentAvatar} size="xs" className="hidden h-5 w-5 border border-white/60 sm:inline-flex" />
+                <UserAvatar
+                  name={opponentLabel ?? "Đối thủ"}
+                  image={opponentAvatar}
+                  size="xs"
+                  className="hidden h-5 w-5 border border-white/60 sm:inline-flex"
+                />
               ) : null}
             </div>
           </div>

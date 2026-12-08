@@ -31,7 +31,7 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
     <div className="space-y-6">
       <Card className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
-          <span>Tổng tiến độ lộ trình A1 → B2 (IELTS 6.5)</span>
+          <span>Tổng tiến độ lộ trình A1 → B2</span>
           <span>
             {doneLessons} / {totalLessons} bài từ vựng
           </span>
@@ -48,13 +48,13 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
             Học đọc phiên âm chuẩn trước để tự phát âm chính xác bất kỳ từ tiếng Anh mới nào.
           </p>
         </div>
-        <Link href="/pronunciation" className="neo-btn shrink-0 bg-ink px-5 py-2.5 text-sm text-card">
-          Mở bảng IPA →
+        <Link href="/pronunciation" className="group neo-btn shrink-0 bg-ink px-5 py-2.5 text-sm text-card">
+          Mở bảng IPA <span className="arrow-nudge">→</span>
         </Link>
       </Card>
 
       {/* 4 chặng A1 - B2 */}
-      <div className="space-y-4">
+      <div className="motion-stagger space-y-4">
         {LEVELS.map((info, idx) => {
           const row = stats.find((s) => s.level === info.id);
           const lessonIds = row?.lessonIds ?? [];
@@ -63,14 +63,14 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
           const doneGrammar = grammarSlugs.filter((slug) => Boolean(progress.grammar[slug])).length;
 
           return (
-            <Card key={info.id} className="space-y-4">
+            <Card key={info.id} className="space-y-4 hover:-translate-y-0.5 hover:shadow-neo-lg">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge className={info.badgeClass}>
                       Chặng {idx + 1} · {info.id}
                     </Badge>
-                    <Badge className="bg-paper">IELTS {info.ielts}</Badge>
+                    <Badge className="bg-paper">{info.cefrTag}</Badge>
                   </div>
                   <h2 className="mt-2 text-2xl font-bold">
                     {info.id} — {info.name}
@@ -80,9 +80,9 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
 
                 <Link
                   href={`/courses/${info.id.toLowerCase()}`}
-                  className="neo-btn shrink-0 bg-accent px-4 py-2 text-sm text-zinc-950"
+                  className="group neo-btn shrink-0 bg-accent px-4 py-2 text-sm text-zinc-950"
                 >
-                  Học chặng {info.id} →
+                  Học chặng {info.id} <span className="arrow-nudge">→</span>
                 </Link>
               </div>
 

@@ -1,0 +1,93 @@
+{
+  "id": "b1-08",
+  "level": "B1",
+  "title": "Tài chính cá nhân & chi tiêu",
+  "titleEn": "Personal finance & budgeting",
+  "icon": "💳",
+  "words": [
+    {
+      "word": "budget",
+      "pos": "noun",
+      "vi": "ngân sách, kế hoạch chi tiêu",
+      "example": "We set a strict monthly budget for groceries.",
+      "exampleVi": "Chúng tôi đặt ngân sách hàng tháng chặt chẽ cho thực phẩm."
+    },
+    {
+      "word": "afford",
+      "pos": "verb",
+      "vi": "đủ khả năng chi trả",
+      "example": "Can you afford to rent an apartment downtown?",
+      "exampleVi": "Bạn có đủ khả năng thuê căn hộ ở trung tâm không?"
+    },
+    {
+      "word": "borrow",
+      "pos": "verb",
+      "vi": "vay, mượn",
+      "example": "He had to borrow money to repair his bike.",
+      "exampleVi": "Anh ấy phải vay tiền để sửa chiếc xe máy."
+    },
+    {
+      "word": "lend",
+      "pos": "verb",
+      "vi": "cho vay, cho mượn",
+      "example": "Banks rarely lend money without clear records.",
+      "exampleVi": "Ngân hàng hiếm khi cho vay tiền nếu thiếu hồ sơ rõ ràng."
+    },
+    {
+      "word": "debt",
+      "pos": "noun",
+      "vi": "khoản nợ",
+      "example": "She worked hard to pay off her student debt.",
+      "exampleVi": "Cô ấy làm việc chăm chỉ để trả hết khoản nợ sinh viên."
+    },
+    {
+      "word": "saving",
+      "pos": "noun",
+      "vi": "khoản tiết kiệm",
+      "example": "Putting aside a small saving every week helps.",
+      "exampleVi": "Dành ra một khoản tiết kiệm nhỏ mỗi tuần rất có ích."
+    },
+    {
+      "word": "receipt",
+      "pos": "noun",
+      "vi": "hóa đơn, biên lai",
+      "example": "Keep the receipt in case you want a refund.",
+      "exampleVi": "Hãy giữ biên lai phòng khi bạn muốn hoàn tiền."
+    },
+    {
+      "word": "refund",
+      "pos": "noun",
+      "vi": "tiền hoàn lại",
+      "example": "The shop offered a full refund for the broken lamp.",
+      "exampleVi": "Cửa hàng đã hoàn tiền đầy đủ cho chiếc đèn bị hỏng."
+    },
+    {
+      "word": "discount",
+      "pos": "noun",
+      "vi": "giảm giá, chiết khấu",
+      "example": "Students get a twenty percent discount here.",
+      "exampleVi": "Sinh viên được giảm giá hai mươi phần trăm tại đây."
+    },
+    {
+      "word": "account",
+      "pos": "noun",
+      "vi": "tài khoản (ngân hàng)",
+      "example": "I opened a new savings account yesterday.",
+      "exampleVi": "Hôm qua tôi vừa mở một tài khoản tiết kiệm mới."
+    },
+    {
+      "word": "charge",
+      "pos": "verb",
+      "vi": "tính phí, thu tiền",
+      "example": "They do not charge extra for home delivery.",
+      "exampleVi": "Họ không tính thêm phí giao hàng tận nhà."
+    },
+    {
+      "word": "earn",
+      "pos": "verb",
+      "vi": "kiếm được (thu nhập)",
+      "example": "She works part-time to earn extra pocket money.",
+      "exampleVi": "Cô ấy làm bán thời gian để kiếm thêm tiền tiêu vặt."
+    }
+  ]
+}

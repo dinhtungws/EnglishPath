@@ -20,6 +20,9 @@ export function StarlightCitadelMap({ className }: { className: string }) {
       </defs>
 
       <rect width="1280" height="330" fill="url(#sc-sky)" />
+      {/* Dải ngân hà nghiêng nhẹ tạo chiều sâu đấu trường boss cuối */}
+      <polygon points="180,0 440,0 880,320 620,320" fill="#E9D5FF" opacity="0.08" />
+      <polygon points="820,0 1040,0 640,320 460,320" fill="#FDE68A" opacity="0.07" />
 
       {/* Sao nhỏ lấp lánh */}
       <g fill="#FEF9C3" opacity="0.8">

@@ -1,5 +1,6 @@
 @import "../styles/theme.css";
 @import "../styles/battle.css";
+@import "../styles/motion.css";
 
 @tailwind base;
 @tailwind components;
@@ -21,14 +22,18 @@
 
 @layer components {
   .neo-card {
-    @apply rounded-2xl border-2 border-ink bg-card shadow-neo transition-transform;
+    @apply rounded-2xl border-2 border-ink bg-card shadow-neo;
   }
 
   .neo-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink font-semibold shadow-neo-sm transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink font-semibold shadow-neo-sm transition-[transform,box-shadow,background-color,color,border-color,border-radius,opacity,filter] duration-200 ease-out hover:enabled:-translate-x-[1px] hover:enabled:-translate-y-[1px] hover:enabled:shadow-neo active:enabled:translate-x-[2px] active:enabled:translate-y-[2px] active:enabled:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  a.neo-btn {
+    @apply hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
   }
 
   .highlight-pill {
-    @apply inline-block rounded-lg border-2 border-ink bg-accent/85 px-3 py-0.5 text-ink shadow-neo-sm;
+    @apply inline-block rounded-lg border-2 border-ink bg-accent/85 px-3 py-0.5 text-ink shadow-neo-sm transition-transform duration-200 hover:-rotate-1 hover:scale-[1.03];
   }
 }

@@ -1,0 +1,181 @@
+{
+  "slug": "past-continuous",
+  "level": "A2",
+  "order": 8,
+  "title": "Thì quá khứ tiếp diễn",
+  "titleEn": "Past Continuous",
+  "summary": "Diễn tả hành động đang diễn ra tại một thời điểm xác định trong quá khứ, hoặc hành động đang xảy ra thì có hành động khác xen vào.",
+  "sections": [
+    {
+      "heading": "Cấu trúc was / were + V-ing",
+      "body": "Khẳng định: S + was/were + V-ing. Phủ định: S + wasn't/weren't + V-ing. Nghi vấn: Was/Were + S + V-ing? Dùng 'was' cho I/he/she/it và danh từ số ít; dùng 'were' cho you/we/they và danh từ số nhiều.",
+      "examples": [
+        {
+          "en": "I was studying English at 8 p.m. yesterday.",
+          "vi": "Hôm qua lúc 8 giờ tối tôi đang học tiếng Anh."
+        },
+        {
+          "en": "They were not watching TV when I called.",
+          "vi": "Họ không đang xem TV khi tôi gọi."
+        },
+        {
+          "en": "Were you sleeping when the storm started?",
+          "vi": "Bạn có đang ngủ khi cơn bão bắt đầu không?"
+        }
+      ]
+    },
+    {
+      "heading": "Kết hợp với Quá khứ đơn (when / while)",
+      "body": "Hành động kéo dài làm nền dùng Quá khứ tiếp diễn (thường đi sau 'while'), hành động ngắn cắt ngang dùng Quá khứ đơn (thường đi sau 'when'). Hai hành động xảy ra song song trong quá khứ đều dùng Quá khứ tiếp diễn.",
+      "examples": [
+        {
+          "en": "She was cooking dinner when the lights went out.",
+          "vi": "Cô ấy đang nấu bữa tối thì đèn tắt."
+        },
+        {
+          "en": "While I was walking to school, it began to rain.",
+          "vi": "Trong lúc tôi đang đi bộ tới trường thì trời bắt đầu mưa."
+        },
+        {
+          "en": "He was reading while his sister was painting.",
+          "vi": "Anh ấy đang đọc sách trong khi em gái đang vẽ tranh."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Ngữ cảnh",
+          "Thì sử dụng",
+          "Ví dụ"
+        ],
+        "rows": [
+          [
+            "Tại 1 giờ cụ thể trong quá khứ",
+            "was/were + V-ing",
+            "At 9 a.m., we were driving."
+          ],
+          [
+            "Hành động nền bị cắt ngang",
+            "was/were + V-ing + when + V2",
+            "I was reading when he knocked."
+          ],
+          [
+            "Hai hành động song song",
+            "while + was/were + V-ing",
+            "While she cooked, I cleaned."
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Không dùng thì tiếp diễn với các động từ trạng thái như know, want, love, understand.",
+    "Chú ý 'at 7 p.m. yesterday' khác với 'yesterday': có mốc giờ cụ thể thường dùng quá khứ tiếp diễn.",
+    "Hành động chen ngang ngắn gọn (rang, knocked, arrived, broke) luôn chia ở quá khứ đơn."
+  ],
+  "exercises": [
+    {
+      "id": "pstc-1",
+      "type": "choice",
+      "question": "At 9 p.m. last night, I ___ my homework.",
+      "options": [
+        "do",
+        "did",
+        "was doing",
+        "were doing"
+      ],
+      "answer": 2,
+      "explanation": "Có thời điểm xác định trong quá khứ (at 9 p.m. last night) và chủ ngữ 'I' -> was doing."
+    },
+    {
+      "id": "pstc-2",
+      "type": "choice",
+      "question": "They ___ football when it started to rain.",
+      "options": [
+        "played",
+        "were playing",
+        "was playing",
+        "are playing"
+      ],
+      "answer": 1,
+      "explanation": "Hành động đang diễn ra bị cắt ngang với chủ ngữ 'They' -> were playing."
+    },
+    {
+      "id": "pstc-3",
+      "type": "choice",
+      "question": "While she ___ dinner, her phone rang.",
+      "options": [
+        "cooked",
+        "cooks",
+        "was cooking",
+        "were cooking"
+      ],
+      "answer": 2,
+      "explanation": "Sau 'while' diễn tả hành động nền đang diễn ra với 'she' -> was cooking."
+    },
+    {
+      "id": "pstc-4",
+      "type": "choice",
+      "question": "What ___ you doing at noon yesterday?",
+      "options": [
+        "was",
+        "were",
+        "did",
+        "are"
+      ],
+      "answer": 1,
+      "explanation": "Câu hỏi quá khứ tiếp diễn với chủ ngữ 'you' dùng 'were'."
+    },
+    {
+      "id": "pstc-5",
+      "type": "choice",
+      "question": "He was walking home when he ___ an old friend.",
+      "options": [
+        "meets",
+        "was meeting",
+        "met",
+        "meeting"
+      ],
+      "answer": 2,
+      "explanation": "Hành động bất ngờ chen ngang sau 'when' chia quá khứ đơn -> met."
+    },
+    {
+      "id": "pstc-6",
+      "type": "choice",
+      "question": "We ___ listening to music while Tom was driving.",
+      "options": [
+        "was",
+        "were",
+        "did",
+        "are"
+      ],
+      "answer": 1,
+      "explanation": "Hai hành động xảy ra song song trong quá khứ với 'We' -> were."
+    },
+    {
+      "id": "pstc-7",
+      "type": "choice",
+      "question": "She ___ sleeping; she was reading in bed.",
+      "options": [
+        "wasn't",
+        "weren't",
+        "didn't",
+        "isn't"
+      ],
+      "answer": 0,
+      "explanation": "Phủ định quá khứ tiếp diễn với 'she' -> wasn't."
+    },
+    {
+      "id": "pstc-8",
+      "type": "choice",
+      "question": "I ___ the right answer immediately during the quiz.",
+      "options": [
+        "was knowing",
+        "were knowing",
+        "knew",
+        "knowing"
+      ],
+      "answer": 2,
+      "explanation": "'know' là động từ trạng thái nên không chia tiếp diễn -> dùng quá khứ đơn 'knew'."
+    }
+  ]
+}

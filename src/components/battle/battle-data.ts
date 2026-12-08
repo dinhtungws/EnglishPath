@@ -1,46 +1,51 @@
 import type { CefrLevel } from "@/types/content";
 import type { BattleHero, BattleMapConfig, HeroId } from "./types";
 
+/** Hằng số cân bằng đấu trường: 10 câu/trận, 100 HP, 20 sát thương cố định (không bạo kích). */
+export const ARENA_TOTAL_ROUNDS = 10;
+export const ARENA_MAX_HP = 100;
+export const ARENA_FLAT_DAMAGE = 20;
+
 export const BATTLE_HEROES: BattleHero[] = [
   {
     id: "knight",
-    name: "Kỵ sĩ",
-    title: "Kiếm giáp tiên phong",
-    skillName: "Trảm Nguyệt",
-    skillDesc: "Nhát chém vầng trăng rộng · +3 sát thương gốc & 25% Bạo kích (×1.5)",
+    name: "Hiệp sĩ Hoàng Gia",
+    title: "Kỵ sĩ Bàn Tròn · Anh Quốc",
+    skillName: "Thánh Kiếm Excalibur",
+    skillDesc: `Vung thánh kiếm ánh vàng hoàng gia · Gây cố định ${ARENA_FLAT_DAMAGE} sát thương khi đáp đúng trước`,
     accentClass: "bg-rose-200",
     attackStyle: "melee",
     trailColor: "#DC2626",
   },
   {
     id: "axe",
-    name: "Chiến binh rìu",
-    title: "Mãnh tướng phá thạch",
-    skillName: "Bổ Sơn Địa Liệt",
-    skillDesc: "Bổ rìu rung chuyển mặt đất · +5 sát thương bạo lực mỗi đòn đánh",
+    name: "Chiến binh Bắc Âu",
+    title: "Mãnh tướng Cao Nguyên",
+    skillName: "Búa Sấm Cao Nguyên",
+    skillDesc: `Bổ chiến rìu Celtic chấn động đá cổ · Gây cố định ${ARENA_FLAT_DAMAGE} sát thương khi đáp đúng trước`,
     accentClass: "bg-amber-200",
     attackStyle: "melee",
     trailColor: "#D97706",
   },
   {
     id: "assassin",
-    name: "Sát thủ",
-    title: "Bóng ma rừng xanh",
-    skillName: "Song Trảm Tốc Biến",
-    skillDesc: "Lao bóng chém chữ X · Thưởng sát thương tốc độ gấp đôi khi đáp nhanh",
-    accentClass: "bg-emerald-200",
+    name: "Kiếm sĩ Ngự Lâm",
+    title: "Kiếm liễu Hoàng Cung",
+    skillName: "Liên Kích Ngự Lâm",
+    skillDesc: `Đâm song kiếm liễu chữ X tốc độ cao · Gây cố định ${ARENA_FLAT_DAMAGE} sát thương khi đáp đúng trước`,
+    accentClass: "bg-sky-200",
     attackStyle: "melee",
-    trailColor: "#16A34A",
+    trailColor: "#0284C7",
   },
   {
     id: "mage",
-    name: "Pháp sư",
-    title: "Triệu hồi tinh thể",
-    skillName: "Tinh Tú Giáng Lâm",
-    skillDesc: "Vòng ma pháp triệu hồi tia sáng · +3 dmg mỗi tầng Combo & hồi +4 HP",
+    name: "Pháp sư Oxford",
+    title: "Học giả Tinh Tú Châu Âu",
+    skillName: "Tinh Cầu Học Viện",
+    skillDesc: `Triệu hồi vòng thiên văn & cầu sao vàng-lam · Gây cố định ${ARENA_FLAT_DAMAGE} sát thương khi đáp đúng trước`,
     accentClass: "bg-violet-200",
     attackStyle: "ranged",
-    trailColor: "#7C3AED",
+    trailColor: "#4F46E5",
   },
 ];
 
@@ -51,40 +56,51 @@ export const HERO_BY_ID: Record<HeroId, BattleHero> = Object.fromEntries(
 export const BATTLE_MAPS: Record<CefrLevel, BattleMapConfig> = {
   A1: {
     level: "A1",
-    name: "Phế Tích Rừng Cổ",
-    subtitle: "Đấu trường Sơ cấp · Thảo nguyên & tàn tích đá",
+    name: "Làng Cổ Cotswolds",
+    subtitle: "Đấu trường Sơ cấp · Đồng cỏ Anh Quốc & tu viện đá cổ",
     opponentHeroId: "knight",
-    opponentName: "Máy · Kỵ sĩ",
-    bossHp: 100,
-    bossDamage: 14,
+    opponentName: "Máy · Hiệp sĩ Hoàng Gia",
+    bossHp: ARENA_MAX_HP,
+    bossDamage: ARENA_FLAT_DAMAGE,
   },
   A2: {
     level: "A2",
-    name: "Cầu Cảng Hoàng Hôn",
-    subtitle: "Đấu trường Cơ bản · Biển xanh & ngọn hải đăng",
+    name: "Quảng Trường Big Ben",
+    subtitle: "Đấu trường Cơ bản · Tháp đồng hồ London & bờ sông Thames",
     opponentHeroId: "assassin",
-    opponentName: "Máy · Sát thủ",
-    bossHp: 110,
-    bossDamage: 15,
+    opponentName: "Máy · Kiếm sĩ Ngự Lâm",
+    bossHp: ARENA_MAX_HP,
+    bossDamage: ARENA_FLAT_DAMAGE,
   },
   B1: {
     level: "B1",
-    name: "Sân Thư Viện Cổ",
-    subtitle: "Đấu trường Trung cấp · Vòm đá & đèn lồng bay",
+    name: "Thư Viện Hoàng Gia Oxford",
+    subtitle: "Đấu trường Trung cấp · Mái vòm cổ điển & hành lang Gothic",
     opponentHeroId: "axe",
-    opponentName: "Máy · Chiến binh rìu",
-    bossHp: 120,
-    bossDamage: 16,
+    opponentName: "Máy · Chiến binh Bắc Âu",
+    bossHp: ARENA_MAX_HP,
+    bossDamage: ARENA_FLAT_DAMAGE,
   },
   B2: {
     level: "B2",
-    name: "Đỉnh Tháp Tinh Tú",
-    subtitle: "Đấu trường IELTS 6.5 · Tháp cổ trên mây",
+    name: "Thành Cổ Hoàng Gia Châu Âu",
+    subtitle: "Đấu trường B2 · Lâu đài trên đỉnh Alps & Đồng hồ Thiên văn",
     opponentHeroId: "mage",
-    opponentName: "Máy · Pháp sư",
-    bossHp: 130,
-    bossDamage: 18,
+    opponentName: "Máy · Pháp sư Oxford",
+    bossHp: ARENA_MAX_HP,
+    bossDamage: ARENA_FLAT_DAMAGE,
   },
+};
+
+/** Tốc độ phản xạ & độ chính xác của Máy theo cấp độ CEFR (đua trả lời đúng trước với người chơi). */
+export const BOT_PROFILE_BY_LEVEL: Record<
+  CefrLevel,
+  { minMs: number; maxMs: number; accuracy: number }
+> = {
+  A1: { minMs: 3600, maxMs: 5800, accuracy: 0.78 },
+  A2: { minMs: 3100, maxMs: 5200, accuracy: 0.82 },
+  B1: { minMs: 2600, maxMs: 4600, accuracy: 0.86 },
+  B2: { minMs: 2200, maxMs: 4000, accuracy: 0.9 },
 };
 
 /** Chọn đối thủ khác với nhân vật người chơi chọn để 2 bên luôn dễ phân biệt. */
@@ -98,66 +114,27 @@ export function pickOpponentHero(level: CefrLevel, playerHeroId: HeroId): Battle
 export interface StrikeResult {
   damage: number;
   heal: number;
-  isCrit: boolean;
+  isCrit: false;
   label: string;
 }
 
-export function computeHeroStrike(
-  hero: BattleHero,
-  timeLeft: number,
-  nextCombo: number,
-  random: () => number = Math.random,
-): StrikeResult {
-  const base = 12;
-  const speedBonus = Math.round(timeLeft * 1.4);
-
-  switch (hero.id) {
-    case "knight": {
-      const isCrit = random() < 0.25;
-      const raw = base + 3 + speedBonus;
-      const damage = isCrit ? Math.round(raw * 1.5) : raw;
-      return {
-        damage,
-        heal: 0,
-        isCrit,
-        label: isCrit
-          ? `💥 BẠO KÍCH! ${hero.skillName} chém gây ${damage} sát thương!`
-          : `⚔️ ${hero.skillName} gây ${damage} sát thương!`,
-      };
-    }
-    case "axe": {
-      const damage = base + 5 + speedBonus;
-      const isCrit = nextCombo >= 3;
-      const finalDamage = isCrit ? damage + 5 : damage;
-      return {
-        damage: finalDamage,
-        heal: 0,
-        isCrit,
-        label: `🪓 ${hero.skillName} bổ xuống gây ${finalDamage} sát thương!`,
-      };
-    }
-    case "assassin": {
-      const fast = timeLeft >= 4.5;
-      const damage = base + (fast ? Math.round(timeLeft * 2.5) : speedBonus);
-      return {
-        damage,
-        heal: 0,
-        isCrit: fast,
-        label: fast
-          ? `⚡ CHỚP NHOÁNG! ${hero.skillName} gây ${damage} sát thương!`
-          : `🗡️ ${hero.skillName} gây ${damage} sát thương!`,
-      };
-    }
-    case "mage": {
-      const comboBonus = Math.min(nextCombo, 5) * 3;
-      const damage = base + speedBonus + comboBonus;
-      const heal = 4;
-      return {
-        damage,
-        heal,
-        isCrit: nextCombo >= 3,
-        label: `🔮 ${hero.skillName} (Combo ×${nextCombo}) gây ${damage} sát thương & hồi +${heal} HP!`,
-      };
-    }
-  }
+/**
+ * Mọi đòn tấn công trong đấu trường đều gây sát thương cố định bằng nhau (20 HP),
+ * tuyệt đối không có bạo kích hay hiệu ứng hồi máu chênh lệch.
+ */
+export function computeHeroStrike(hero: BattleHero): StrikeResult {
+  const icon =
+    hero.id === "knight"
+      ? "⚔️"
+      : hero.id === "axe"
+        ? "🪓"
+        : hero.id === "assassin"
+          ? "🤺"
+          : "✨";
+  return {
+    damage: ARENA_FLAT_DAMAGE,
+    heal: 0,
+    isCrit: false,
+    label: `${icon} ${hero.skillName} đánh trúng gây ${ARENA_FLAT_DAMAGE} sát thương!`,
+  };
 }

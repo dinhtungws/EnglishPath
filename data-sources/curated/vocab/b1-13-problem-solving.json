@@ -1,0 +1,93 @@
+{
+  "id": "b1-13",
+  "level": "B1",
+  "title": "Giải quyết vấn đề & ra quyết định",
+  "titleEn": "Problem solving & decisions",
+  "icon": "🧩",
+  "words": [
+    {
+      "word": "solution",
+      "pos": "noun",
+      "vi": "giải pháp",
+      "example": "The team found a practical solution to the delay.",
+      "exampleVi": "Cả nhóm đã tìm ra giải pháp thiết thực cho sự chậm trễ."
+    },
+    {
+      "word": "challenge",
+      "pos": "noun",
+      "vi": "thử thách",
+      "example": "Speaking in public was a major challenge for me.",
+      "exampleVi": "Nói trước đám đông từng là một thử thách lớn với tôi."
+    },
+    {
+      "word": "decide",
+      "pos": "verb",
+      "vi": "quyết định",
+      "example": "We need to decide which route is faster.",
+      "exampleVi": "Chúng ta cần quyết định xem tuyến đường nào nhanh hơn."
+    },
+    {
+      "word": "compare",
+      "pos": "verb",
+      "vi": "so sánh",
+      "example": "Always compare prices before buying electronics.",
+      "exampleVi": "Luôn so sánh giá trước khi mua đồ điện tử."
+    },
+    {
+      "word": "reason",
+      "pos": "noun",
+      "vi": "lý do, nguyên nhân",
+      "example": "Explain the main reason behind your choice.",
+      "exampleVi": "Hãy giải thích lý do chính đằng sau lựa chọn của bạn."
+    },
+    {
+      "word": "result",
+      "pos": "noun",
+      "vi": "kết quả",
+      "example": "Careful planning led to an excellent result.",
+      "exampleVi": "Việc lập kế hoạch cẩn thận đã mang lại kết quả xuất sắc."
+    },
+    {
+      "word": "avoid",
+      "pos": "verb",
+      "vi": "tránh, né tránh",
+      "example": "Leave early to avoid heavy morning traffic.",
+      "exampleVi": "Hãy đi sớm để tránh kẹt xe buổi sáng."
+    },
+    {
+      "word": "solve",
+      "pos": "verb",
+      "vi": "giải quyết, tháo gỡ",
+      "example": "Working together helped us solve the puzzle.",
+      "exampleVi": "Làm việc cùng nhau đã giúp chúng tôi giải được câu đố."
+    },
+    {
+      "word": "option",
+      "pos": "noun",
+      "vi": "lựa chọn, phương án",
+      "example": "Taking the train is the safest option tonight.",
+      "exampleVi": "Đi tàu hỏa là lựa chọn an toàn nhất tối nay."
+    },
+    {
+      "word": "advantage",
+      "pos": "noun",
+      "vi": "lợi thế, ưu điểm",
+      "example": "Knowing two languages is a huge advantage.",
+      "exampleVi": "Biết hai ngôn ngữ là một lợi thế rất lớn."
+    },
+    {
+      "word": "prepare",
+      "pos": "verb",
+      "vi": "chuẩn bị",
+      "example": "Take time to prepare thoroughly for the talk.",
+      "exampleVi": "Hãy dành thời gian chuẩn bị kỹ lưỡng cho bài nói."
+    },
+    {
+      "word": "confirm",
+      "pos": "verb",
+      "vi": "xác nhận",
+      "example": "Please confirm your attendance by Friday.",
+      "exampleVi": "Vui lòng xác nhận sự tham dự của bạn trước thứ Sáu."
+    }
+  ]
+}

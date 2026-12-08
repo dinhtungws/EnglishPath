@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { getGrammarByLevel } from "@/data";
+import { getGrammarByLevel, grammarTopics } from "@/data";
 import { LEVELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function GrammarIndexPage() {
           <span className="highlight-pill">Ngữ pháp cốt lõi</span> A1 → B2
         </h1>
         <p className="mt-2 text-sm text-muted">
-          12 chuyên đề ngữ pháp nền tảng cho giao tiếp và IELTS 6.5, giải thích ngắn gọn kèm bài tập chấm điểm tức thì.
+          {grammarTopics.length} chuyên đề ngữ pháp nền tảng từ A1 đến B2, tăng dần độ sâu theo từng cấp độ kèm bài tập chấm điểm tức thì.
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function GrammarIndexPage() {
               <h2 className="text-2xl font-bold">{info.name}</h2>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="motion-stagger grid gap-4 md:grid-cols-3">
               {topics.map((topic) => (
                 <Link key={topic.slug} href={`/grammar/${topic.slug}`}>
                   <Card interactive className="flex h-full flex-col justify-between gap-3">
@@ -42,7 +42,9 @@ export default function GrammarIndexPage() {
                     </div>
                     <div className="flex items-center justify-between border-t-2 border-ink/10 pt-2 text-xs font-bold">
                       <span>{topic.exercises.length} câu thực hành</span>
-                      <span>Vào học →</span>
+                      <span>
+                        Vào học <span className="arrow-nudge">→</span>
+                      </span>
                     </div>
                   </Card>
                 </Link>

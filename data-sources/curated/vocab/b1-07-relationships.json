@@ -1,0 +1,93 @@
+{
+  "id": "b1-07",
+  "level": "B1",
+  "title": "Các mối quan hệ & tình bạn",
+  "titleEn": "Relationships & social bonds",
+  "icon": "🤝",
+  "words": [
+    {
+      "word": "trust",
+      "pos": "noun",
+      "vi": "niềm tin, sự tin cậy",
+      "example": "Strong friendships are built on mutual trust.",
+      "exampleVi": "Tình bạn bền vững được xây dựng trên sự tin cậy lẫn nhau."
+    },
+    {
+      "word": "respect",
+      "pos": "verb",
+      "vi": "tôn trọng",
+      "example": "We should always respect different viewpoints.",
+      "exampleVi": "Chúng ta nên luôn tôn trọng các góc nhìn khác nhau."
+    },
+    {
+      "word": "support",
+      "pos": "verb",
+      "vi": "ủng hộ, nâng đỡ",
+      "example": "My family always support my career choices.",
+      "exampleVi": "Gia đình luôn ủng hộ những lựa chọn sự nghiệp của tôi."
+    },
+    {
+      "word": "argue",
+      "pos": "verb",
+      "vi": "tranh cãi",
+      "example": "Close friends rarely argue over small things.",
+      "exampleVi": "Bạn thân hiếm khi tranh cãi vì những chuyện nhỏ nhặt."
+    },
+    {
+      "word": "forgive",
+      "pos": "verb",
+      "vi": "tha thứ",
+      "example": "It takes courage to forgive someone honestly.",
+      "exampleVi": "Cần có lòng dũng cảm để thật lòng tha thứ cho ai đó."
+    },
+    {
+      "word": "loyal",
+      "pos": "adjective",
+      "vi": "trung thành, thủy chung",
+      "example": "She has remained a loyal friend for decades.",
+      "exampleVi": "Cô ấy vẫn là một người bạn trung thành suốt nhiều thập kỷ."
+    },
+    {
+      "word": "generous",
+      "pos": "adjective",
+      "vi": "hào phóng, rộng lượng",
+      "example": "It was generous of him to share his notes.",
+      "exampleVi": "Anh ấy thật rộng lượng khi chia sẻ ghi chép của mình."
+    },
+    {
+      "word": "jealous",
+      "pos": "adjective",
+      "vi": "ghen tị",
+      "example": "Try not to feel jealous of others' success.",
+      "exampleVi": "Đừng cố ghen tị với thành công của người khác."
+    },
+    {
+      "word": "relative",
+      "pos": "noun",
+      "vi": "họ hàng, người thân",
+      "example": "Every relative gathered for the Lunar New Year.",
+      "exampleVi": "Mọi người thân họ hàng đều sum họp dịp Tết Nguyên Đán."
+    },
+    {
+      "word": "couple",
+      "pos": "noun",
+      "vi": "cặp đôi, đôi vợ chồng",
+      "example": "The young couple just moved into a new flat.",
+      "exampleVi": "Cặp đôi trẻ vừa chuyển vào một căn hộ mới."
+    },
+    {
+      "word": "encourage",
+      "pos": "verb",
+      "vi": "khích lệ, động viên",
+      "example": "Good mentors encourage learners to keep trying.",
+      "exampleVi": "Những người hướng dẫn giỏi luôn động viên học viên tiếp tục cố gắng."
+    },
+    {
+      "word": "admire",
+      "pos": "verb",
+      "vi": "ngưỡng mộ",
+      "example": "I deeply admire her calm attitude under pressure.",
+      "exampleVi": "Tôi vô cùng ngưỡng mộ thái độ bình tĩnh của cô ấy dưới áp lực."
+    }
+  ]
+}

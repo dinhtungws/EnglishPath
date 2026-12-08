@@ -1,0 +1,181 @@
+{
+  "slug": "modal-verbs",
+  "level": "A2",
+  "order": 9,
+  "title": "Động từ khuyết thiếu (Modal Verbs)",
+  "titleEn": "Modal Verbs (can, should, must, have to)",
+  "summary": "Dùng can, could, may, should, must và have to để diễn tả khả năng, lời khuyên, sự xin phép và nghĩa vụ trong giao tiếp hằng ngày.",
+  "sections": [
+    {
+      "heading": "Khả năng & Xin phép (can / could / may)",
+      "body": "Sau động từ khuyết thiếu luôn là động từ nguyên mẫu không 'to' (V0) và không thêm -s cho ngôi thứ 3 số ít. 'Can' chỉ khả năng hiện tại; 'could' chỉ khả năng quá khứ hoặc lời nhờ lịch sự.",
+      "examples": [
+        {
+          "en": "She can speak three languages fluently.",
+          "vi": "Cô ấy có thể nói trôi chảy ba ngôn ngữ."
+        },
+        {
+          "en": "Could you open the window, please?",
+          "vi": "Bạn có thể mở cửa sổ giúp tôi được không?"
+        },
+        {
+          "en": "May I ask a quick question?",
+          "vi": "Tôi có thể hỏi một câu nhanh không?"
+        }
+      ]
+    },
+    {
+      "heading": "Lời khuyên & Nghĩa vụ (should / must / have to)",
+      "body": "'Should' dùng để khuyên nhủ nhẹ nhàng. 'Must' nhấn mạnh nghĩa vụ mạnh hoặc quy định bắt buộc; 'mustn't' nghĩa là CẤM, còn 'don't have to' nghĩa là KHÔNG CẦN THIẾT.",
+      "examples": [
+        {
+          "en": "You should drink more water every day.",
+          "vi": "Bạn nên uống nhiều nước hơn mỗi ngày."
+        },
+        {
+          "en": "Passengers must fasten their seatbelts.",
+          "vi": "Hành khách bắt buộc phải thắt dây an toàn."
+        },
+        {
+          "en": "You don't have to come early tomorrow.",
+          "vi": "Ngày mai bạn không cần phải đến sớm đâu."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Cấu trúc",
+          "Ý nghĩa chính",
+          "Lưu ý quan trọng"
+        ],
+        "rows": [
+          [
+            "should / shouldn't + V0",
+            "Nên / không nên",
+            "Dùng khuyên bảo lịch sự"
+          ],
+          [
+            "must / mustn't + V0",
+            "Phải / Cấm làm",
+            "mustn't = bị cấm tuyệt đối"
+          ],
+          [
+            "don't have to + V0",
+            "Không cần phải",
+            "Không bắt buộc, tự chọn"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Tuyệt đối phân biệt 'mustn't' (bị cấm) và 'don't have to' (không bắt buộc).",
+    "Không bao giờ viết 'can to swim' hay 'he musts go' — luôn dùng động từ nguyên mẫu V0 sau modal verbs.",
+    "'Have to' chia theo chủ ngữ (he has to / she doesn't have to) và có dạng quá khứ 'had to'."
+  ],
+  "exercises": [
+    {
+      "id": "mv-1",
+      "type": "choice",
+      "question": "You look tired. You ___ get some rest.",
+      "options": [
+        "should",
+        "mustn't",
+        "couldn't",
+        "have"
+      ],
+      "answer": 0,
+      "explanation": "Đưa ra lời khuyên nhẹ nhàng -> should + V0."
+    },
+    {
+      "id": "mv-2",
+      "type": "choice",
+      "question": "You ___ smoke inside the hospital. It is strictly forbidden.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "should",
+        "can"
+      ],
+      "answer": 1,
+      "explanation": "Hành động bị cấm tuyệt đối -> mustn't."
+    },
+    {
+      "id": "mv-3",
+      "type": "choice",
+      "question": "It's Sunday tomorrow, so I ___ wake up early.",
+      "options": [
+        "mustn't",
+        "can't",
+        "don't have to",
+        "shouldn't to"
+      ],
+      "answer": 2,
+      "explanation": "Không bắt buộc (không cần thiết) -> don't have to."
+    },
+    {
+      "id": "mv-4",
+      "type": "choice",
+      "question": "She ___ swim very well when she was six.",
+      "options": [
+        "can",
+        "could",
+        "must",
+        "may"
+      ],
+      "answer": 1,
+      "explanation": "Khả năng trong quá khứ (when she was six) -> could."
+    },
+    {
+      "id": "mv-5",
+      "type": "choice",
+      "question": "He ___ finish this report before 5 p.m.",
+      "options": [
+        "musts",
+        "must to",
+        "must",
+        "having to"
+      ],
+      "answer": 2,
+      "explanation": "Modal verb 'must' không thêm -s và không có 'to' theo sau."
+    },
+    {
+      "id": "mv-6",
+      "type": "choice",
+      "question": "___ you pass me the salt, please?",
+      "options": [
+        "Must",
+        "Could",
+        "Should",
+        "Have"
+      ],
+      "answer": 1,
+      "explanation": "Lời nhờ vả lịch sự -> Could you ... please?"
+    },
+    {
+      "id": "mv-7",
+      "type": "choice",
+      "question": "My brother ___ wear a uniform at his new school.",
+      "options": [
+        "have to",
+        "has to",
+        "must to",
+        "should to"
+      ],
+      "answer": 1,
+      "explanation": "'My brother' số ít nên dùng 'has to'."
+    },
+    {
+      "id": "mv-8",
+      "type": "choice",
+      "question": "Students ___ switch tabs during the battle quiz.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "may",
+        "can"
+      ],
+      "answer": 1,
+      "explanation": "Quy định cấm gian lận -> mustn't."
+    }
+  ]
+}

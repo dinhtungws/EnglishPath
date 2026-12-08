@@ -41,23 +41,23 @@ export function AdminDashboard({
   return (
     <div className="space-y-6">
       {/* 4 KPI */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
+      <div className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Tổng tài khoản</p>
           <p className="mt-1 font-display text-3xl font-bold">{stats.totalUsers}</p>
           <p className="text-xs text-muted">Trong đó {stats.admins} Admin</p>
         </Card>
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Học hôm nay</p>
           <p className="mt-1 font-display text-3xl font-bold text-good">{stats.activeToday}</p>
           <p className="text-xs text-muted">Học viên có hoạt động</p>
         </Card>
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Tổng XP toàn hệ thống</p>
           <p className="mt-1 font-display text-3xl font-bold text-amber-600">{formatNumber(stats.totalXp)}</p>
           <p className="text-xs text-muted">Cộng dồn từ mọi học viên</p>
         </Card>
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Kho học liệu chuẩn</p>
           <p className="mt-1 font-display text-3xl font-bold">{meta.dictionary.total.toLocaleString("vi-VN")}</p>
           <p className="text-xs text-muted">
@@ -87,11 +87,13 @@ export function AdminDashboard({
         ))}
       </div>
 
-      {tab === "users" && <UserManagementTable initialUsers={users} currentUserId={currentUserId} />}
-      {tab === "dictionary" && (
-        <DictionaryOverrideManager initialOverrides={overrides} partsOfSpeech={partsOfSpeech} />
-      )}
-      {tab === "content" && <ContentCatalogView meta={meta} lessons={lessons} grammar={grammar} />}
+      <div key={tab} className="motion-panel-in">
+        {tab === "users" && <UserManagementTable initialUsers={users} currentUserId={currentUserId} />}
+        {tab === "dictionary" && (
+          <DictionaryOverrideManager initialOverrides={overrides} partsOfSpeech={partsOfSpeech} />
+        )}
+        {tab === "content" && <ContentCatalogView meta={meta} lessons={lessons} grammar={grammar} />}
+      </div>
     </div>
   );
 }

@@ -45,8 +45,8 @@ export function ProgressDashboard({
       ) : null}
 
       {/* 4 thẻ chỉ số chính */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
+      <div className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Cấp độ & XP</p>
           <p className="mt-1 font-display text-3xl font-bold">
             Lv.{rank.level} · {formatNumber(progress.xp)} XP
@@ -57,13 +57,13 @@ export function ProgressDashboard({
           </p>
         </Card>
 
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Chuỗi ngày học</p>
           <p className="mt-1 font-display text-3xl font-bold text-brand">🔥 {streak} ngày</p>
           <p className="mt-2 text-xs text-muted">Kỷ lục: {progress.streak.best} ngày liên tiếp</p>
         </Card>
 
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Từ vựng đã luyện</p>
           <p className="mt-1 font-display text-3xl font-bold text-good">
             {learnedWords} / {totalWords}
@@ -73,7 +73,7 @@ export function ProgressDashboard({
           </p>
         </Card>
 
-        <Card>
+        <Card className="hover:-translate-y-0.5 hover:shadow-neo-lg">
           <p className="text-xs font-bold uppercase text-muted">Bài học hoàn thành</p>
           <p className="mt-1 font-display text-3xl font-bold">
             {progress.lessonsDone.length} / {totalLessons}

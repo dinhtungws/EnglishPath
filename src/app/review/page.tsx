@@ -14,7 +14,7 @@ export default function ReviewPage() {
           <span className="highlight-pill">Ôn tập SRS</span> thông minh
         </h1>
         <p className="mt-2 text-sm text-muted">
-          Tập trung ôn đúng những từ sắp quên theo thuật toán Leitner 5 hộp để nhớ lâu phục vụ IELTS.
+          Tập trung ôn đúng những từ sắp quên theo thuật toán Leitner 5 hộp để ghi nhớ bền vững từ A1 đến B2.
         </p>
       </div>
       <SrsReviewSession allWords={allLessonWords} />

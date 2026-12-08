@@ -1,0 +1,177 @@
+{
+  "slug": "inversion",
+  "level": "B2",
+  "order": 20,
+  "title": "Cấu trúc đảo ngữ nhấn mạnh (Inversion)",
+  "titleEn": "Negative & Formal Inversion",
+  "summary": "Đưa trạng từ phủ định hoặc hạn định lên đầu câu và đảo trợ động từ lên trước chủ ngữ để tạo sắc thái trang trọng, thuyết phục đặc trưng của trình độ B2.",
+  "sections": [
+    {
+      "heading": "Đảo ngữ với trạng từ phủ định đầu câu",
+      "body": "Khi đặt Never, Rarely, Seldom, Little, Not only, No sooner... than, Hardly... when lên đầu câu, ta đảo trợ động từ (do/does/did/have/had/can/will) lên trước chủ ngữ giống cấu trúc câu hỏi.",
+      "examples": [
+        {
+          "en": "Never have I seen such a breathtaking sunset.",
+          "vi": "Chưa bao giờ tôi thấy một buổi hoàng hôn ngoạn mục đến vậy."
+        },
+        {
+          "en": "Not only did she win the prize, but she also broke the record.",
+          "vi": "Cô ấy không những đoạt giải mà còn phá kỷ lục."
+        },
+        {
+          "en": "No sooner had we arrived than the concert began.",
+          "vi": "Chúng tôi vừa mới đến nơi thì buổi hòa nhạc bắt đầu."
+        }
+      ]
+    },
+    {
+      "heading": "Đảo ngữ với Only after / Only when / Under no circumstances",
+      "body": "Với 'Only after / Only when / Only by + cụm/mệnh đề', phần đảo ngữ nằm ở MỆNH ĐỀ CHÍNH phía sau (không đảo ở mệnh đề phụ ngay sau Only when!).",
+      "examples": [
+        {
+          "en": "Only after finishing the course did he realize how much he had grown.",
+          "vi": "Chỉ sau khi học xong khóa học anh ấy mới nhận ra mình tiến bộ nhiều thế nào."
+        },
+        {
+          "en": "Under no circumstances should you share your password.",
+          "vi": "Trong bất kỳ hoàn cảnh nào bạn cũng không nên chia sẻ mật khẩu."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Cụm mở đầu",
+          "Cặp từ đi kèm",
+          "Ví dụ đảo ngữ"
+        ],
+        "rows": [
+          [
+            "No sooner",
+            "than",
+            "No sooner had I left than it rained."
+          ],
+          [
+            "Hardly / Scarcely",
+            "when",
+            "Hardly had he spoken when they cheered."
+          ],
+          [
+            "Not only",
+            "but also",
+            "Not only does it save time, but it also cuts costs."
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Nhớ cặp cố định: No sooner ... THAN; Hardly / Scarcely ... WHEN.",
+    "Sau 'Only when + S + V' KHÔNG đảo ngữ — chỉ đảo ngữ ở mệnh đề chính sau dấu phẩy hoặc vế sau.",
+    "Dùng 1–2 câu đảo ngữ tự nhiên trong bài luận B2 giúp nâng điểm ngữ pháp rõ rệt."
+  ],
+  "exercises": [
+    {
+      "id": "iv-1",
+      "type": "choice",
+      "question": "Never ___ such an inspiring speech before.",
+      "options": [
+        "I have heard",
+        "have I heard",
+        "I heard",
+        "did I heard"
+      ],
+      "answer": 1,
+      "explanation": "Đảo trợ động từ 'have' lên trước chủ ngữ 'I' sau 'Never' -> have I heard."
+    },
+    {
+      "id": "iv-2",
+      "type": "choice",
+      "question": "No sooner had the bell rung ___ the students rushed out.",
+      "options": [
+        "when",
+        "then",
+        "than",
+        "that"
+      ],
+      "answer": 2,
+      "explanation": "Cặp cấu trúc cố định: No sooner ... than."
+    },
+    {
+      "id": "iv-3",
+      "type": "choice",
+      "question": "Not only ___ fluent English, but he also speaks Japanese.",
+      "options": [
+        "he speaks",
+        "does he speak",
+        "speaks he",
+        "did he speaks"
+      ],
+      "answer": 1,
+      "explanation": "Hiện tại đơn với động từ thường -> đảo 'does' + S + V0 (does he speak)."
+    },
+    {
+      "id": "iv-4",
+      "type": "choice",
+      "question": "Hardly had we sat down ___ the waiter brought the menu.",
+      "options": [
+        "than",
+        "when",
+        "that",
+        "while"
+      ],
+      "answer": 1,
+      "explanation": "Cặp cấu trúc cố định: Hardly ... when."
+    },
+    {
+      "id": "iv-5",
+      "type": "choice",
+      "question": "Only when I read the feedback ___ my mistake.",
+      "options": [
+        "I noticed",
+        "did I notice",
+        "noticed I",
+        "I did notice"
+      ],
+      "answer": 1,
+      "explanation": "Đảo ngữ xảy ra ở mệnh đề chính phía sau -> did I notice."
+    },
+    {
+      "id": "iv-6",
+      "type": "choice",
+      "question": "Under no circumstances ___ the lab without safety glasses.",
+      "options": [
+        "you should enter",
+        "should you enter",
+        "you enter",
+        "entering you"
+      ],
+      "answer": 1,
+      "explanation": "Sau cụm phủ định 'Under no circumstances' đảo modal verb -> should you enter."
+    },
+    {
+      "id": "iv-7",
+      "type": "choice",
+      "question": "Little ___ that the small startup would become a global leader.",
+      "options": [
+        "they knew",
+        "knew they",
+        "did they know",
+        "have they know"
+      ],
+      "answer": 2,
+      "explanation": "Sau 'Little' ở đầu câu (mang nghĩa hầu như không) đảo quá khứ đơn -> did they know."
+    },
+    {
+      "id": "iv-8",
+      "type": "choice",
+      "question": "Rarely ___ a team collaborate so smoothly under pressure.",
+      "options": [
+        "does",
+        "do",
+        "is",
+        "has"
+      ],
+      "answer": 0,
+      "explanation": "'a team' đi với động từ nguyên mẫu 'collaborate' ở hiện tại đơn -> trợ động từ 'does'."
+    }
+  ]
+}

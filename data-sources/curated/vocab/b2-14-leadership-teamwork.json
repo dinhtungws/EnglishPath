@@ -1,0 +1,93 @@
+{
+  "id": "b2-14",
+  "level": "B2",
+  "title": "Lãnh đạo, cộng tác & quản trị nhóm",
+  "titleEn": "Leadership & collaboration",
+  "icon": "🚀",
+  "words": [
+    {
+      "word": "leadership",
+      "pos": "noun",
+      "vi": "năng lực lãnh đạo",
+      "example": "Calm leadership helped the group overcome the crisis.",
+      "exampleVi": "Sự lãnh đạo điềm tĩnh đã giúp cả nhóm vượt qua khủng hoảng."
+    },
+    {
+      "word": "collaborate",
+      "pos": "verb",
+      "vi": "cộng tác, phối hợp",
+      "example": "Designers and engineers collaborate closely on every release.",
+      "exampleVi": "Nhà thiết kế và kỹ sư phối hợp chặt chẽ ở mỗi bản phát hành."
+    },
+    {
+      "word": "delegate",
+      "pos": "verb",
+      "vi": "ủy quyền, phân công",
+      "example": "Smart managers delegate tasks according to strengths.",
+      "exampleVi": "Người quản lý thông minh phân công nhiệm vụ theo thế mạnh."
+    },
+    {
+      "word": "initiative",
+      "pos": "noun",
+      "vi": "sáng kiến, tính chủ động",
+      "example": "She showed real initiative by proposing a cleaner workflow.",
+      "exampleVi": "Cô ấy thể hiện tính chủ động cao khi đề xuất quy trình gọn hơn."
+    },
+    {
+      "word": "accountable",
+      "pos": "adjective",
+      "vi": "chịu trách nhiệm giải trình",
+      "example": "Every member is accountable for meeting project deadlines.",
+      "exampleVi": "Mỗi thành viên đều chịu trách nhiệm đảm bảo hạn chót dự án."
+    },
+    {
+      "word": "coordinate",
+      "pos": "verb",
+      "vi": "điều phối",
+      "example": "He helped coordinate volunteers across four districts.",
+      "exampleVi": "Anh ấy hỗ trợ điều phối tình nguyện viên trên bốn quận."
+    },
+    {
+      "word": "motivate",
+      "pos": "verb",
+      "vi": "truyền động lực",
+      "example": "Constructive feedback can motivate teams to excel.",
+      "exampleVi": "Phản hồi mang tính xây dựng có thể tạo động lực để nhóm bứt phá."
+    },
+    {
+      "word": "resolve",
+      "pos": "verb",
+      "vi": "giải quyết dứt điểm",
+      "example": "Open dialogue helped resolve the misunderstanding swiftly.",
+      "exampleVi": "Đối thoại cởi mở giúp giải quyết hiểu lầm nhanh chóng."
+    },
+    {
+      "word": "vision",
+      "pos": "noun",
+      "vi": "tầm nhìn",
+      "example": "A shared vision keeps everyone moving in one direction.",
+      "exampleVi": "Tầm nhìn chung giúp mọi người tiến về cùng một hướng."
+    },
+    {
+      "word": "mentor",
+      "pos": "noun",
+      "vi": "người cố vấn, hướng dẫn",
+      "example": "Having an experienced mentor accelerates career growth.",
+      "exampleVi": "Có một người cố vấn giàu kinh nghiệm giúp tăng tốc phát triển nghề nghiệp."
+    },
+    {
+      "word": "feedback",
+      "pos": "noun",
+      "vi": "phản hồi, góp ý",
+      "example": "Honest user feedback guided our latest update.",
+      "exampleVi": "Phản hồi chân thực từ người dùng đã định hướng bản cập nhật mới nhất."
+    },
+    {
+      "word": "milestone",
+      "pos": "noun",
+      "vi": "cột mốc quan trọng",
+      "example": "Reaching B2 fluency is an inspiring personal milestone.",
+      "exampleVi": "Đạt mức thành thạo B2 là một cột mốc cá nhân đầy cảm hứng."
+    }
+  ]
+}

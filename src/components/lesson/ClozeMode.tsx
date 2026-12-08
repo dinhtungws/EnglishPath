@@ -86,8 +86,8 @@ export function ClozeMode({ words }: ClozeModeProps) {
 
   if (done) {
     return (
-      <Card className="mx-auto max-w-xl text-center">
-        <p className="text-4xl">📖</p>
+      <Card className="motion-panel-in mx-auto max-w-xl text-center">
+        <p className="motion-celebrate text-4xl">📖</p>
         <h2 className="mt-3 text-2xl font-bold">Hoàn thành Đọc hiểu điền từ!</h2>
         <p className="mt-2 text-muted">
           Bạn điền đúng <strong className="text-ink">{score}/{items.length}</strong> câu.
@@ -105,11 +105,13 @@ export function ClozeMode({ words }: ClozeModeProps) {
         <span>
           Câu {index + 1} / {items.length}
         </span>
-        <span className="text-good">Đúng: {score}</span>
+        <span key={score} className="motion-pop inline-block text-good">
+          Đúng: {score}
+        </span>
       </div>
       <ProgressBar value={index} max={items.length} />
 
-      <Card className="space-y-5">
+      <Card key={index} className="motion-panel-in space-y-5">
         <div className="space-y-2 text-center">
           <p className="text-xs font-bold uppercase tracking-wide text-muted">Chọn từ điền vào chỗ trống</p>
           <p className="font-display text-2xl font-bold leading-relaxed">{current.clozeText}</p>
@@ -124,9 +126,9 @@ export function ClozeMode({ words }: ClozeModeProps) {
             const isRight = option.toLowerCase() === current.answer.toLowerCase();
             let style = "bg-card hover:bg-paper";
             if (picked !== null) {
-              if (isRight) style = "bg-emerald-200 text-zinc-950";
-              else if (picked === option) style = "bg-rose-200 text-zinc-950";
-              else style = "opacity-60";
+              if (isRight) style = "motion-correct bg-emerald-200 text-zinc-950 !opacity-100";
+              else if (picked === option) style = "motion-wrong bg-rose-200 text-zinc-950 !opacity-100";
+              else style = "opacity-50";
             }
             return (
               <button
@@ -143,7 +145,7 @@ export function ClozeMode({ words }: ClozeModeProps) {
         </div>
 
         {picked !== null ? (
-          <div className="flex items-center justify-between border-t-2 border-ink/15 pt-4">
+          <div className="motion-feedback-bar flex items-center justify-between border-t-2 border-ink/15 pt-4">
             <p className="text-sm">
               <strong>{current.word.word}</strong>: {current.word.vi}
             </p>

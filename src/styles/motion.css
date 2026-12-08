@@ -1,0 +1,702 @@
+/* Hệ thống animation tương tác toàn trang — GPU-composited (transform / opacity),
+ * phong cách neo-brutalist đàn hồi gọn gàng, tôn trọng prefers-reduced-motion. */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Chuyển màu sáng/tối & bo góc Neo/Sketch mượt mà */
+.graph-paper {
+  transition: background-color 280ms var(--ease-snappy), color 220ms var(--ease-snappy);
+}
+
+.neo-card,
+.neo-surface {
+  transition:
+    transform 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo),
+    background-color 220ms var(--ease-snappy),
+    border-color 220ms var(--ease-snappy),
+    border-radius 320ms var(--ease-out-expo),
+    opacity 200ms ease;
+}
+
+/* Thẻ tương tác nâng nhẹ + nhấn đầm tay */
+.neo-card-interactive {
+  cursor: pointer;
+  will-change: transform;
+}
+
+.neo-card-interactive:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 6px 0 0 rgb(var(--c-ink));
+}
+
+.neo-card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 rgb(var(--c-ink));
+}
+
+/* Đẩy nhẹ mũi tên & nhún icon bên trong .group */
+.arrow-nudge {
+  display: inline-block;
+  transition: transform 220ms var(--ease-spring);
+}
+
+.group:hover .arrow-nudge {
+  transform: translateX(4px);
+}
+
+.icon-hop {
+  display: inline-block;
+  transition: transform 280ms var(--ease-spring);
+}
+
+.group:hover .icon-hop {
+  transform: translateY(-3px) scale(1.12) rotate(-5deg);
+}
+
+/* Ô nhập & select focus mượt */
+.neo-input {
+  transition:
+    box-shadow 180ms var(--ease-snappy),
+    transform 180ms var(--ease-snappy),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.neo-input:focus {
+  box-shadow: 3px 3px 0 0 rgb(var(--c-ink));
+  transform: translate(-1px, -1px);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ep-page-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ep-panel-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ep-stagger-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ep-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ep-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-6px);
+  }
+  36% {
+    transform: translateX(6px);
+  }
+  54% {
+    transform: translateX(-4px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes ep-feedback-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ep-celebrate {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ep-chip-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ep-mascot-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.6deg);
+  }
+}
+
+@keyframes ep-mascot-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes ep-spin-pop {
+  0% {
+    transform: rotate(-75deg) scale(0.65);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ep-xp-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.14) translateY(-1px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ep-sound-wave {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes ep-bar-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes ep-banner-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes ep-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(var(--c-brand) / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(var(--c-brand) / 0);
+  }
+}
+
+@keyframes ep-radar-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ep-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ep-card-exit-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-48px) rotate(-4deg);
+  }
+}
+
+@keyframes ep-card-exit-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(48px) rotate(4deg);
+  }
+}
+
+@keyframes ep-highlight-draw {
+  0% {
+    transform: rotate(-1.5deg) scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Utility classes ---------- */
+.motion-page-enter {
+  animation: ep-page-in 320ms var(--ease-out-expo) both;
+}
+
+.motion-panel-in {
+  animation: ep-panel-in 260ms var(--ease-out-expo) both;
+}
+
+.motion-correct {
+  animation: ep-pop 340ms var(--ease-spring) both;
+  box-shadow: 0 0 0 3px rgb(var(--c-good) / 0.35), 2px 2px 0 0 rgb(var(--c-ink)) !important;
+}
+
+.motion-wrong {
+  animation: ep-shake 360ms var(--ease-snappy) both;
+  box-shadow: 0 0 0 3px rgb(var(--c-bad) / 0.32), 2px 2px 0 0 rgb(var(--c-ink)) !important;
+}
+
+.motion-feedback-bar {
+  animation: ep-feedback-in 240ms var(--ease-out-expo) both;
+}
+
+.motion-celebrate {
+  display: inline-block;
+  animation: ep-celebrate 540ms var(--ease-spring) both;
+}
+
+.motion-chip-in {
+  animation: ep-chip-in 220ms var(--ease-spring) both;
+}
+
+.motion-pop {
+  animation: ep-pop 320ms var(--ease-spring) both;
+}
+
+.motion-shake {
+  animation: ep-shake 360ms var(--ease-snappy) both;
+}
+
+.motion-spin-pop {
+  display: inline-block;
+  animation: ep-spin-pop 280ms var(--ease-spring) both;
+}
+
+.motion-xp-bump {
+  animation: ep-xp-bump 420ms var(--ease-spring);
+}
+
+.motion-badge-pulse {
+  animation: ep-badge-pulse 2.2s ease-in-out infinite;
+}
+
+.motion-highlight-pop {
+  animation: ep-highlight-draw 420ms var(--ease-spring) both;
+}
+
+/* Mascot sống động */
+.mascot-float {
+  animation: ep-mascot-float 3.6s ease-in-out infinite;
+}
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ep-mascot-blink 4.8s ease-in-out infinite;
+}
+
+.mascot-wiggle {
+  transition: transform 280ms var(--ease-spring);
+}
+
+.group:hover .mascot-wiggle {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+/* Sóng âm khi SpeakButton đang đọc */
+.speak-active {
+  animation: ep-pop 260ms var(--ease-spring);
+}
+
+.speak-active .speak-wave-1 {
+  transform-origin: 15px 12px;
+  animation: ep-sound-wave 0.55s ease-in-out infinite;
+}
+
+.speak-active .speak-wave-2 {
+  transform-origin: 18px 12px;
+  animation: ep-sound-wave 0.55s ease-in-out 0.16s infinite;
+}
+
+/* Shimmer nhẹ cho thanh tiến độ & banner đấu trường */
+.progress-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: width 520ms var(--ease-out-expo);
+}
+
+.progress-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: ep-bar-sheen 2.6s ease-in-out infinite;
+}
+
+.banner-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.banner-sheen:hover::after {
+  animation: ep-banner-sheen 750ms var(--ease-out-expo);
+}
+
+/* Radar tìm trận PvP */
+.pvp-radar-dot {
+  position: relative;
+  display: inline-flex;
+  height: 12px;
+  width: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.pvp-radar-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-brand));
+  animation: ep-radar-ring 1.3s ease-out infinite;
+}
+
+.pvp-radar-dot::after {
+  content: "";
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-brand));
+}
+
+/* Lật thẻ 3D Flashcard */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+.flash-card-enter {
+  animation: ep-card-enter 280ms var(--ease-out-expo) both;
+}
+
+.flash-card-exit-left {
+  animation: ep-card-exit-left 180ms ease-in forwards;
+}
+
+.flash-card-exit-right {
+  animation: ep-card-exit-right 180ms ease-in forwards;
+}
+
+/* Xuất hiện theo nhịp stagger cho lưới / danh sách */
+.motion-stagger > * {
+  animation: ep-stagger-in 320ms var(--ease-out-expo) both;
+}
+
+.motion-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.motion-stagger > *:nth-child(2) { animation-delay: 35ms; }
+.motion-stagger > *:nth-child(3) { animation-delay: 70ms; }
+.motion-stagger > *:nth-child(4) { animation-delay: 105ms; }
+.motion-stagger > *:nth-child(5) { animation-delay: 140ms; }
+.motion-stagger > *:nth-child(6) { animation-delay: 175ms; }
+.motion-stagger > *:nth-child(7) { animation-delay: 205ms; }
+.motion-stagger > *:nth-child(8) { animation-delay: 235ms; }
+.motion-stagger > *:nth-child(9) { animation-delay: 260ms; }
+.motion-stagger > *:nth-child(10) { animation-delay: 285ms; }
+.motion-stagger > *:nth-child(11) { animation-delay: 310ms; }
+.motion-stagger > *:nth-child(12) { animation-delay: 335ms; }
+.motion-stagger > *:nth-child(n+13) { animation-delay: 355ms; }
+
+/* Scroll reveal mượt */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
+}
+
+.motion-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile drawer trượt mở/đóng 2 chiều */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-out-expo),
+    opacity 200ms ease;
+}
+
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mobile-drawer > div {
+  overflow: hidden;
+}
+
+/* Hàng danh sách hover trượt nhẹ */
+.row-interactive {
+  transition: background-color 160ms ease, transform 200ms var(--ease-out-expo);
+}
+
+.row-interactive:hover {
+  background-color: rgb(var(--c-paper) / 0.85);
+}
+
+/* Ô heatmap bật nhẹ khi rê chuột */
+.heatmap-cell {
+  transition: transform 160ms var(--ease-spring), border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.32);
+  z-index: 5;
+  border-color: rgb(var(--c-ink));
+  box-shadow: 1px 1px 0 0 rgb(var(--c-ink));
+}
+
+/* Công tắc gạt mượt (Settings) */
+.neo-switch {
+  position: relative;
+  display: inline-flex;
+  height: 28px;
+  width: 50px;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--c-ink));
+  background-color: rgb(var(--c-card));
+  transition: background-color 220ms var(--ease-snappy);
+  cursor: pointer;
+}
+
+.neo-switch[data-checked="true"] {
+  background-color: rgb(var(--c-good));
+}
+
+.neo-switch-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--c-ink));
+  background-color: #ffffff;
+  transform: translateX(2px);
+  transition: transform 240ms var(--ease-spring);
+}
+
+.neo-switch[data-checked="true"] .neo-switch-thumb {
+  transform: translateX(24px);
+}
+
+@keyframes ep-bgm-eq {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.bgm-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.bgm-eq > i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: currentColor;
+  transform-origin: bottom;
+  animation: ep-bgm-eq 0.72s ease-in-out infinite;
+}
+
+.bgm-eq > i:nth-child(2) {
+  animation-delay: 0.18s;
+  animation-duration: 0.56s;
+}
+
+.bgm-eq > i:nth-child(3) {
+  animation-delay: 0.32s;
+  animation-duration: 0.66s;
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  .bgm-eq > i {
+    animation: none !important;
+    transform: scaleY(0.7);
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .motion-page-enter,
+  .motion-panel-in,
+  .motion-stagger > *,
+  .motion-correct,
+  .motion-wrong,
+  .motion-feedback-bar,
+  .motion-celebrate,
+  .motion-chip-in,
+  .motion-pop,
+  .motion-shake,
+  .motion-spin-pop,
+  .motion-xp-bump,
+  .motion-badge-pulse,
+  .motion-highlight-pop,
+  .mascot-float,
+  .mascot-eyes,
+  .speak-active,
+  .speak-active .speak-wave-1,
+  .speak-active .speak-wave-2,
+  .progress-sheen::after,
+  .banner-sheen:hover::after,
+  .pvp-radar-dot::before,
+  .flash-card-enter,
+  .flash-card-exit-left,
+  .flash-card-exit-right {
+    animation: none !important;
+  }
+
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .flip-card,
+  .mobile-drawer,
+  .neo-card,
+  .neo-surface,
+  .neo-btn,
+  .neo-switch-thumb {
+    transition-duration: 0.01ms !important;
+  }
+}

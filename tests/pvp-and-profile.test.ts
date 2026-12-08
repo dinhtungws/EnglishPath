@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  ARENA_FLAT_DAMAGE,
+  ARENA_TOTAL_ROUNDS,
+  BATTLE_HEROES,
+  computeHeroStrike,
+} from "../src/components/battle/battle-data.ts";
 import { evaluateTabPenalty, MAX_TAB_WARNINGS } from "../src/lib/anti-cheat.ts";
 import {
   detectImageExtension,
@@ -102,16 +108,28 @@ describe("profile validation & avatar magic bytes", () => {
   });
 });
 
-describe("PvpEngine (ghép trận, mã phòng, chống spam & chống chuyển tab)", () => {
-  it("ghép trận ngẫu nhiên, giấu đáp án, chặn spam chọn lại lần 2", () => {
+describe("PvpEngine (10 câu, đúng trước được đánh, đồng đều dame, không bạo kích)", () => {
+  it("mọi tướng gây sát thương cố định bằng nhau và tuyệt đối không bạo kích", () => {
+    assert.equal(ARENA_TOTAL_ROUNDS, 10);
+    assert.equal(ARENA_FLAT_DAMAGE, 20);
+    for (const hero of BATTLE_HEROES) {
+      const strike = computeHeroStrike(hero);
+      assert.equal(strike.damage, ARENA_FLAT_DAMAGE);
+      assert.equal(strike.heal, 0);
+      assert.equal(strike.isCrit, false);
+    }
+  });
+
+  it("ghép trận 10 câu, giấu đáp án, ai đúng trước được tấn công và khóa đối thủ", () => {
     let clock = 10_000;
-    const engine = new PvpEngine((_, n) => fakeQuestions(n), () => clock, () => 0.9);
+    const engine = new PvpEngine((_, n) => fakeQuestions(n), () => clock, () => 0.1);
 
     const q1 = engine.joinQueue(alice, "A1");
     assert.equal(q1.status, "queued");
     const q2 = engine.joinQueue(bob, "A1");
     assert.equal(q2.status, "matched");
     if (q2.status !== "matched") return;
+    assert.equal(q2.match.questions.length, 10);
 
     const matchId = q2.match.id;
     // Hết thời gian đếm ngược 1.6s -> active
@@ -121,22 +139,57 @@ describe("PvpEngine (ghép trận, mã phòng, chống spam & chống chuyển t
     if (!before.ok) return;
     const pubBefore = engine.toPublicMatch(before.match, alice.userId);
     assert.equal(pubBefore.status, "active");
+    assert.equal(pubBefore.totalRounds, 10);
     // Chống gian lận: đáp án PHẢI bị giấu trước khi trả lời
     assert.equal(pubBefore.question?.answerIndex, null);
 
-    // Alice chọn đúng lần 1 -> Bob mất máu
+    // Câu 0: Alice chọn đúng TRƯỚC -> Bob mất đúng 20 HP, không bạo kích!
     const ans1 = engine.submitAnswer(matchId, alice.userId, 0, 1);
     assert.equal(ans1.ok, true);
     if (!ans1.ok) return;
-    assert.ok((ans1.match.players[1]?.hp ?? 100) < 100);
-    // Sau khi đã trả lời mới hé lộ đáp án cho Alice, nhưng Bob vẫn bị giấu!
+    assert.equal(ans1.match.players[1]?.hp, 80);
+    assert.equal(ans1.match.lastEvent?.damage, 20);
+    assert.equal(ans1.match.lastEvent?.isCrit, false);
+    assert.equal(ans1.match.roundWinnerId, alice.userId);
+    // Khi đã có người đúng trước, hé lộ đáp án cho cả 2 và CHẶN đối thủ đánh bồi câu 0!
     assert.equal(engine.toPublicMatch(ans1.match, alice.userId).question?.answerIndex, 1);
-    assert.equal(engine.toPublicMatch(ans1.match, bob.userId).question?.answerIndex, null);
+    assert.equal(engine.toPublicMatch(ans1.match, bob.userId).question?.answerIndex, 1);
 
-    // CHỐNG SPAM: Alice cố gửi lại câu 0 lần thứ 2 -> từ chối 409!
-    const spam = engine.submitAnswer(matchId, alice.userId, 0, 2);
+    const bobLate = engine.submitAnswer(matchId, bob.userId, 0, 1);
+    assert.equal(bobLate.ok, false);
+    if (!bobLate.ok) assert.equal(bobLate.status, 409);
+    assert.equal(ans1.match.players[0].hp, 100); // Alice không mất máu
+
+    // Chuyển sang câu 1 sau thời gian chuyển lượt
+    clock += 1_200;
+    const r1 = engine.getMatch(matchId, alice.userId);
+    assert.equal(r1.ok, true);
+    if (!r1.ok) return;
+    assert.equal(r1.match.round, 1);
+    assert.equal(r1.match.roundWinnerId, null);
+
+    // Câu 1: Alice chọn SAI trước -> chưa ai mất máu, Bob vẫn có cơ hội đáp đúng để đánh!
+    const aliceWrong = engine.submitAnswer(matchId, alice.userId, 1, 0);
+    assert.equal(aliceWrong.ok, true);
+    if (!aliceWrong.ok) return;
+    assert.equal(aliceWrong.match.players[0].hp, 100);
+    assert.equal(aliceWrong.match.players[1]?.hp, 80);
+    // Bob chưa trả lời -> đáp án vẫn phải giấu với Bob!
+    assert.equal(engine.toPublicMatch(aliceWrong.match, bob.userId).question?.answerIndex, null);
+
+    // CHỐNG SPAM: Alice cố gửi lại câu 1 lần thứ 2 -> từ chối 409!
+    const spam = engine.submitAnswer(matchId, alice.userId, 1, 1);
     assert.equal(spam.ok, false);
     if (!spam.ok) assert.equal(spam.status, 409);
+
+    // Bob trả lời đúng câu 1 -> giành quyền tấn công, Alice mất đúng 20 HP!
+    const bobHit = engine.submitAnswer(matchId, bob.userId, 1, 1);
+    assert.equal(bobHit.ok, true);
+    if (!bobHit.ok) return;
+    assert.equal(bobHit.match.players[0].hp, 80);
+    assert.equal(bobHit.match.lastEvent?.damage, 20);
+    assert.equal(bobHit.match.lastEvent?.isCrit, false);
+    assert.equal(bobHit.match.roundWinnerId, bob.userId);
   });
 
   it("tạo phòng riêng bằng mã 6 ký tự và chặn người thứ 3", () => {
@@ -159,12 +212,12 @@ describe("PvpEngine (ghép trận, mã phòng, chống spam & chống chuyển t
     engine.joinRoom(room.roomCode!, bob);
     clock += 2_000; // active
 
-    // Lần 1: tự chấm sai câu 0 + phạt 12 HP (100 -> 88)
+    // Lần 1: tự chấm sai câu 0 + phạt đồng đều 20 HP (100 -> 80)
     const v1 = engine.reportTabSwitch(room.id, alice.userId);
     assert.equal(v1.ok, true);
     if (!v1.ok) return;
     assert.equal(v1.match.players[0].tabSwitches, 1);
-    assert.equal(v1.match.players[0].hp, 88);
+    assert.equal(v1.match.players[0].hp, 80);
     assert.equal(v1.match.players[0].answers[0]?.reason, "tab_switch");
     assert.equal(v1.match.players[0].answers[0]?.correct, false);
 
@@ -188,7 +241,7 @@ describe("PvpEngine (ghép trận, mã phòng, chống spam & chống chuyển t
       assert.equal(v3.match.status, "active");
     }
 
-    // Lần 4 (QUÁ 3 lần) -> TỰ ĐỘNG XỬ THUA!
+    // Lần 4 (QUÁ 3 lần) -> TỰ ĐỘNG XỬ THUA (không crit)!
     clock += 1_000;
     const v4 = engine.reportTabSwitch(room.id, alice.userId);
     assert.equal(v4.ok, true);
@@ -197,6 +250,7 @@ describe("PvpEngine (ghép trận, mã phòng, chống spam & chống chuyển t
       assert.equal(v4.match.endReason, "tab_cheat");
       assert.equal(v4.match.winnerId, bob.userId);
       assert.equal(v4.match.players[0].hp, 0);
+      assert.equal(v4.match.lastEvent?.isCrit, false);
     }
   });
 });

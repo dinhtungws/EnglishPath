@@ -17,7 +17,14 @@ export function ProgressBar({ value, max, className, barClass = "bg-good" }: Pro
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className={cn("h-full transition-all duration-300", barClass)} style={{ width: `${pct}%` }} />
+      <div
+        className={cn(
+          "h-full rounded-r-full transition-[width] duration-500 ease-out",
+          pct > 0 && "progress-sheen",
+          barClass,
+        )}
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }

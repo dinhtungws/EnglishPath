@@ -1,0 +1,93 @@
+{
+  "id": "b1-10",
+  "level": "B1",
+  "title": "An toàn, quy định & pháp luật",
+  "titleEn": "Safety, rules & the law",
+  "icon": "⚖️",
+  "words": [
+    {
+      "word": "crime",
+      "pos": "noun",
+      "vi": "tội phạm, hành vi phạm pháp",
+      "example": "Better street lighting helped reduce local crime.",
+      "exampleVi": "Đèn đường tốt hơn đã giúp giảm tội phạm địa phương."
+    },
+    {
+      "word": "police",
+      "pos": "noun",
+      "vi": "cảnh sát",
+      "example": "The police arrived quickly to direct traffic.",
+      "exampleVi": "Cảnh sát đã có mặt nhanh chóng để điều tiết giao thông."
+    },
+    {
+      "word": "witness",
+      "pos": "noun",
+      "vi": "nhân chứng",
+      "example": "A witness described the car to the officers.",
+      "exampleVi": "Một nhân chứng đã mô tả chiếc xe cho cảnh sát."
+    },
+    {
+      "word": "evidence",
+      "pos": "noun",
+      "vi": "bằng chứng, chứng cứ",
+      "example": "Investigators collected clear evidence at the scene.",
+      "exampleVi": "Điều tra viên đã thu thập bằng chứng rõ ràng tại hiện trường."
+    },
+    {
+      "word": "guilty",
+      "pos": "adjective",
+      "vi": "có tội, cảm thấy có lỗi",
+      "example": "The court found him guilty of careless driving.",
+      "exampleVi": "Tòa án tuyên anh ta có tội lái xe bất cẩn."
+    },
+    {
+      "word": "innocent",
+      "pos": "adjective",
+      "vi": "vô tội, ngây thơ",
+      "example": "New camera footage proved the suspect was innocent.",
+      "exampleVi": "Đoạn phim camera mới đã chứng minh nghi phạm vô tội."
+    },
+    {
+      "word": "judge",
+      "pos": "noun",
+      "vi": "thẩm phán, giám khảo",
+      "example": "The judge listened carefully to both lawyers.",
+      "exampleVi": "Thẩm phán đã lắng nghe kỹ lưỡng cả hai luật sư."
+    },
+    {
+      "word": "arrest",
+      "pos": "verb",
+      "vi": "bắt giữ",
+      "example": "Officers had enough proof to arrest the thief.",
+      "exampleVi": "Cảnh sát có đủ bằng chứng để bắt giữ tên trộm."
+    },
+    {
+      "word": "fine",
+      "pos": "noun",
+      "vi": "tiền phạt",
+      "example": "Drivers must pay a heavy fine for speeding.",
+      "exampleVi": "Tài xế phải đóng tiền phạt nặng nếu chạy quá tốc độ."
+    },
+    {
+      "word": "legal",
+      "pos": "adjective",
+      "vi": "hợp pháp, thuộc pháp lý",
+      "example": "Always check the legal requirements before signing.",
+      "exampleVi": "Luôn kiểm tra các yêu cầu pháp lý trước khi ký."
+    },
+    {
+      "word": "steal",
+      "pos": "verb",
+      "vi": "trộm cắp, lấy cắp",
+      "example": "Lock your bicycle so nobody can steal it.",
+      "exampleVi": "Hãy khóa xe đạp lại để không ai có thể lấy trộm."
+    },
+    {
+      "word": "punish",
+      "pos": "verb",
+      "vi": "trừng phạt, xử phạt",
+      "example": "Fair rules punish cheating strictly.",
+      "exampleVi": "Luật công bằng xử phạt nghiêm hành vi gian lận."
+    }
+  ]
+}

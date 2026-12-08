@@ -1,0 +1,177 @@
+{
+  "slug": "present-perfect-continuous",
+  "level": "B1",
+  "order": 12,
+  "title": "Thì hiện tại hoàn thành tiếp diễn",
+  "titleEn": "Present Perfect Continuous",
+  "summary": "Nhấn mạnh quá trình kéo dài liên tục của hành động bắt đầu trong quá khứ và còn tiếp diễn tới hiện tại, hoặc vừa mới kết thúc để lại dấu hiệu rõ rệt.",
+  "sections": [
+    {
+      "heading": "Cấu trúc have / has + been + V-ing",
+      "body": "Khẳng định: S + have/has + been + V-ing. Phủ định: S + haven't/hasn't + been + V-ing. Nghi vấn: Have/Has + S + been + V-ing? Thường đi kèm 'for + khoảng thời gian', 'since + mốc thời gian', 'all morning', 'lately'.",
+      "examples": [
+        {
+          "en": "I have been learning English for two years.",
+          "vi": "Tôi đã và đang học tiếng Anh liên tục được hai năm."
+        },
+        {
+          "en": "She has been working here since 2022.",
+          "vi": "Cô ấy đã làm việc ở đây từ năm 2022 đến giờ."
+        },
+        {
+          "en": "Your hands are dirty! Have you been gardening?",
+          "vi": "Tay bạn dính đất kìa! Bạn mới làm vườn xong phải không?"
+        }
+      ]
+    },
+    {
+      "heading": "Phân biệt với Hiện tại hoàn thành đơn",
+      "body": "Hiện tại hoàn thành tiếp diễn nhấn mạnh THỜI LƯỢNG (How long?) và sự liên tục. Hiện tại hoàn thành đơn nhấn mạnh KẾT QUẢ / SỐ LƯỢNG hoàn thành (How many? How much?).",
+      "examples": [
+        {
+          "en": "He has been writing emails all morning.",
+          "vi": "Anh ấy ngồi viết email suốt cả buổi sáng (nhấn mạnh quá trình)."
+        },
+        {
+          "en": "He has written twelve emails this morning.",
+          "vi": "Sáng nay anh ấy đã viết xong 12 email (nhấn mạnh kết quả số lượng)."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Tiêu chí",
+          "HTHT Tiếp diễn",
+          "HTHT Đơn"
+        ],
+        "rows": [
+          [
+            "Câu hỏi đặc trưng",
+            "How long...?",
+            "How many / How much...?"
+          ],
+          [
+            "Trọng tâm",
+            "Quá trình liên tục, dấu hiệu hiện tại",
+            "Kết quả đã hoàn tất"
+          ],
+          [
+            "Động từ trạng thái (know/own)",
+            "Không dùng",
+            "Dùng (have known)"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Hỏi 'How long' cho hành động vận động (study, wait, rain, work) ưu tiên dùng Present Perfect Continuous.",
+    "Hễ thấy con số kết quả cụ thể (3 books, 5 times, 10 pages) hãy dùng Present Perfect Simple.",
+    "Với động từ trạng thái (know, believe, own, belong), luôn dùng Present Perfect Simple."
+  ],
+  "exercises": [
+    {
+      "id": "ppc-1",
+      "type": "choice",
+      "question": "It ___ since early this morning, so the streets are wet.",
+      "options": [
+        "rained",
+        "has been raining",
+        "is raining",
+        "was raining"
+      ],
+      "answer": 1,
+      "explanation": "Có 'since early this morning' và nhấn mạnh sự liên tục tới hiện tại -> has been raining."
+    },
+    {
+      "id": "ppc-2",
+      "type": "choice",
+      "question": "How long ___ you been waiting for the bus?",
+      "options": [
+        "did",
+        "are",
+        "have",
+        "were"
+      ],
+      "answer": 2,
+      "explanation": "Câu hỏi HTHT tiếp diễn với 'you': Have you been waiting?"
+    },
+    {
+      "id": "ppc-3",
+      "type": "choice",
+      "question": "She is exhausted because she ___ for three hours.",
+      "options": [
+        "has been running",
+        "runs",
+        "ran",
+        "had run"
+      ],
+      "answer": 0,
+      "explanation": "Hành động vừa diễn ra liên tục để lại kết quả rõ ở hiện tại (exhausted) -> has been running."
+    },
+    {
+      "id": "ppc-4",
+      "type": "choice",
+      "question": "I ___ four chapters of this novel today.",
+      "options": [
+        "have been reading",
+        "have read",
+        "am reading",
+        "was reading"
+      ],
+      "answer": 1,
+      "explanation": "Có số lượng kết quả hoàn thành cụ thể (four chapters) -> dùng HTHT đơn 'have read'."
+    },
+    {
+      "id": "ppc-5",
+      "type": "choice",
+      "question": "They ___ English together for six months.",
+      "options": [
+        "has been practicing",
+        "have been practicing",
+        "are practicing",
+        "practiced"
+      ],
+      "answer": 1,
+      "explanation": "Chủ ngữ 'They' + 'for six months' -> have been practicing."
+    },
+    {
+      "id": "ppc-6",
+      "type": "choice",
+      "question": "We ___ each other since high school.",
+      "options": [
+        "have been knowing",
+        "are knowing",
+        "have known",
+        "knew"
+      ],
+      "answer": 2,
+      "explanation": "'know' là động từ trạng thái không chia tiếp diễn -> have known."
+    },
+    {
+      "id": "ppc-7",
+      "type": "choice",
+      "question": "Why are your eyes red? ___ you been crying?",
+      "options": [
+        "Did",
+        "Have",
+        "Are",
+        "Has"
+      ],
+      "answer": 1,
+      "explanation": "Dấu hiệu hiện tại từ hành động vừa xảy ra -> Have you been crying?"
+    },
+    {
+      "id": "ppc-8",
+      "type": "choice",
+      "question": "He ___ much lately because of his heavy workload.",
+      "options": [
+        "hasn't been sleeping",
+        "haven't been sleeping",
+        "isn't sleeping",
+        "didn't sleep"
+      ],
+      "answer": 0,
+      "explanation": "Chủ ngữ 'He' + trạng từ 'lately' -> hasn't been sleeping."
+    }
+  ]
+}

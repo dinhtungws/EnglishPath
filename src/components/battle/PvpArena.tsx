@@ -6,12 +6,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useAntiCheat } from "@/hooks/useAntiCheat";
+import { useBattleBgm } from "@/hooks/useBattleBgm";
 import { MAX_TAB_WARNINGS } from "@/lib/anti-cheat";
 import { getRankTier } from "@/lib/ranking";
 import { cn } from "@/lib/utils";
 import type { PublicPvpMatch } from "@/server/pvp/types";
-import { BATTLE_MAPS, HERO_BY_ID } from "./battle-data";
+import { ARENA_FLAT_DAMAGE, BATTLE_MAPS, HERO_BY_ID } from "./battle-data";
 import { playHurtSfx, playKoSfx, playSkillSfx, playVictorySfx } from "./battle-sfx";
+import { MAP_BGM_TRACKS } from "./bgm-tracks";
 import { BattleStage } from "./BattleStage";
 import type { ActiveTurnFx, FighterState } from "./types";
 
@@ -26,6 +28,14 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
   const [match, setMatch] = useState<PublicPvpMatch | null>(initialMatch ?? null);
   const [soundOn, setSoundOn] = useState(true);
   const [copied, setCopied] = useState(false);
+
+  const pvpLevel = match?.level ?? "A1";
+  const isLiveBattle = match?.status === "countdown" || match?.status === "active";
+  const { bgmOn, toggleBgm } = useBattleBgm({
+    level: pvpLevel,
+    active: isLiveBattle,
+  });
+  const activeTrack = MAP_BGM_TRACKS[pvpLevel];
   const [cheatBanner, setCheatBanner] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -183,7 +193,7 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
       setCheatBanner(
         count > MAX_TAB_WARNINGS
           ? `🚫 Rời cửa sổ quá ${MAX_TAB_WARNINGS} lần — Bạn đã bị xử thua!`
-          : `⚠️ Cảnh báo gian lận (${count}/${MAX_TAB_WARNINGS}): Rời tab bị chấm sai câu hiện tại (-12 HP)!`,
+          : `⚠️ Cảnh báo gian lận (${count}/${MAX_TAB_WARNINGS}): Rời tab bị chấm sai câu hiện tại (-${ARENA_FLAT_DAMAGE} HP)!`,
       );
       schedule(() => setCheatBanner(null), 3500);
     } catch {
@@ -200,7 +210,7 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
   const submitChoice = useCallback(
     async (optionIndex: number) => {
       if (!match || match.status !== "active") return;
-      if (match.myAnswer || answeredRoundRef.current === match.round) return;
+      if (match.myAnswer || match.roundWinnerId || answeredRoundRef.current === match.round) return;
       answeredRoundRef.current = match.round;
 
       try {
@@ -301,7 +311,8 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
           : 0
       : null;
 
-  const isLocked = Boolean(match.myAnswer) || answeredRoundRef.current === match.round;
+  const isLocked =
+    Boolean(match.myAnswer) || Boolean(match.roundWinnerId) || answeredRoundRef.current === match.round;
   const timerPct = Math.max(0, Math.min(100, (match.roundTimeLeft / match.roundSeconds) * 100));
   const iWon = match.winnerId === match.me.userId;
   const isDraw = match.winnerId === null;
@@ -318,7 +329,16 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
           : "Bạn đã đầu hàng."
         : match.endReason === "ko"
           ? "Hạ gục trực tiếp (K.O.)!"
-          : "Hết 12 lượt — tính theo HP còn lại.";
+          : `Hết ${match.totalRounds} câu — tính theo HP còn lại.`;
+
+  const pvpRaceStatus =
+    match.roundWinnerId === match.me.userId
+      ? "⚡ Bạn đúng trước!"
+      : match.roundWinnerId
+        ? "💥 Đối thủ nhanh hơn!"
+        : match.opponent?.answeredCurrent
+          ? "🎯 Đối thủ chọn sai!"
+          : "⏳ Đua đáp đúng trước...";
 
   const quizOverlay =
     match.status === "active" && match.question ? (
@@ -328,10 +348,18 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
             Câu {match.round + 1} / {match.totalRounds}
           </span>
           <span className="rounded border border-ink/70 bg-white px-1.5 py-0.5 text-[10px]">
-            {match.question.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · Chọn 1 lần
+            {match.question.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · Đúng trước đánh {ARENA_FLAT_DAMAGE}
           </span>
-          <span className="text-emerald-700">
-            {match.opponent?.answeredCurrent ? "✓ Đối thủ đã chọn" : "⏳ Đang suy nghĩ..."}
+          <span
+            className={cn(
+              match.roundWinnerId === match.me.userId || match.opponent?.answeredCurrent
+                ? "text-emerald-700"
+                : match.roundWinnerId
+                  ? "text-rose-600"
+                  : "text-amber-700",
+            )}
+          >
+            {pvpRaceStatus}
           </span>
         </div>
 
@@ -341,7 +369,7 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
         <p className="truncate text-center text-[10px] font-medium text-zinc-600">
           {match.myAnswer?.reason === "tab_switch"
             ? "⚠️ Chấm sai do chuyển tab!"
-            : match.lastEvent?.message ?? "Trả lời nhanh và chính xác để ra đòn trước!"}
+            : match.lastEvent?.message ?? `Ai trả lời đúng trước sẽ giành quyền tấn công (-${ARENA_FLAT_DAMAGE} HP)!`}
         </p>
 
         <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -451,7 +479,33 @@ export function PvpArena({ matchId, initialMatch, onExit }: PvpArenaProps) {
             </button>
             <button
               type="button"
+              onClick={toggleBgm}
+              title={
+                bgmOn
+                  ? `Tắt nhạc nền (${activeTrack.title})`
+                  : `Bật nhạc nền (${activeTrack.title})`
+              }
+              aria-label="Bật tắt nhạc nền bản đồ"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md border-2 border-ink px-2 py-0.5 text-[11px] font-bold shadow-neo-sm transition hover:bg-amber-100",
+                bgmOn ? "bg-amber-200/95 text-zinc-950" : "bg-white/95 text-zinc-500",
+              )}
+            >
+              {bgmOn && isLiveBattle ? (
+                <span className="bgm-eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              ) : (
+                <span>🎵</span>
+              )}
+              <span className="hidden sm:inline">{bgmOn ? activeTrack.title : "Tắt nhạc"}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setSoundOn((s) => !s)}
+              title={soundOn ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}
               aria-label="Bật tắt âm thanh"
               className="rounded-md border-2 border-ink bg-white/95 px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm hover:bg-amber-100"
             >

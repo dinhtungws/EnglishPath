@@ -1,0 +1,93 @@
+{
+  "id": "a2-09",
+  "level": "A2",
+  "title": "Thể thao & rèn luyện thể chất",
+  "titleEn": "Sports & fitness",
+  "icon": "⚽",
+  "words": [
+    {
+      "word": "team",
+      "pos": "noun",
+      "vi": "đội, nhóm thi đấu",
+      "example": "Our team won the school football match.",
+      "exampleVi": "Đội của chúng tôi đã thắng trận bóng đá của trường."
+    },
+    {
+      "word": "coach",
+      "pos": "noun",
+      "vi": "huấn luyện viên",
+      "example": "The coach taught us a new strategy.",
+      "exampleVi": "Huấn luyện viên đã dạy chúng tôi một chiến thuật mới."
+    },
+    {
+      "word": "match",
+      "pos": "noun",
+      "vi": "trận đấu",
+      "example": "We watched an exciting tennis match.",
+      "exampleVi": "Chúng tôi đã xem một trận quần vợt đầy kịch tính."
+    },
+    {
+      "word": "score",
+      "pos": "verb",
+      "vi": "ghi bàn, ghi điểm",
+      "example": "He managed to score in the final minute.",
+      "exampleVi": "Anh ấy đã kịp ghi bàn ở phút cuối cùng."
+    },
+    {
+      "word": "stadium",
+      "pos": "noun",
+      "vi": "sân vận động",
+      "example": "Thousands of fans filled the stadium.",
+      "exampleVi": "Hàng nghìn người hâm mộ đã lấp đầy sân vận động."
+    },
+    {
+      "word": "gym",
+      "pos": "noun",
+      "vi": "phòng tập thể dục",
+      "example": "She goes to the gym three times a week.",
+      "exampleVi": "Cô ấy đi tập gym ba lần một tuần."
+    },
+    {
+      "word": "race",
+      "pos": "noun",
+      "vi": "cuộc đua",
+      "example": "Anna finished first in the running race.",
+      "exampleVi": "Anna về nhất trong cuộc thi chạy đua."
+    },
+    {
+      "word": "medal",
+      "pos": "noun",
+      "vi": "huy chương",
+      "example": "He was proud to win a gold medal.",
+      "exampleVi": "Anh ấy rất tự hào khi giành được huy chương vàng."
+    },
+    {
+      "word": "practice",
+      "pos": "verb",
+      "vi": "luyện tập, thực hành",
+      "example": "You need to practice every morning to improve.",
+      "exampleVi": "Bạn cần luyện tập mỗi sáng để tiến bộ."
+    },
+    {
+      "word": "champion",
+      "pos": "noun",
+      "vi": "nhà vô địch",
+      "example": "She became the national swimming champion.",
+      "exampleVi": "Cô ấy đã trở thành nhà vô địch bơi lội quốc gia."
+    },
+    {
+      "word": "healthy",
+      "pos": "adjective",
+      "vi": "khỏe mạnh, lành mạnh",
+      "example": "Regular jogging keeps your heart healthy.",
+      "exampleVi": "Chạy bộ đều đặn giúp trái tim bạn khỏe mạnh."
+    },
+    {
+      "word": "stretch",
+      "pos": "verb",
+      "vi": "giãn cơ, vươn vai",
+      "example": "Always stretch your legs before running.",
+      "exampleVi": "Luôn giãn cơ chân trước khi chạy bộ."
+    }
+  ]
+}

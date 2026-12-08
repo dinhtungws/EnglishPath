@@ -84,7 +84,7 @@ export function LessonWorkspace({ lesson, distractorPool, nextLesson }: LessonWo
       </div>
 
       {/* Mode body */}
-      <div>
+      <div key={mode} className="motion-panel-in">
         {mode === "list" && <WordListView words={lesson.words} />}
         {mode === "flashcard" && <FlashcardMode words={lesson.words} />}
         {mode === "quiz" && <QuizMode lessonId={lesson.id} words={lesson.words} pool={distractorPool} />}

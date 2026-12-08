@@ -22,10 +22,16 @@ export function HarborPierMap({ className }: { className: string }) {
         </linearGradient>
       </defs>
 
-      {/* Bầu trời & mặt trời */}
+      {/* Bầu trời & mặt trời kèm tia nắng cel-shaded */}
       <rect width="1280" height="240" fill="url(#hp-sky)" />
+      <polygon points="870,0 1060,0 1165,220 990,220" fill="#FEF9C3" opacity="0.18" />
       <circle cx="965" cy="88" r="42" fill="#FEF08A" />
-      <circle cx="965" cy="88" r="64" fill="#FEF08A" opacity="0.25" />
+      <circle cx="965" cy="88" r="68" fill="#FEF08A" opacity="0.26" />
+      {/* Chim hải âu nhỏ bay nhẹ */}
+      <g stroke={MAP_INK} strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.7">
+        <path d="M430 96 Q438 88 446 95 Q454 88 462 96" />
+        <path d="M482 114 Q488 108 494 113 Q500 108 506 114" />
+      </g>
 
       <g className="map-cloud" fill="#FFFFFF" opacity="0.88">
         <path d="M120 88 C120 62 158 50 184 66 C204 42 252 46 266 72 C292 70 306 90 294 106 L126 106 Z" />

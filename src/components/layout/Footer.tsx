@@ -18,7 +18,7 @@ export function Footer() {
         <div>
           <p className="font-display text-sm font-bold uppercase tracking-wide">Khám phá</p>
           <ul className="mt-2 space-y-1.5 text-sm">
-            <li><Link href="/roadmap" className="hover:underline">Lộ trình A1 → B2 (IELTS 6.5)</Link></li>
+            <li><Link href="/roadmap" className="hover:underline">Lộ trình A1 → B2</Link></li>
             <li><Link href="/pronunciation" className="hover:underline">Bảng 44 âm IPA</Link></li>
             <li><Link href="/dictionary" className="hover:underline">Từ điển CEFR Anh–Việt</Link></li>
             <li><Link href="/battle" className="hover:underline">Đấu trí từ vựng</Link></li>

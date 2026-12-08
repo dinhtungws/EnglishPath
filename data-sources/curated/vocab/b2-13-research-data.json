@@ -1,0 +1,93 @@
+{
+  "id": "b2-13",
+  "level": "B2",
+  "title": "Nghiên cứu khoa học & phân tích dữ liệu",
+  "titleEn": "Research & data analysis",
+  "icon": "🔬",
+  "words": [
+    {
+      "word": "hypothesis",
+      "pos": "noun",
+      "vi": "giả thuyết nghiên cứu",
+      "example": "The team designed a test to verify their hypothesis.",
+      "exampleVi": "Nhóm đã thiết kế thí nghiệm để kiểm chứng giả thuyết của mình."
+    },
+    {
+      "word": "methodology",
+      "pos": "noun",
+      "vi": "phương pháp luận",
+      "example": "Clear methodology makes a study easy to reproduce.",
+      "exampleVi": "Phương pháp luận rõ ràng giúp nghiên cứu dễ dàng được tái kiểm chứng."
+    },
+    {
+      "word": "sample",
+      "pos": "noun",
+      "vi": "mẫu khảo sát, mẫu vật",
+      "example": "They surveyed a diverse sample of five hundred students.",
+      "exampleVi": "Họ khảo sát một mẫu đa dạng gồm năm trăm sinh viên."
+    },
+    {
+      "word": "variable",
+      "pos": "noun",
+      "vi": "biến số",
+      "example": "Temperature was the key variable in the chemical test.",
+      "exampleVi": "Nhiệt độ là biến số then chốt trong thí nghiệm hóa học."
+    },
+    {
+      "word": "correlation",
+      "pos": "noun",
+      "vi": "mối tương quan",
+      "example": "Data showed a strong correlation between practice and fluency.",
+      "exampleVi": "Dữ liệu cho thấy mối tương quan mạnh giữa luyện tập và độ trôi chảy."
+    },
+    {
+      "word": "significant",
+      "pos": "adjective",
+      "vi": "đáng kể, có ý nghĩa thống kê",
+      "example": "There was a significant improvement in reading speed.",
+      "exampleVi": "Đã có sự cải thiện đáng kể về tốc độ đọc."
+    },
+    {
+      "word": "verify",
+      "pos": "verb",
+      "vi": "xác minh, kiểm chứng",
+      "example": "Editors verify every statistic before publication.",
+      "exampleVi": "Biên tập viên xác minh mọi số liệu trước khi xuất bản."
+    },
+    {
+      "word": "observe",
+      "pos": "verb",
+      "vi": "quan sát",
+      "example": "Biologists observe bird migration across the coast.",
+      "exampleVi": "Các nhà sinh vật học quan sát sự di cư của chim dọc bờ biển."
+    },
+    {
+      "word": "conclude",
+      "pos": "verb",
+      "vi": "kết luận",
+      "example": "From the charts, we can conclude that sales rose steadily.",
+      "exampleVi": "Từ các biểu đồ, chúng ta có thể kết luận doanh số tăng đều đặn."
+    },
+    {
+      "word": "accurate",
+      "pos": "adjective",
+      "vi": "chính xác",
+      "example": "Sensors provide accurate measurements every second.",
+      "exampleVi": "Cảm biến cung cấp các phép đo chính xác từng giây."
+    },
+    {
+      "word": "survey",
+      "pos": "noun",
+      "vi": "cuộc khảo sát",
+      "example": "A national survey measured how people learn languages.",
+      "exampleVi": "Một cuộc khảo sát toàn quốc đã đo lường cách mọi người học ngoại ngữ."
+    },
+    {
+      "word": "finding",
+      "pos": "noun",
+      "vi": "phát hiện, kết quả nghiên cứu",
+      "example": "Their main finding surprised the entire conference.",
+      "exampleVi": "Phát hiện chính của họ khiến cả hội nghị bất ngờ."
+    }
+  ]
+}

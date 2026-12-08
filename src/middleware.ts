@@ -1,6 +1,21 @@
 import { getToken } from "next-auth/jwt";
 import { NextResponse, type NextRequest } from "next/server";
 
+function resolvePublicOrigin(request: NextRequest): string {
+  const configured = process.env.NEXTAUTH_URL?.trim();
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.origin;
+      }
+    } catch {
+      // Bỏ qua nếu NEXTAUTH_URL không hợp lệ và dùng origin từ request
+    }
+  }
+  return request.nextUrl.origin;
+}
+
 /**
  * Lớp chặn thô ở edge: yêu cầu có phiên đăng nhập hợp lệ cho khu vực admin và API cá nhân.
  * Việc kiểm tra QUYỀN ADMIN thật sự nằm ở server (requireAdminPage / authenticateAdminApi),
@@ -15,7 +30,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
   }
 
-  const loginUrl = new URL("/login", request.url);
+  const loginUrl = new URL("/login", resolvePublicOrigin(request));
   loginUrl.searchParams.set("callbackUrl", pathname + search);
   return NextResponse.redirect(loginUrl);
 }

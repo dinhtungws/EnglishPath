@@ -1,0 +1,93 @@
+{
+  "id": "b2-09",
+  "level": "B2",
+  "title": "Toàn cầu hóa & hợp tác quốc tế",
+  "titleEn": "Globalization & diplomacy",
+  "icon": "🌐",
+  "words": [
+    {
+      "word": "global",
+      "pos": "adjective",
+      "vi": "toàn cầu",
+      "example": "Climate change requires urgent global cooperation.",
+      "exampleVi": "Biến đổi khí hậu đòi hỏi sự hợp tác toàn cầu khẩn cấp."
+    },
+    {
+      "word": "cooperation",
+      "pos": "noun",
+      "vi": "sự hợp tác",
+      "example": "Regional cooperation boosted trade between neighbours.",
+      "exampleVi": "Hợp tác khu vực đã thúc đẩy thương mại giữa các nước láng giềng."
+    },
+    {
+      "word": "diversity",
+      "pos": "noun",
+      "vi": "sự đa dạng",
+      "example": "Cultural diversity enriches modern university campuses.",
+      "exampleVi": "Sự đa dạng văn hóa làm phong phú thêm môi trường đại học hiện đại."
+    },
+    {
+      "word": "migration",
+      "pos": "noun",
+      "vi": "sự di cư",
+      "example": "Economic opportunities drive urban migration worldwide.",
+      "exampleVi": "Cơ hội kinh tế thúc đẩy làn sóng di cư đô thị trên toàn thế giới."
+    },
+    {
+      "word": "border",
+      "pos": "noun",
+      "vi": "biên giới",
+      "example": "High-speed trains cross the border in under an hour.",
+      "exampleVi": "Tàu cao tốc băng qua biên giới trong chưa đầy một giờ."
+    },
+    {
+      "word": "treaty",
+      "pos": "noun",
+      "vi": "hiệp ước",
+      "example": "Thirty nations signed the new environmental treaty.",
+      "exampleVi": "Ba mươi quốc gia đã ký hiệp ước môi trường mới."
+    },
+    {
+      "word": "alliance",
+      "pos": "noun",
+      "vi": "liên minh, sự liên kết",
+      "example": "The two universities formed a research alliance.",
+      "exampleVi": "Hai trường đại học đã thành lập một liên minh nghiên cứu."
+    },
+    {
+      "word": "negotiate",
+      "pos": "verb",
+      "vi": "đàm phán, thương lượng",
+      "example": "Diplomats met in Geneva to negotiate a fair deal.",
+      "exampleVi": "Các nhà ngoại giao gặp nhau tại Geneva để đàm phán thỏa thuận công bằng."
+    },
+    {
+      "word": "integration",
+      "pos": "noun",
+      "vi": "sự hội nhập",
+      "example": "Economic integration opened wider markets for farmers.",
+      "exampleVi": "Hội nhập kinh tế đã mở ra thị trường rộng lớn hơn cho nông dân."
+    },
+    {
+      "word": "influence",
+      "pos": "noun",
+      "vi": "sức ảnh hưởng",
+      "example": "Asian cinema has gained remarkable international influence.",
+      "exampleVi": "Điện ảnh châu Á đã đạt được sức ảnh hưởng quốc tế đáng kể."
+    },
+    {
+      "word": "exchange",
+      "pos": "noun",
+      "vi": "sự trao đổi, giao lưu",
+      "example": "She joined a student exchange programme in Japan.",
+      "exampleVi": "Cô ấy tham gia một chương trình giao lưu sinh viên tại Nhật Bản."
+    },
+    {
+      "word": "multinational",
+      "pos": "adjective",
+      "vi": "đa quốc gia",
+      "example": "Several multinational firms opened offices in Ho Chi Minh City.",
+      "exampleVi": "Nhiều tập đoàn đa quốc gia đã mở văn phòng tại TP. Hồ Chí Minh."
+    }
+  ]
+}

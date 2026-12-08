@@ -11,11 +11,11 @@ interface SkillVfxLayerProps {
 }
 
 /**
- * Hiệu ứng chiêu thức vẽ cong vuốt nhọn (tapered anime slash arcs — KHÔNG dùng vạch thẳng thô):
- * - Kỵ sĩ: Vòng chém bán nguyệt trắng-sáng rực rộng trùm qua mục tiêu (y hệt frame trong video mẫu)
- * - Chiến binh rìu: Vệt bổ rìu cam-vàng lớn + sóng chấn động mặt đất + đá vụn văng
- * - Sát thủ: Hai vệt chém cong sắc vuốt nhọn (tím than & ngọc lục) kiểu sát thủ anime
- * - Pháp sư: Vòng ma pháp phối cảnh 3D dưới chân mục tiêu + chùm tia tinh thể xanh-vàng
+ * Hiệu ứng chiêu thức thiết kế lại bám sát từng frame HD trong video:
+ * - Kỵ sĩ: Vòng chém bán nguyệt trắng-xanh phát sáng cực rộng trùm qua cả 2 nhân vật (step_300_media_0).
+ * - Chiến binh rìu: Nhát bổ dọc lửa cam-vàng + cột khói bụi trắng bốc cao + đá văng (step_94_shot_4).
+ * - Sát thủ: Song trảm chéo cong sắc lẹm + vệt sáng lục-tím & tia sao 4 cánh dày đặc (step_443_media_0/4).
+ * - Pháp sư: Vòng sóng ánh sáng xanh lam-trắng khổng lồ bao trùm + vụ nổ lửa cam-vàng cartoon (step_115_shot_4!).
  */
 export function SkillVfxLayer({
   heroId,
@@ -36,10 +36,22 @@ export function SkillVfxLayer({
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        <filter id={`${uid}-soft`} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
         <linearGradient id={`${uid}-whiteArc`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.25" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
           <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.98" />
-          <stop offset="100%" stopColor={isCrit ? "#FDE047" : "#E0F2FE"} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={isCrit ? "#FDE047" : "#CCFBF1"} stopOpacity="0.92" />
+        </linearGradient>
+        <linearGradient id={`${uid}-mageDome`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+          <stop offset="55%" stopColor="#A5F3FC" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.32" />
         </linearGradient>
         <linearGradient id={`${uid}-axeArc`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#FEF08A" />
@@ -59,116 +71,142 @@ export function SkillVfxLayer({
       </defs>
 
       <g transform={direction === "left" ? "translate(280, 0) scale(-1, 1)" : undefined}>
-        {/* Kỵ sĩ: Vòng chém bán nguyệt trắng rộng trùm phía trên giống hệt crop_step_158_shot_5 */}
+        {/* Kỵ sĩ: Vòng chém bán nguyệt trắng rộng trùm cả sân đấu (step_300_media_0) */}
         {heroId === "knight" && (
-          <g filter={`url(#${uid}-glow)`} className="vfx-axe-cleave">
-            {/* Hào quang mờ phía ngoài */}
+          <g filter={`url(#${uid}-glow)`} className="vfx-mage-dome">
             <path
-              d="M28 192 C12 96 76 16 154 20 C228 24 268 106 238 194
-                 C250 116 212 48 150 44 C86 40 36 106 44 192 Z"
-              fill="#FFFFFF"
-              opacity="0.48"
+              d="M16 196 C0 90 68 8 152 12 C232 16 274 102 246 198
+                 C256 116 216 42 150 38 C82 34 26 102 36 196 Z"
+              fill="#CCFBF1"
+              opacity="0.52"
             />
-            {/* Lưỡi chém chính vuốt nhọn hai đầu */}
             <path
-              d="M36 190 C22 102 82 26 152 30 C218 34 256 108 232 192
-                 C242 122 206 58 148 54 C90 50 44 114 48 190 Z"
+              d="M28 194 C14 98 76 20 150 24 C220 28 260 106 236 194
+                 C246 122 208 54 148 50 C86 46 38 112 44 194 Z"
               fill={`url(#${uid}-whiteArc)`}
             />
             {isCrit ? (
               <path
-                d="M52 178 C46 108 94 46 150 48 C202 50 234 110 218 178
-                   C224 122 194 68 148 66 C100 64 60 118 58 178 Z"
+                d="M46 182 C40 110 90 44 148 46 C202 48 236 110 220 182
+                   C226 124 194 68 148 66 C98 64 56 118 54 182 Z"
                 fill="#FDE047"
-                opacity="0.85"
+                opacity="0.88"
               />
             ) : null}
           </g>
         )}
 
-        {/* Chiến binh rìu: Bổ dọc mạnh vuốt nhọn + chấn động đất + đá văng */}
+        {/* Chiến binh rìu: Bổ dọc lửa + khói đất bốc cao + đá vụn văng (step_94_shot_4) */}
         {heroId === "axe" && (
           <g className="vfx-axe-cleave">
             <g filter={`url(#${uid}-glow)`}>
               <path
-                d="M52 24 C146 12 222 86 226 194 C194 126 138 76 52 24 Z"
+                d="M52 22 C148 10 224 84 228 194 C194 126 138 76 52 22 Z"
                 fill={`url(#${uid}-axeArc)`}
               />
               <path
-                d="M78 36 C152 32 208 98 214 188 C186 128 140 82 78 36 Z"
+                d="M78 34 C154 30 210 96 216 188 C186 128 140 82 78 34 Z"
                 fill="#FFFFFF"
-                opacity="0.92"
+                opacity="0.94"
               />
-              {/* Sóng chấn động nằm dẹt trên mặt đất */}
-              <ellipse cx="182" cy="196" rx="74" ry="15" fill="none" stroke="#FEF08A" strokeWidth="5" opacity="0.9" />
-              <ellipse cx="182" cy="196" rx="48" ry="9" fill="#F97316" opacity="0.45" />
+              <ellipse cx="180" cy="196" rx="78" ry="16" fill="none" stroke="#FEF08A" strokeWidth="5" opacity="0.9" />
+              <ellipse cx="180" cy="196" rx="50" ry="9" fill="#F97316" opacity="0.48" />
+            </g>
+            {/* Đám khói bụi trắng bốc cao từ mặt đất giống frame step_94_shot_4 */}
+            <g className="vfx-dust" fill="#F5F5F4" opacity="0.88">
+              <circle cx="154" cy="182" r="18" />
+              <circle cx="176" cy="166" r="22" />
+              <circle cx="198" cy="184" r="16" />
+              <circle cx="168" cy="144" r="13" opacity="0.72" />
             </g>
             <g fill="#78716C" stroke="#231F20" strokeWidth="1.4">
-              <polygon points="134,186 144,176 150,188" />
-              <polygon points="212,184 224,174 228,187" />
-              <polygon points="174,172 183,160 190,173" />
-              <circle cx="156" cy="164" r="3.5" />
+              <polygon points="130,184 142,174 148,187" />
+              <polygon points="212,182 224,172 230,186" />
+              <polygon points="172,162 182,150 190,164" />
+              <circle cx="152" cy="154" r="3.6" />
             </g>
           </g>
         )}
 
-        {/* Sát thủ: Hai vệt chém cong sắc lẹm (vệt tím than + vệt sáng trắng-ngọc) */}
+        {/* Sát thủ: Song trảm X chớp nhoáng + tia sáng chéo tốc độ */}
         {heroId === "assassin" && (
           <g filter={`url(#${uid}-glow)`} className="vfx-axe-cleave">
-            {/* Vệt chém cong thứ nhất (vung chéo xuống) */}
             <path
-              d="M46 66 C118 52 194 98 238 178 C182 124 122 88 46 66 Z"
+              d="M42 64 C116 50 196 98 242 180 C184 124 120 86 42 64 Z"
               fill={`url(#${uid}-sinDark)`}
             />
             <path
-              d="M66 72 C126 64 188 106 226 170 C178 124 128 92 66 72 Z"
+              d="M62 70 C124 62 190 106 230 172 C180 124 126 90 62 70 Z"
               fill="#FFFFFF"
-              opacity="0.92"
+              opacity="0.94"
             />
-            {/* Vệt chém cong thứ hai (hất ngược lên) */}
             <path
-              d="M62 178 C118 118 182 78 242 56 C192 104 136 144 62 178 Z"
+              d="M58 180 C116 116 184 74 246 52 C194 102 134 144 58 180 Z"
               fill={`url(#${uid}-sinGreen)`}
             />
             <path
-              d="M84 168 C130 122 182 88 228 66 C186 104 142 136 84 168 Z"
+              d="M80 170 C128 120 184 84 232 62 C188 102 140 136 80 170 Z"
               fill="#FFFFFF"
-              opacity="0.92"
+              opacity="0.94"
             />
+            {/* Đường tốc độ chém ngang sắc lẹm */}
+            <line x1="68" y1="124" x2="226" y2="112" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" opacity="0.9" />
+            <line x1="92" y1="142" x2="218" y2="136" stroke="#6EE7B7" strokeWidth="2.4" strokeLinecap="round" opacity="0.85" />
           </g>
         )}
 
-        {/* Pháp sư: Vòng phép phối cảnh 3D trên mặt đất + tia tinh thể xanh-vàng */}
+        {/* Pháp sư: Vòng sóng ánh sáng xanh-trắng KHỔNG LỒ + vụ nổ lửa cam-vàng cartoon (1:1 step_115_shot_4!) */}
         {heroId === "mage" && (
-          <g filter={`url(#${uid}-glow)`}>
-            <g transform="translate(175, 192) scale(1, 0.34)">
-              <g className="vfx-magic-ring" fill="none" stroke="#84CC16">
-                <circle r="76" strokeWidth="6" strokeDasharray="18 10" />
-                <circle r="54" strokeWidth="3.5" stroke="#ECFCCB" />
-                <polygon points="0,-54 47,27 -47,27" strokeWidth="3.5" stroke="#34D399" />
-              </g>
+          <g>
+            {/* Vòng vòm ánh sáng xanh lam-trắng khổng lồ bao trùm mục tiêu */}
+            <g filter={`url(#${uid}-soft)`} className="vfx-mage-dome">
+              <path
+                d="M28 198 C8 98 66 16 146 16 C226 16 276 98 244 198
+                   C252 120 212 48 146 48 C80 48 36 120 48 198 Z"
+                fill={`url(#${uid}-mageDome)`}
+                opacity="0.9"
+              />
+              <path
+                d="M36 196 C20 104 74 26 146 26 C218 26 264 104 238 196
+                   C244 126 206 58 146 58 C86 58 44 126 52 196 Z"
+                fill="#FFFFFF"
+                opacity="0.82"
+              />
             </g>
-            <g className="vfx-magic-bolts">
-              {/* Cột năng lượng tinh thể giáng xuống */}
-              <polygon points="104,18 184,180 162,186 84,30" fill="#84CC16" opacity="0.82" />
-              <polygon points="100,24 176,178 168,181 92,28" fill="#FFFFFF" />
-              <polygon points="154,12 204,166 190,170 140,20" fill="#34D399" opacity="0.75" />
-              <circle cx="175" cy="182" r="24" fill="#ECFCCB" opacity="0.88" />
+
+            {/* Vụ nổ cầu lửa cartoon cam-đỏ-vàng ngay tại vị trí mục tiêu */}
+            <g className="vfx-mage-boom" filter={`url(#${uid}-glow)`}>
+              {/* Vòng sóng mặt đất */}
+              <ellipse cx="164" cy="192" rx="68" ry="15" fill="#A5F3FC" opacity="0.45" />
+              {/* Cụm mây lửa đỏ cam phía ngoài */}
+              <circle cx="144" cy="128" r="28" fill="#EF4444" opacity="0.9" />
+              <circle cx="178" cy="122" r="32" fill="#F97316" opacity="0.94" />
+              <circle cx="162" cy="148" r="26" fill="#EA580C" opacity="0.9" />
+              <circle cx="196" cy="142" r="21" fill="#EF4444" opacity="0.85" />
+              {/* Lõi lửa vàng sáng rực */}
+              <circle cx="152" cy="126" r="20" fill="#FACC15" />
+              <circle cx="174" cy="134" r="22" fill="#FDE047" />
+              <circle cx="136" cy="138" r="14" fill="#FEF08A" />
+              {/* Tâm nổ trắng chói */}
+              <circle cx="162" cy="132" r="14" fill="#FFFFFF" opacity="0.94" />
+              {isCrit ? (
+                <circle cx="162" cy="132" r="46" fill="none" stroke="#FEF08A" strokeWidth="4" opacity="0.85" />
+              ) : null}
             </g>
           </g>
         )}
 
-        {/* Khói bụi trắng cuộn nhẹ ở mặt đất + tia sáng hình thoi tại điểm va chạm */}
-        <g className="vfx-dust" fill="#FAF6EE" opacity="0.78">
+        {/* Khói bụi trắng cuộn nhẹ ở mặt đất + tia sao hình thoi trắng tại điểm va chạm */}
+        <g className="vfx-dust" fill="#FAF6EE" opacity="0.8">
           <circle cx="136" cy="194" r="14" />
           <circle cx="162" cy="198" r="11" />
           <circle cx="116" cy="198" r="9" />
         </g>
         <g className="vfx-spark" fill="#FFFFFF">
-          <polygon points="178,108 183,124 199,129 183,134 178,150 173,134 157,129 173,124" />
-          <polygon points="138,88 141,96 149,99 141,102 138,110 135,102 127,99 135,96" opacity="0.9" />
-          <circle cx="206" cy="154" r="4" />
-          <circle cx="148" cy="156" r="3" />
+          <polygon points="178,104 183,120 199,125 183,130 178,146 173,130 157,125 173,120" />
+          <polygon points="136,84 139,93 148,96 139,99 136,108 133,99 124,96 133,93" opacity="0.92" />
+          <polygon points="204,142 206,149 213,151 206,153 204,160 202,153 195,151 202,149" opacity="0.85" />
+          <circle cx="148" cy="156" r="3.5" />
         </g>
       </g>
     </svg>

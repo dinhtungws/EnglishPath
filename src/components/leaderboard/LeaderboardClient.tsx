@@ -43,6 +43,7 @@ export function LeaderboardClient({ byXp, byStreak, byRank }: LeaderboardClientP
         </button>
       </div>
 
+      <div key={tab} className="motion-panel-in">
       {tab === "rank" ? (
         byRank.length === 0 ? (
           <Card className="py-10 text-center text-sm text-muted">
@@ -50,9 +51,12 @@ export function LeaderboardClient({ byXp, byStreak, byRank }: LeaderboardClientP
           </Card>
         ) : (
           <Card className="overflow-hidden p-0">
-            <ul className="divide-y-2 divide-ink/15">
+            <ul className="motion-stagger divide-y-2 divide-ink/15">
               {byRank.map((entry, idx) => (
-                <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+                <li
+                  key={entry.id}
+                  className="row-interactive flex flex-wrap items-center justify-between gap-3 px-5 py-3.5"
+                >
                   <div className="flex items-center gap-3">
                     <span
                       className={cn(
@@ -94,9 +98,9 @@ export function LeaderboardClient({ byXp, byStreak, byRank }: LeaderboardClientP
         </Card>
       ) : (
         <Card className="overflow-hidden p-0">
-          <ul className="divide-y-2 divide-ink/15">
+          <ul className="motion-stagger divide-y-2 divide-ink/15">
             {(tab === "xp" ? byXp : byStreak).map((entry, idx) => (
-              <li key={entry.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
+              <li key={entry.id} className="row-interactive flex items-center justify-between gap-4 px-5 py-3.5">
                 <div className="flex items-center gap-3">
                   <span
                     className={cn(
@@ -124,6 +128,7 @@ export function LeaderboardClient({ byXp, byStreak, byRank }: LeaderboardClientP
           </ul>
         </Card>
       )}
+      </div>
     </div>
   );
 }

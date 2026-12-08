@@ -1,0 +1,93 @@
+{
+  "id": "b1-09",
+  "level": "B1",
+  "title": "Nghệ thuật, di sản & văn hóa",
+  "titleEn": "Arts, heritage & culture",
+  "icon": "🎭",
+  "words": [
+    {
+      "word": "exhibition",
+      "pos": "noun",
+      "vi": "buổi triển lãm",
+      "example": "The museum opened a modern art exhibition.",
+      "exampleVi": "Bảo tàng đã khai mạc một buổi triển lãm nghệ thuật hiện đại."
+    },
+    {
+      "word": "festival",
+      "pos": "noun",
+      "vi": "lễ hội",
+      "example": "Lanterns lit up the entire autumn festival.",
+      "exampleVi": "Đèn lồng thắp sáng rực rỡ cả lễ hội mùa thu."
+    },
+    {
+      "word": "tradition",
+      "pos": "noun",
+      "vi": "truyền thống",
+      "example": "Cooking chung cakes is a cherished family tradition.",
+      "exampleVi": "Gói bánh chưng là một truyền thống gia đình đáng quý."
+    },
+    {
+      "word": "gallery",
+      "pos": "noun",
+      "vi": "phòng trưng bày tranh",
+      "example": "We spent two hours exploring the local gallery.",
+      "exampleVi": "Chúng tôi đã dành hai tiếng tham quan phòng tranh địa phương."
+    },
+    {
+      "word": "novel",
+      "pos": "noun",
+      "vi": "tiểu thuyết",
+      "example": "This historical novel has been translated widely.",
+      "exampleVi": "Cuốn tiểu thuyết lịch sử này đã được dịch rộng rãi."
+    },
+    {
+      "word": "audience",
+      "pos": "noun",
+      "vi": "khán giả",
+      "example": "The audience applauded loudly after the concert.",
+      "exampleVi": "Khán giả vỗ tay vang dội sau buổi hòa nhạc."
+    },
+    {
+      "word": "perform",
+      "pos": "verb",
+      "vi": "biểu diễn, trình diễn",
+      "example": "Young musicians will perform on the main stage.",
+      "exampleVi": "Các nhạc công trẻ sẽ biểu diễn trên sân khấu chính."
+    },
+    {
+      "word": "sculpture",
+      "pos": "noun",
+      "vi": "tác phẩm điêu khắc",
+      "example": "A bronze sculpture stands in the square.",
+      "exampleVi": "Một tác phẩm điêu khắc bằng đồng đặt giữa quảng trường."
+    },
+    {
+      "word": "creative",
+      "pos": "adjective",
+      "vi": "sáng tạo",
+      "example": "Her creative poster won the design prize.",
+      "exampleVi": "Tấm áp phích sáng tạo của cô ấy đã đoạt giải thiết kế."
+    },
+    {
+      "word": "instrument",
+      "pos": "noun",
+      "vi": "nhạc cụ, dụng cụ",
+      "example": "Learning a musical instrument improves focus.",
+      "exampleVi": "Học một loại nhạc cụ giúp tăng khả năng tập trung."
+    },
+    {
+      "word": "portrait",
+      "pos": "noun",
+      "vi": "tranh chân dung",
+      "example": "The artist painted a lively portrait of his mother.",
+      "exampleVi": "Người họa sĩ vẽ một bức chân dung sống động về mẹ mình."
+    },
+    {
+      "word": "culture",
+      "pos": "noun",
+      "vi": "văn hóa",
+      "example": "Traveling helps you appreciate another culture.",
+      "exampleVi": "Du lịch giúp bạn trân trọng một nền văn hóa khác."
+    }
+  ]
+}

@@ -93,8 +93,8 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
 
   if (!current || done) {
     return (
-      <Card className="mx-auto max-w-xl text-center">
-        <p className="text-4xl">🎧</p>
+      <Card className="motion-panel-in mx-auto max-w-xl text-center">
+        <p className="motion-celebrate text-4xl">🎧</p>
         <h2 className="mt-3 text-2xl font-bold">Xong phần Nghe ghép câu!</h2>
         <p className="mt-2 text-muted">
           Bạn ghép đúng <strong className="text-ink">{score}/{deck.length}</strong> câu.
@@ -112,11 +112,13 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
         <span>
           Câu {index + 1} / {deck.length}
         </span>
-        <span className="text-good">Đúng: {score}</span>
+        <span key={score} className="motion-pop inline-block text-good">
+          Đúng: {score}
+        </span>
       </div>
       <ProgressBar value={index} max={deck.length} />
 
-      <Card className="space-y-5">
+      <Card key={index} className="motion-panel-in space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <SpeakButton text={current.example} rate={rate} label="Nghe câu" className="px-4 py-2" />
@@ -128,7 +130,13 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
         </div>
 
         {/* Vùng ghép câu */}
-        <div className="min-h-[68px] rounded-xl border-2 border-dashed border-ink bg-paper p-3">
+        <div
+          className={cn(
+            "min-h-[68px] rounded-xl border-2 border-dashed border-ink bg-paper p-3 transition-colors duration-200",
+            status === "correct" && "motion-correct border-solid bg-emerald-100 text-zinc-950",
+            status === "wrong" && "motion-wrong border-solid bg-rose-100 text-zinc-950",
+          )}
+        >
           {picked.length === 0 ? (
             <p className="text-center text-xs text-muted">Nhấn vào các từ bên dưới để ghép thành câu hoàn chỉnh</p>
           ) : (
@@ -138,7 +146,7 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
                   key={token.id}
                   type="button"
                   onClick={() => unpickToken(token)}
-                  className="neo-btn bg-accent px-3 py-1.5 text-sm text-zinc-950"
+                  className="motion-chip-in neo-btn bg-accent px-3 py-1.5 text-sm text-zinc-950"
                 >
                   {token.text}
                 </button>
@@ -154,7 +162,7 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
               key={token.id}
               type="button"
               onClick={() => pickToken(token)}
-              className="neo-btn bg-card px-3 py-1.5 text-sm"
+              className="motion-chip-in neo-btn bg-card px-3 py-1.5 text-sm"
             >
               {token.text}
             </button>
@@ -177,10 +185,10 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
             </Button>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/15 pt-4">
+          <div className="motion-feedback-bar flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/15 pt-4">
             <div>
               <p className={cn("font-bold", status === "correct" ? "text-good" : "text-bad")}>
-                {status === "correct" ? "Tuyệt vời! +1 XP" : "Chưa khớp hoàn toàn."}
+                {status === "correct" ? "✓ Tuyệt vời! +1 XP" : "✗ Chưa khớp hoàn toàn."}
               </p>
               <p className="text-sm text-ink">{current.example}</p>
             </div>

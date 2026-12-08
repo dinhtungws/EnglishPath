@@ -41,7 +41,7 @@ export default async function CourseLevelPage({ params }: { params: { level: str
               ← Lộ trình
             </Link>
             <Badge className={info.badgeClass}>{info.id}</Badge>
-            <Badge className="bg-paper">IELTS {info.ielts}</Badge>
+            <Badge className="bg-paper">{info.cefrTag}</Badge>
           </div>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
             Khoá {info.id} — {info.name}

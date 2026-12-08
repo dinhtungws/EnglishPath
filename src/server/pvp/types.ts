@@ -64,6 +64,8 @@ export interface PvpMatch {
   round: number;
   roundStartedAt: number;
   roundAdvanceAt: number | null;
+  /** Người chơi trả lời đúng đầu tiên trong câu hiện tại và giành quyền tấn công (null nếu chưa ai đúng). */
+  roundWinnerId: string | null;
   roundSeconds: number;
   questions: QuizQuestion[];
   players: [PvpPlayerState, PvpPlayerState | null];
@@ -121,6 +123,7 @@ export interface PublicPvpMatch {
   totalRounds: number;
   roundSeconds: number;
   roundTimeLeft: number;
+  roundWinnerId: string | null;
   question: PublicPvpQuestion | null;
   myAnswer: PlayerRoundAnswer | null;
   me: PublicPvpPlayer;

@@ -40,7 +40,7 @@ export function ActivityHeatmap({ activity, weeks = 16 }: ActivityHeatmapProps) 
             <div
               key={item.day}
               title={`${item.day}: ${item.count} lượt luyện tập`}
-              className={cn("h-4 w-4 rounded border border-ink/40", cellColor(item.count))}
+              className={cn("heatmap-cell relative h-4 w-4 rounded border border-ink/40", cellColor(item.count))}
             />
           ))}
         </div>

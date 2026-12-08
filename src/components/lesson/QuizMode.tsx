@@ -88,8 +88,8 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
   if (done) {
     const passed = score / questions.length >= PASS_RATIO;
     return (
-      <Card className="mx-auto max-w-xl text-center">
-        <p className="text-4xl">{passed ? "🏆" : "💪"}</p>
+      <Card className="motion-panel-in mx-auto max-w-xl text-center">
+        <p className="motion-celebrate text-4xl">{passed ? "🏆" : "💪"}</p>
         <h2 className="mt-3 text-2xl font-bold">
           Kết quả: {score} / {questions.length} câu đúng
         </h2>
@@ -113,11 +113,13 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
         <span>
           Câu {index + 1} / {questions.length}
         </span>
-        <span className="text-good">Đúng: {score}</span>
+        <span key={score} className="motion-pop inline-block text-good">
+          Đúng: {score}
+        </span>
       </div>
       <ProgressBar value={index} max={questions.length} />
 
-      <Card className="space-y-5">
+      <Card key={index} className="motion-panel-in space-y-5">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-wide text-muted">
             {current.kind === "en-vi" && "Chọn nghĩa tiếng Việt đúng"}
@@ -148,9 +150,9 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
             const isPicked = optIdx === selected;
             let stateClass = "bg-card hover:bg-paper";
             if (selected !== null) {
-              if (isCorrect) stateClass = "bg-emerald-200 text-zinc-950";
-              else if (isPicked) stateClass = "bg-rose-200 text-zinc-950";
-              else stateClass = "bg-card opacity-60";
+              if (isCorrect) stateClass = "motion-correct bg-emerald-200 text-zinc-950 !opacity-100";
+              else if (isPicked) stateClass = "motion-wrong bg-rose-200 text-zinc-950 !opacity-100";
+              else stateClass = "bg-card opacity-50";
             }
 
             return (
@@ -174,11 +176,11 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
         </div>
 
         {selected !== null ? (
-          <div className="flex items-center justify-between border-t-2 border-ink/15 pt-4">
+          <div className="motion-feedback-bar flex items-center justify-between border-t-2 border-ink/15 pt-4">
             <p className={cn("text-sm font-bold", selected === current.answerIndex ? "text-good" : "text-bad")}>
               {selected === current.answerIndex
-                ? "Chính xác! +1 XP"
-                : `Chưa đúng. Đáp án: ${current.options[current.answerIndex]}`}
+                ? "✓ Chính xác! +1 XP"
+                : `✗ Chưa đúng. Đáp án: ${current.options[current.answerIndex]}`}
             </p>
             <Button variant="primary" onClick={next}>
               {index + 1 >= questions.length ? "Xem kết quả" : "Câu tiếp →"}

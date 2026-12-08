@@ -1,0 +1,93 @@
+{
+  "id": "b2-07",
+  "level": "B2",
+  "title": "Pháp quyền, chính sách & công lý",
+  "titleEn": "Law, policy & justice",
+  "icon": "🏛️",
+  "words": [
+    {
+      "word": "legislation",
+      "pos": "noun",
+      "vi": "luật pháp, đạo luật",
+      "example": "Strict legislation was passed to protect online privacy.",
+      "exampleVi": "Đạo luật nghiêm ngặt đã được thông qua để bảo vệ quyền riêng tư trực tuyến."
+    },
+    {
+      "word": "regulation",
+      "pos": "noun",
+      "vi": "quy định, điều lệ",
+      "example": "Every factory must follow safety regulation standards.",
+      "exampleVi": "Mọi nhà máy đều phải tuân thủ quy định về an toàn."
+    },
+    {
+      "word": "enforce",
+      "pos": "verb",
+      "vi": "thi hành, thực thi",
+      "example": "Authorities must enforce traffic laws consistently.",
+      "exampleVi": "Cơ quan chức năng cần thực thi luật giao thông nhất quán."
+    },
+    {
+      "word": "violate",
+      "pos": "verb",
+      "vi": "vi phạm",
+      "example": "Sharing private files without consent will violate the policy.",
+      "exampleVi": "Chia sẻ tệp riêng tư khi chưa được phép sẽ vi phạm chính sách."
+    },
+    {
+      "word": "verdict",
+      "pos": "noun",
+      "vi": "phán quyết của tòa",
+      "example": "The jury reached a unanimous verdict after three hours.",
+      "exampleVi": "Bồi thẩm đoàn đã đưa ra phán quyết nhất trí sau ba giờ."
+    },
+    {
+      "word": "appeal",
+      "pos": "verb",
+      "vi": "kháng cáo, kêu gọi",
+      "example": "The defence lawyer plans to appeal the ruling.",
+      "exampleVi": "Luật sư bào chữa dự định kháng cáo phán quyết."
+    },
+    {
+      "word": "justice",
+      "pos": "noun",
+      "vi": "công lý, sự công bằng",
+      "example": "An independent court is vital for fair justice.",
+      "exampleVi": "Một tòa án độc lập là yếu tố sống còn cho công lý công bằng."
+    },
+    {
+      "word": "constitution",
+      "pos": "noun",
+      "vi": "hiến pháp",
+      "example": "Basic citizen rights are guaranteed by the constitution.",
+      "exampleVi": "Các quyền cơ bản của công dân được hiến pháp bảo đảm."
+    },
+    {
+      "word": "reform",
+      "pos": "noun",
+      "vi": "sự cải cách",
+      "example": "Education reform aims to modernize classroom teaching.",
+      "exampleVi": "Cải cách giáo dục nhằm hiện đại hóa việc giảng dạy trên lớp."
+    },
+    {
+      "word": "penalty",
+      "pos": "noun",
+      "vi": "hình phạt, mức phạt",
+      "example": "Companies face a severe penalty for dumping waste.",
+      "exampleVi": "Các công ty phải chịu mức phạt nặng nếu xả thải trái phép."
+    },
+    {
+      "word": "dispute",
+      "pos": "noun",
+      "vi": "tranh chấp, bất đồng",
+      "example": "Both sides resolved the contract dispute peacefully.",
+      "exampleVi": "Cả hai bên đã giải quyết tranh chấp hợp đồng trong hòa bình."
+    },
+    {
+      "word": "authority",
+      "pos": "noun",
+      "vi": "chính quyền, thẩm quyền",
+      "example": "The local authority approved the new bridge project.",
+      "exampleVi": "Chính quyền địa phương đã phê duyệt dự án cầu mới."
+    }
+  ]
+}

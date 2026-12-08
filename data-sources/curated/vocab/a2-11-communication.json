@@ -1,0 +1,93 @@
+{
+  "id": "a2-11",
+  "level": "A2",
+  "title": "Giao tiếp & trao đổi thông tin",
+  "titleEn": "Communication & conversation",
+  "icon": "💬",
+  "words": [
+    {
+      "word": "explain",
+      "pos": "verb",
+      "vi": "giải thích",
+      "example": "Could you explain this grammar rule again?",
+      "exampleVi": "Bạn có thể giải thích lại quy tắc ngữ pháp này không?"
+    },
+    {
+      "word": "invite",
+      "pos": "verb",
+      "vi": "mời",
+      "example": "They decided to invite all their neighbours.",
+      "exampleVi": "Họ quyết định mời tất cả hàng xóm."
+    },
+    {
+      "word": "reply",
+      "pos": "verb",
+      "vi": "trả lời, hồi âm",
+      "example": "I will reply to your letter tomorrow.",
+      "exampleVi": "Ngày mai tôi sẽ hồi âm thư của bạn."
+    },
+    {
+      "word": "discuss",
+      "pos": "verb",
+      "vi": "thảo luận",
+      "example": "Let us discuss our weekend plan together.",
+      "exampleVi": "Hãy cùng nhau thảo luận kế hoạch cuối tuần."
+    },
+    {
+      "word": "agree",
+      "pos": "verb",
+      "vi": "đồng ý",
+      "example": "I completely agree with your suggestion.",
+      "exampleVi": "Tôi hoàn toàn đồng ý với đề xuất của bạn."
+    },
+    {
+      "word": "promise",
+      "pos": "verb",
+      "vi": "hứa",
+      "example": "I promise to call you as soon as I land.",
+      "exampleVi": "Tôi hứa sẽ gọi cho bạn ngay khi hạ cánh."
+    },
+    {
+      "word": "suggest",
+      "pos": "verb",
+      "vi": "đề xuất, gợi ý",
+      "example": "She wants to suggest a quieter cafe.",
+      "exampleVi": "Cô ấy muốn gợi ý một quán cà phê yên tĩnh hơn."
+    },
+    {
+      "word": "opinion",
+      "pos": "noun",
+      "vi": "ý kiến, quan điểm",
+      "example": "Everyone shared their honest opinion.",
+      "exampleVi": "Mọi người đều chia sẻ ý kiến chân thành của mình."
+    },
+    {
+      "word": "advice",
+      "pos": "noun",
+      "vi": "lời khuyên",
+      "example": "Thank you for your helpful advice.",
+      "exampleVi": "Cảm ơn lời khuyên hữu ích của bạn."
+    },
+    {
+      "word": "polite",
+      "pos": "adjective",
+      "vi": "lịch sự, lễ phép",
+      "example": "It is polite to say thank you clearly.",
+      "exampleVi": "Nói lời cảm ơn rõ ràng là phép lịch sự."
+    },
+    {
+      "word": "contact",
+      "pos": "verb",
+      "vi": "liên hệ, liên lạc",
+      "example": "Please contact our office if you need help.",
+      "exampleVi": "Vui lòng liên hệ văn phòng nếu bạn cần hỗ trợ."
+    },
+    {
+      "word": "apologize",
+      "pos": "verb",
+      "vi": "xin lỗi",
+      "example": "He called to apologize for missing the dinner.",
+      "exampleVi": "Anh ấy gọi điện xin lỗi vì đã lỡ bữa tối."
+    }
+  ]
+}

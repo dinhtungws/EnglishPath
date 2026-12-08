@@ -61,8 +61,8 @@ export function TypingMode({ words }: TypingModeProps) {
 
   if (done) {
     return (
-      <Card className="mx-auto max-w-xl text-center">
-        <p className="text-4xl">⌨️</p>
+      <Card className="motion-panel-in mx-auto max-w-xl text-center">
+        <p className="motion-celebrate text-4xl">⌨️</p>
         <h2 className="mt-3 text-2xl font-bold">Xong phần gõ từ!</h2>
         <p className="mt-2 text-muted">
           Bạn gõ đúng chính tả <strong className="text-ink">{score}/{queue.length}</strong> từ.
@@ -80,11 +80,13 @@ export function TypingMode({ words }: TypingModeProps) {
         <span>
           Từ {index + 1} / {queue.length}
         </span>
-        <span className="text-good">Đúng: {score}</span>
+        <span key={score} className="motion-pop inline-block text-good">
+          Đúng: {score}
+        </span>
       </div>
       <ProgressBar value={index} max={queue.length} />
 
-      <Card className="space-y-4">
+      <Card key={index} className="motion-panel-in space-y-4">
         <div className="text-center">
           <Badge className="bg-paper">{posLabel(current.pos)}</Badge>
           <p className="mt-3 font-display text-2xl font-bold">{current.vi}</p>
@@ -99,7 +101,9 @@ export function TypingMode({ words }: TypingModeProps) {
               💡 Gợi ý chữ ({revealed}/{current.word.length})
             </Button>
           </div>
-          <p className="mt-3 font-mono text-lg tracking-widest text-muted">{hintMask(current.word, revealed)}</p>
+          <p key={revealed} className="motion-pop mt-3 font-mono text-lg tracking-widest text-muted">
+            {hintMask(current.word, revealed)}
+          </p>
         </div>
 
         <form onSubmit={submit} className="space-y-3">
@@ -111,7 +115,11 @@ export function TypingMode({ words }: TypingModeProps) {
             placeholder="Nhập từ tiếng Anh..."
             autoComplete="off"
             autoFocus
-            className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-3 text-center text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
+            className={cn(
+              "neo-input w-full rounded-xl border-2 border-ink bg-paper px-4 py-3 text-center text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-accent",
+              result === "correct" && "motion-correct bg-emerald-100 text-zinc-950",
+              result === "wrong" && "motion-wrong bg-rose-100 text-zinc-950",
+            )}
           />
 
           {result === null ? (
@@ -130,10 +138,10 @@ export function TypingMode({ words }: TypingModeProps) {
               </Button>
             </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-paper p-3">
+            <div className="motion-feedback-bar flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-paper p-3">
               <div>
                 <p className={cn("font-bold", result === "correct" ? "text-good" : "text-bad")}>
-                  {result === "correct" ? "Chính xác! +1 XP" : `Đáp án đúng: ${current.word}`}
+                  {result === "correct" ? "✓ Chính xác! +1 XP" : `✗ Đáp án đúng: ${current.word}`}
                 </p>
                 {current.ipa ? <p className="font-mono text-xs text-muted">/{current.ipa}/</p> : null}
               </div>

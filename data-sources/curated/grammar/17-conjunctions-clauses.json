@@ -1,0 +1,173 @@
+{
+  "slug": "conjunctions-clauses",
+  "level": "B1",
+  "order": 14,
+  "title": "Liên từ & Mệnh đề nguyên nhân – nhượng bộ",
+  "titleEn": "Conjunctions & Contrast Clauses",
+  "summary": "Kết nối ý mạch lạc bằng because / because of, although / despite, so...that và in order to để nâng chất lượng câu văn từ đơn giản lên câu phức B1.",
+  "sections": [
+    {
+      "heading": "Nguyên nhân: because vs. because of / due to",
+      "body": "'Because / since / as' đứng trước MỆNH ĐỀ (S + V). Ngược lại, 'because of / due to / owing to' đứng trước CỤM DANH TỪ hoặc V-ing.",
+      "examples": [
+        {
+          "en": "We stayed indoors because it rained heavily.",
+          "vi": "Chúng tôi ở trong nhà vì trời mưa rất to."
+        },
+        {
+          "en": "We stayed indoors because of the heavy rain.",
+          "vi": "Chúng tôi ở trong nhà vì cơn mưa lớn."
+        }
+      ]
+    },
+    {
+      "heading": "Nhượng bộ: although / though vs. despite / in spite of",
+      "body": "'Although / even though' + Mệnh đề (S + V). 'Despite / in spite of' + Cụm danh từ / V-ing / the fact that + S + V. Không bao giờ dùng cả 'although' lẫn 'but' trong cùng một câu!",
+      "examples": [
+        {
+          "en": "Although he was tired, he finished the assignment.",
+          "vi": "Mặc dù mệt, anh ấy vẫn hoàn thành bài tập."
+        },
+        {
+          "en": "Despite feeling tired, he finished the assignment.",
+          "vi": "Bất chấp cảm giác mệt mỏi, anh ấy vẫn hoàn thành bài tập."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Nhóm nghĩa",
+          "+ Mệnh đề (S + V)",
+          "+ Cụm danh từ / V-ing"
+        ],
+        "rows": [
+          [
+            "Nguyên nhân",
+            "because / since / as",
+            "because of / due to"
+          ],
+          [
+            "Nhượng bộ",
+            "although / even though",
+            "despite / in spite of"
+          ],
+          [
+            "Mục đích",
+            "so that + S + can/will V",
+            "in order to / so as to + V0"
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Lỗi kinh điển của người Việt: 'Although it rained, but we went out' -> SAI! Chỉ dùng Although HOẶC but, không dùng cả hai.",
+    "'Despite' KHÔNG có 'of' đi kèm (chỉ có 'in spite of' mới có 'of').",
+    "Muốn dùng 'despite' trước một mệnh đề đầy đủ, hãy thêm 'the fact that': Despite the fact that it was late..."
+  ],
+  "exercises": [
+    {
+      "id": "cc-1",
+      "type": "choice",
+      "question": "The flight was delayed ___ the thick fog.",
+      "options": [
+        "because",
+        "because of",
+        "although",
+        "despite"
+      ],
+      "answer": 1,
+      "explanation": "'the thick fog' là cụm danh từ chỉ nguyên nhân -> because of."
+    },
+    {
+      "id": "cc-2",
+      "type": "choice",
+      "question": "___ she studied hard, she felt nervous before the test.",
+      "options": [
+        "Despite",
+        "In spite of",
+        "Although",
+        "Because of"
+      ],
+      "answer": 2,
+      "explanation": "'she studied hard' là mệnh đề (S + V) mang nghĩa nhượng bộ -> Although."
+    },
+    {
+      "id": "cc-3",
+      "type": "choice",
+      "question": "___ the high cost, the metro project is worth building.",
+      "options": [
+        "Although",
+        "Even though",
+        "Despite",
+        "Because"
+      ],
+      "answer": 2,
+      "explanation": "'the high cost' là cụm danh từ -> Despite."
+    },
+    {
+      "id": "cc-4",
+      "type": "choice",
+      "question": "He left home early ___ miss the morning train.",
+      "options": [
+        "in order not to",
+        "so that not",
+        "because not to",
+        "despite not"
+      ],
+      "answer": 0,
+      "explanation": "Chỉ mục đích phủ định + V0 -> in order not to."
+    },
+    {
+      "id": "cc-5",
+      "type": "choice",
+      "question": "She speaks slowly ___ every student can understand clearly.",
+      "options": [
+        "in order to",
+        "so that",
+        "because of",
+        "despite"
+      ],
+      "answer": 1,
+      "explanation": "Trước mệnh đề chỉ mục đích (S + can + V) -> so that."
+    },
+    {
+      "id": "cc-6",
+      "type": "choice",
+      "question": "In spite ___ having little experience, he performed brilliantly.",
+      "options": [
+        "for",
+        "to",
+        "of",
+        "with"
+      ],
+      "answer": 2,
+      "explanation": "Cụm cố định là 'in spite of' + V-ing."
+    },
+    {
+      "id": "cc-7",
+      "type": "choice",
+      "question": "Chọn câu đúng ngữ pháp:",
+      "options": [
+        "Although he is busy, but he calls daily.",
+        "Although he is busy, he calls daily.",
+        "Despite he is busy, he calls daily.",
+        "Because of he is busy, he can't come."
+      ],
+      "answer": 1,
+      "explanation": "Không dùng 'although' chung với 'but', và sau 'although' là mệnh đề."
+    },
+    {
+      "id": "cc-8",
+      "type": "choice",
+      "question": "The outdoor concert was cancelled ___ heavy rain was forecast.",
+      "options": [
+        "due to",
+        "because of",
+        "since",
+        "despite"
+      ],
+      "answer": 2,
+      "explanation": "'heavy rain was forecast' là mệnh đề hoàn chỉnh -> dùng 'since' (= because)."
+    }
+  ]
+}

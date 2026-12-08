@@ -1,0 +1,93 @@
+{
+  "id": "b2-08",
+  "level": "B2",
+  "title": "Tâm lý học & hành vi con người",
+  "titleEn": "Psychology & human behavior",
+  "icon": "🧠",
+  "words": [
+    {
+      "word": "perception",
+      "pos": "noun",
+      "vi": "nhận thức, sự cảm nhận",
+      "example": "First impressions strongly shape our perception of people.",
+      "exampleVi": "Ấn tượng đầu tiên định hình mạnh mẽ nhận thức của chúng ta về người khác."
+    },
+    {
+      "word": "motivation",
+      "pos": "noun",
+      "vi": "động lực",
+      "example": "Clear goals keep your learning motivation high.",
+      "exampleVi": "Mục tiêu rõ ràng giúp giữ động lực học tập luôn cao."
+    },
+    {
+      "word": "anxiety",
+      "pos": "noun",
+      "vi": "sự lo âu, bất an",
+      "example": "Regular sleep significantly lowers daily anxiety.",
+      "exampleVi": "Ngủ đều đặn giúp giảm đáng kể sự lo âu hàng ngày."
+    },
+    {
+      "word": "consciousness",
+      "pos": "noun",
+      "vi": "ý thức, sự tỉnh táo",
+      "example": "The patient regained consciousness shortly after surgery.",
+      "exampleVi": "Bệnh nhân đã tỉnh lại ngay sau ca phẫu thuật."
+    },
+    {
+      "word": "emotion",
+      "pos": "noun",
+      "vi": "cảm xúc",
+      "example": "Music can trigger powerful human emotion instantly.",
+      "exampleVi": "Âm nhạc có thể khơi dậy cảm xúc mạnh mẽ ngay lập tức."
+    },
+    {
+      "word": "cognitive",
+      "pos": "adjective",
+      "vi": "thuộc nhận thức, tư duy",
+      "example": "Bilingualism supports long-term cognitive flexibility.",
+      "exampleVi": "Song ngữ hỗ trợ sự linh hoạt nhận thức lâu dài."
+    },
+    {
+      "word": "instinct",
+      "pos": "noun",
+      "vi": "bản năng",
+      "example": "Sometimes you should trust your initial instinct.",
+      "exampleVi": "Đôi khi bạn nên tin vào trực giác ban đầu của mình."
+    },
+    {
+      "word": "empathy",
+      "pos": "noun",
+      "vi": "sự đồng cảm, thấu cảm",
+      "example": "Effective leaders listen with genuine empathy.",
+      "exampleVi": "Những nhà lãnh đạo hiệu quả lắng nghe bằng sự đồng cảm chân thành."
+    },
+    {
+      "word": "bias",
+      "pos": "noun",
+      "vi": "thành kiến, thiên lệch",
+      "example": "Researchers must minimize personal bias in surveys.",
+      "exampleVi": "Nhà nghiên cứu phải giảm thiểu thiên lệch cá nhân trong khảo sát."
+    },
+    {
+      "word": "memory",
+      "pos": "noun",
+      "vi": "trí nhớ, ký ức",
+      "example": "Spaced repetition strengthens long-term memory.",
+      "exampleVi": "Lặp lại ngắt quãng giúp củng cố trí nhớ dài hạn."
+    },
+    {
+      "word": "attitude",
+      "pos": "noun",
+      "vi": "thái độ, quan điểm sống",
+      "example": "A positive attitude turns setbacks into lessons.",
+      "exampleVi": "Thái độ tích cực biến trở ngại thành bài học."
+    },
+    {
+      "word": "behavior",
+      "pos": "noun",
+      "vi": "hành vi, cách cư xử",
+      "example": "Social media has changed consumer behavior dramatically.",
+      "exampleVi": "Mạng xã hội đã thay đổi hành vi tiêu dùng một cách mạnh mẽ."
+    }
+  ]
+}

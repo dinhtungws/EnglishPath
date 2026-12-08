@@ -27,3 +27,16 @@ __pycache__/
 # os
 .DS_Store
 Thumbs.db
+
+# android & ios build artifacts
+*.apk
+*.aab
+android/local.properties
+android/keystore/
+android/.gradle/
+android/build/
+android/app/build/
+ios/build/
+ios/dist/
+ios/*.xcodeproj/
+ios/*.ipa

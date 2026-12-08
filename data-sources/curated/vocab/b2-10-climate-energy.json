@@ -1,0 +1,93 @@
+{
+  "id": "b2-10",
+  "level": "B2",
+  "title": "Năng lượng xanh & phát triển bền vững",
+  "titleEn": "Green energy & sustainability",
+  "icon": "⚡",
+  "words": [
+    {
+      "word": "renewable",
+      "pos": "adjective",
+      "vi": "có thể tái tạo",
+      "example": "Solar and wind are vital renewable power sources.",
+      "exampleVi": "Năng lượng mặt trời và gió là các nguồn điện tái tạo thiết yếu."
+    },
+    {
+      "word": "sustainable",
+      "pos": "adjective",
+      "vi": "bền vững",
+      "example": "Cities are investing in sustainable public transport.",
+      "exampleVi": "Các thành phố đang đầu tư vào giao thông công cộng bền vững."
+    },
+    {
+      "word": "emission",
+      "pos": "noun",
+      "vi": "khí thải, sự phát thải",
+      "example": "Electric buses dramatically lower carbon emission levels.",
+      "exampleVi": "Xe buýt điện giảm mạnh mức phát thải carbon."
+    },
+    {
+      "word": "conservation",
+      "pos": "noun",
+      "vi": "sự bảo tồn",
+      "example": "Marine conservation protects coral reefs from collapse.",
+      "exampleVi": "Bảo tồn biển giúp bảo vệ rạn san hô khỏi nguy cơ suy thoái."
+    },
+    {
+      "word": "efficiency",
+      "pos": "noun",
+      "vi": "hiệu suất, tính hiệu quả",
+      "example": "Modern LED bulbs offer far higher energy efficiency.",
+      "exampleVi": "Bóng đèn LED hiện đại mang lại hiệu suất năng lượng cao hơn hẳn."
+    },
+    {
+      "word": "solar",
+      "pos": "adjective",
+      "vi": "thuộc năng lượng mặt trời",
+      "example": "Many rooftops now generate clean solar electricity.",
+      "exampleVi": "Nhiều mái nhà hiện nay tạo ra điện mặt trời sạch."
+    },
+    {
+      "word": "consumption",
+      "pos": "noun",
+      "vi": "sự tiêu thụ",
+      "example": "Smart meters help households cut power consumption.",
+      "exampleVi": "Đồng hồ thông minh giúp các hộ gia đình giảm mức tiêu thụ điện."
+    },
+    {
+      "word": "alternative",
+      "pos": "noun",
+      "vi": "giải pháp thay thế",
+      "example": "Hydrogen could become a clean alternative to petrol.",
+      "exampleVi": "Hydro có thể trở thành giải pháp thay thế sạch cho xăng dầu."
+    },
+    {
+      "word": "ecosystem",
+      "pos": "noun",
+      "vi": "hệ sinh thái",
+      "example": "Wetlands form a fragile yet crucial ecosystem.",
+      "exampleVi": "Đất ngập nước tạo nên một hệ sinh thái mong manh nhưng tối quan trọng."
+    },
+    {
+      "word": "deforestation",
+      "pos": "noun",
+      "vi": "nạn phá rừng",
+      "example": "Strict monitoring has slowed tropical deforestation.",
+      "exampleVi": "Giám sát chặt chẽ đã làm chậm lại nạn phá rừng nhiệt đới."
+    },
+    {
+      "word": "generate",
+      "pos": "verb",
+      "vi": "tạo ra, phát (điện)",
+      "example": "Offshore wind turbines generate electricity day and night.",
+      "exampleVi": "Tua-bin gió ngoài khơi phát điện cả ngày lẫn đêm."
+    },
+    {
+      "word": "scarcity",
+      "pos": "noun",
+      "vi": "sự khan hiếm",
+      "example": "Water scarcity threatens agriculture in dry regions.",
+      "exampleVi": "Sự khan hiếm nước đe dọa nông nghiệp ở các vùng khô hạn."
+    }
+  ]
+}

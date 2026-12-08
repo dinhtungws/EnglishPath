@@ -1,0 +1,173 @@
+{
+  "slug": "participle-clauses",
+  "level": "B2",
+  "order": 21,
+  "title": "Mệnh đề phân từ rút gọn (Participle Clauses)",
+  "titleEn": "Participle Clauses (V-ing / V3 / Having V3)",
+  "summary": "Rút gọn câu dài thành câu cô đọng, giàu học thuật bằng hiện tại phân từ (V-ing), quá khứ phân từ (V3/ed) và phân từ hoàn thành (Having + V3).",
+  "sections": [
+    {
+      "heading": "V-ing (Chủ động) vs. V3/ed (Bị động)",
+      "body": "Khi hai mệnh đề có CÙNG CHỦ NGỮ, ta có thể rút gọn mệnh đề phụ: dùng V-ing nếu chủ ngữ tự thực hiện hành động (chủ động), dùng V3/ed nếu chủ ngữ chịu tác động (bị động).",
+      "examples": [
+        {
+          "en": "Walking along the harbour, we admired the sunset.",
+          "vi": "Đi dạo dọc bến cảng, chúng tôi ngắm hoàng hôn."
+        },
+        {
+          "en": "Built in 1890, the library still welcomes thousands of readers.",
+          "vi": "Được xây dựng năm 1890, thư viện vẫn đón hàng nghìn độc giả."
+        }
+      ]
+    },
+    {
+      "heading": "Having + V3 (Hành động xảy ra trước rõ rệt)",
+      "body": "Dùng 'Having + V3' (chủ động) hoặc 'Having been + V3' (bị động) để nhấn mạnh hành động ở mệnh đề rút gọn đã hoàn tất TRƯỚC hành động ở mệnh đề chính.",
+      "examples": [
+        {
+          "en": "Having finished all ten rounds, she celebrated her victory.",
+          "vi": "Sau khi hoàn thành đủ mười câu hỏi, cô ấy ăn mừng chiến thắng."
+        },
+        {
+          "en": "Having been trained carefully, the volunteers handled every request smoothly.",
+          "vi": "Sau khi được tập huấn kỹ lưỡng, các tình nguyện viên xử lý mọi yêu cầu trôi chảy."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Dạng phân từ",
+          "Sắc thái",
+          "Ví dụ"
+        ],
+        "rows": [
+          [
+            "V-ing",
+            "Chủ động, đồng thời / nguyên nhân",
+            "Feeling tired, he went to bed."
+          ],
+          [
+            "V3 / V-ed",
+            "Bị động",
+            "Shocked by the news, she stayed silent."
+          ],
+          [
+            "Having + V3",
+            "Chủ động, xảy ra trước hẳn",
+            "Having saved enough, they bought a flat."
+          ]
+        ]
+      }
+    }
+  ],
+  "tips": [
+    "Quy tắc vàng: Chủ ngữ đứng ngay sau dấu phẩy PHẢI là chủ ngữ thực hiện (hoặc chịu) hành động của phân từ — tránh lỗi phân từ treo (dangling participle).",
+    "Phủ định đặt 'Not' ngay trước phân từ: 'Not knowing the route, we checked the map.'",
+    "Mệnh đề phân từ rất hiệu quả khi mô tả nguyên nhân hoặc chuỗi sự kiện liên tiếp trong bài viết B2."
+  ],
+  "exercises": [
+    {
+      "id": "pt-1",
+      "type": "choice",
+      "question": "___ in 1920, the ancient bridge is now a tourist landmark.",
+      "options": [
+        "Building",
+        "Built",
+        "Having built",
+        "To build"
+      ],
+      "answer": 1,
+      "explanation": "Cây cầu 'được xây dựng' (nghĩa bị động) -> dùng quá khứ phân từ 'Built'."
+    },
+    {
+      "id": "pt-2",
+      "type": "choice",
+      "question": "___ all the instructions carefully, she started the experiment.",
+      "options": [
+        "Read",
+        "Having read",
+        "Being read",
+        "Reads"
+      ],
+      "answer": 1,
+      "explanation": "Đọc kỹ hướng dẫn xong trước rồi mới làm thí nghiệm (chủ động, xảy ra trước) -> Having read."
+    },
+    {
+      "id": "pt-3",
+      "type": "choice",
+      "question": "___ what to say, Tom simply smiled politely.",
+      "options": [
+        "Not knowing",
+        "Didn't know",
+        "Not known",
+        "No knowing"
+      ],
+      "answer": 0,
+      "explanation": "Phủ định của phân từ hiện tại đặt 'Not' ngay trước V-ing -> Not knowing."
+    },
+    {
+      "id": "pt-4",
+      "type": "choice",
+      "question": "___ by the sudden noise, the birds flew away.",
+      "options": [
+        "Frightening",
+        "Frighten",
+        "Frightened",
+        "Having frighten"
+      ],
+      "answer": 2,
+      "explanation": "Đàn chim 'bị làm hoảng sợ' (bị động) -> Frightened."
+    },
+    {
+      "id": "pt-5",
+      "type": "choice",
+      "question": "___ down the street, I noticed a cozy bookshop.",
+      "options": [
+        "Walked",
+        "Walking",
+        "Being walked",
+        "To walking"
+      ],
+      "answer": 1,
+      "explanation": "Chủ ngữ 'I' chủ động thực hiện hành động đi bộ -> Walking."
+    },
+    {
+      "id": "pt-6",
+      "type": "choice",
+      "question": "___ twice before, he knew exactly how to fix the engine.",
+      "options": [
+        "Having repaired it",
+        "Repaired it",
+        "Repairing it",
+        "Being repaired"
+      ],
+      "answer": 0,
+      "explanation": "Nhấn mạnh đã từng sửa xong trước đó (chủ động) -> Having repaired it."
+    },
+    {
+      "id": "pt-7",
+      "type": "choice",
+      "question": "___ properly, solar panels can last for over twenty years.",
+      "options": [
+        "Maintaining",
+        "Maintained",
+        "Having maintain",
+        "Maintain"
+      ],
+      "answer": 1,
+      "explanation": "Tấm pin mặt trời 'được bảo trì' (bị động rút gọn cho 'If they are maintained') -> Maintained."
+    },
+    {
+      "id": "pt-8",
+      "type": "choice",
+      "question": "___ the deadline, the team had to work through the weekend.",
+      "options": [
+        "Missed",
+        "Being missed",
+        "Having missed",
+        "Miss"
+      ],
+      "answer": 2,
+      "explanation": "Chủ ngữ 'the team' chủ động bỏ lỡ hạn chót trước đó -> Having missed."
+    }
+  ]
+}

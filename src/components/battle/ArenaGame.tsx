@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { Button } from "@/components/ui/Button";
 import { useAntiCheat } from "@/hooks/useAntiCheat";
+import { useBattleBgm } from "@/hooks/useBattleBgm";
 import { evaluateTabPenalty, MAX_TAB_WARNINGS } from "@/lib/anti-cheat";
 import { generateQuiz, type QuizQuestion } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
@@ -13,13 +14,18 @@ import type { PvpRankingRow } from "@/server/repos/rankings-view";
 import type { CefrLevel, VocabWord } from "@/types/content";
 import type { SessionUser } from "@/types/user";
 import {
+  ARENA_FLAT_DAMAGE,
+  ARENA_MAX_HP,
+  ARENA_TOTAL_ROUNDS,
   BATTLE_HEROES,
   BATTLE_MAPS,
+  BOT_PROFILE_BY_LEVEL,
   computeHeroStrike,
   pickOpponentHero,
 } from "./battle-data";
 import { BattleLobby } from "./BattleLobby";
 import { playHurtSfx, playKoSfx, playSkillSfx, playVictorySfx } from "./battle-sfx";
+import { MAP_BGM_TRACKS } from "./bgm-tracks";
 import { BattleStage } from "./BattleStage";
 import { PvpArena } from "./PvpArena";
 import { PvpPanel } from "./PvpPanel";
@@ -33,9 +39,9 @@ interface ArenaGameProps {
   topRankings: PvpRankingRow[];
 }
 
-const MAX_PLAYER_HP = 100;
 const ROUND_SECONDS = 8;
-const TOTAL_ROUNDS = 12;
+
+type BotRoundStatus = "thinking" | "wrong" | "struck" | "missed";
 
 export function ArenaGame({
   wordsByLevel,
@@ -52,29 +58,44 @@ export function ArenaGame({
   const [level, setLevel] = useState<CefrLevel>("A1");
   const [hero, setHero] = useState<BattleHero>(BATTLE_HEROES[0]);
   const [soundOn, setSoundOn] = useState(true);
+  const [previewingBgm, setPreviewingBgm] = useState(false);
   const [phase, setPhase] = useState<"lobby" | "countdown" | "battle" | "over">("lobby");
+
+  const { bgmOn, toggleBgm, unlockAudio } = useBattleBgm({
+    level,
+    active: (phase === "lobby" && previewingBgm) || phase === "countdown" || phase === "battle",
+    yieldControl: Boolean(activePvp),
+  });
+  const activeTrack = MAP_BGM_TRACKS[level];
   const [countdown, setCountdown] = useState<number | null>(null);
 
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [round, setRound] = useState(0);
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [playerHp, setPlayerHp] = useState(MAX_PLAYER_HP);
-  const [botHp, setBotHp] = useState(BATTLE_MAPS.A1.bossHp);
+  const [playerHp, setPlayerHp] = useState(ARENA_MAX_HP);
+  const [botHp, setBotHp] = useState(ARENA_MAX_HP);
   const [combo, setCombo] = useState(0);
-  const [log, setLog] = useState("Sẵn sàng chiến đấu!");
+  const [log, setLog] = useState("Trả lời đúng trước máy để giành quyền tấn công!");
+  const [botStatus, setBotStatus] = useState<BotRoundStatus>("thinking");
   const [locked, setLocked] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [hits, setHits] = useState(0);
 
-  // Anti-spam (ref khóa ngay trong cùng 1 frame) & Anti-cheat (chuyển tab)
-  const answeredRoundRef = useRef(-1);
+  // Refs khóa lượt & đồng bộ HP tuyệt đối (chống spam, chống đụng độ giữa người & máy)
+  const playerHpRef = useRef(ARENA_MAX_HP);
+  const botHpRef = useRef(ARENA_MAX_HP);
+  const playerAnsweredRef = useRef(-1);
+  const roundResolvedRef = useRef(-1);
+  const botWrongRoundRef = useRef(-1);
+  const botTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [tabWarnings, setTabWarnings] = useState(0);
   const tabWarningsRef = useRef(0);
   const [cheatBanner, setCheatBanner] = useState<string | null>(null);
   const [forfeitedByCheat, setForfeitedByCheat] = useState(false);
 
-  // Hoạt ảnh xương 3 pha (dash -> attack/hurt -> return)
+  // Hoạt ảnh 3D 3 pha (dash -> attack/hurt -> return)
   const [playerState, setPlayerState] = useState<FighterState>("idle");
   const [opponentState, setOpponentState] = useState<FighterState>("idle");
   const [playerDashingIn, setPlayerDashingIn] = useState(false);
@@ -83,10 +104,17 @@ export function ArenaGame({
   const [shaking, setShaking] = useState(false);
 
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+  const clearBotTimer = useCallback(() => {
+    if (botTimerRef.current) {
+      clearTimeout(botTimerRef.current);
+      botTimerRef.current = null;
+    }
+  }, []);
   const clearTimers = useCallback(() => {
+    clearBotTimer();
     timers.current.forEach(clearTimeout);
     timers.current = [];
-  }, []);
+  }, [clearBotTimer]);
   const schedule = useCallback((fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));
   }, []);
@@ -97,21 +125,27 @@ export function ArenaGame({
   const current = questions[round];
 
   const startBotMatch = () => {
+    unlockAudio();
+    setPreviewingBgm(false);
     clearTimers();
-    const map = BATTLE_MAPS[level];
-    const generated = generateQuiz(wordsByLevel[level], allWords, TOTAL_ROUNDS, ["en-vi", "vi-en"]);
+    const generated = generateQuiz(wordsByLevel[level], allWords, ARENA_TOTAL_ROUNDS, ["en-vi", "vi-en"]);
     setQuestions(generated);
     setRound(0);
     setTimeLeft(ROUND_SECONDS);
     setElapsedSeconds(0);
-    setPlayerHp(MAX_PLAYER_HP);
-    setBotHp(map.bossHp);
+    playerHpRef.current = ARENA_MAX_HP;
+    botHpRef.current = ARENA_MAX_HP;
+    setPlayerHp(ARENA_MAX_HP);
+    setBotHp(ARENA_MAX_HP);
     setCombo(0);
-    setLog(`${hero.name} đối đầu ${pickOpponentHero(level, hero.id).name}!`);
+    setBotStatus("thinking");
+    setLog(`Ai trả lời đúng trước sẽ tấn công gây ${ARENA_FLAT_DAMAGE} sát thương!`);
     setLocked(false);
     setPicked(null);
     setHits(0);
-    answeredRoundRef.current = -1;
+    playerAnsweredRef.current = -1;
+    roundResolvedRef.current = -1;
+    botWrongRoundRef.current = -1;
     tabWarningsRef.current = 0;
     setTabWarnings(0);
     setCheatBanner(null);
@@ -141,6 +175,7 @@ export function ArenaGame({
 
   const finishMatch = useCallback(
     (finalPlayerHp: number, finalBotHp: number, byCheat = false) => {
+      clearBotTimer();
       const won = !byCheat && (finalBotHp <= 0 || finalPlayerHp > finalBotHp);
       setPlayerDashingIn(false);
       setOpponentDashingIn(false);
@@ -165,134 +200,251 @@ export function ArenaGame({
       }
       setPhase("over");
     },
-    [awardXp, soundOn, schedule],
+    [awardXp, soundOn, schedule, clearBotTimer],
   );
+
+  const advanceOrFinish = useCallback(
+    (nextRound: number) => {
+      const pHp = playerHpRef.current;
+      const bHp = botHpRef.current;
+      if (pHp <= 0 || bHp <= 0 || nextRound >= questions.length) {
+        finishMatch(pHp, bHp);
+      } else {
+        setPlayerState("idle");
+        setOpponentState("idle");
+        setBotStatus("thinking");
+        setRound(nextRound);
+        setTimeLeft(ROUND_SECONDS);
+        setLocked(false);
+        setPicked(null);
+      }
+    },
+    [questions.length, finishMatch],
+  );
+
+  /** Thực thi đòn tấn công đồng đều 20 sát thương (không bạo kích) cho bên trả lời đúng trước. */
+  const executeBotStrike = useCallback(
+    (roundIdx: number, message: string) => {
+      if (roundResolvedRef.current === roundIdx) return;
+      roundResolvedRef.current = roundIdx;
+      playerAnsweredRef.current = roundIdx;
+      clearBotTimer();
+      setLocked(true);
+      setCombo(0);
+      setBotStatus("struck");
+      setLog(message);
+
+      const nextPlayerHp = Math.max(0, playerHpRef.current - ARENA_FLAT_DAMAGE);
+      playerHpRef.current = nextPlayerHp;
+      const seq = Date.now();
+
+      setOpponentState("dash");
+      setOpponentDashingIn(true);
+
+      schedule(() => {
+        setOpponentState("attack");
+        setPlayerState(nextPlayerHp <= 0 ? "ko" : "hurt");
+        setPlayerHp(nextPlayerHp);
+        setActiveVfx({
+          seq,
+          attacker: "bot",
+          heroId: opponentHero.id,
+          damage: ARENA_FLAT_DAMAGE,
+          heal: 0,
+          isCrit: false,
+        });
+        setShaking(true);
+        schedule(() => setShaking(false), 300);
+        if (soundOn) playHurtSfx();
+      }, 190);
+
+      schedule(() => {
+        setOpponentDashingIn(false);
+        setActiveVfx(null);
+        advanceOrFinish(roundIdx + 1);
+      }, 940);
+    },
+    [clearBotTimer, opponentHero.id, schedule, soundOn, advanceOrFinish],
+  );
+
+  const executePlayerStrike = useCallback(
+    (roundIdx: number) => {
+      if (roundResolvedRef.current === roundIdx) return;
+      roundResolvedRef.current = roundIdx;
+      playerAnsweredRef.current = roundIdx;
+      clearBotTimer();
+      setLocked(true);
+      setBotStatus("missed");
+
+      const strike = computeHeroStrike(hero);
+      const nextBotHp = Math.max(0, botHpRef.current - strike.damage);
+      botHpRef.current = nextBotHp;
+      const seq = Date.now();
+
+      setCombo((c) => c + 1);
+      setHits((h) => h + 1);
+      setLog(`⚡ Bạn trả lời đúng trước! ${strike.label}`);
+
+      setPlayerState("dash");
+      setPlayerDashingIn(true);
+
+      schedule(() => {
+        setPlayerState("attack");
+        setOpponentState(nextBotHp <= 0 ? "ko" : "hurt");
+        setBotHp(nextBotHp);
+        setActiveVfx({
+          seq,
+          attacker: "player",
+          heroId: hero.id,
+          damage: strike.damage,
+          heal: 0,
+          isCrit: false,
+        });
+        if (soundOn) playSkillSfx(hero.id, false);
+      }, 190);
+
+      schedule(() => {
+        setPlayerDashingIn(false);
+        setActiveVfx(null);
+        advanceOrFinish(roundIdx + 1);
+      }, 920);
+    },
+    [clearBotTimer, hero, schedule, soundOn, advanceOrFinish],
+  );
+
+  const resolveNoAttackRound = useCallback(
+    (roundIdx: number, message: string) => {
+      if (roundResolvedRef.current === roundIdx) return;
+      roundResolvedRef.current = roundIdx;
+      playerAnsweredRef.current = roundIdx;
+      clearBotTimer();
+      setLocked(true);
+      setCombo(0);
+      setLog(message);
+      schedule(() => advanceOrFinish(roundIdx + 1), 850);
+    },
+    [clearBotTimer, schedule, advanceOrFinish],
+  );
+
+  // Máy suy nghĩ & đua trả lời đúng trước trong từng câu hỏi
+  useEffect(() => {
+    if (phase !== "battle" || !current) return;
+    if (roundResolvedRef.current === round) return;
+
+    clearBotTimer();
+    const profile = BOT_PROFILE_BY_LEVEL[level];
+    const thinkMs = Math.round(profile.minMs + Math.random() * (profile.maxMs - profile.minMs));
+
+    botTimerRef.current = setTimeout(() => {
+      botTimerRef.current = null;
+      if (roundResolvedRef.current === round) return;
+
+      const botCorrect = Math.random() < profile.accuracy;
+      if (botCorrect) {
+        recordWord(current.wordId, false);
+        executeBotStrike(
+          round,
+          `⚡ ${opponentHero.name} trả lời đúng trước! (${current.options[current.answerIndex]}) — -${ARENA_FLAT_DAMAGE} HP!`,
+        );
+      } else {
+        botWrongRoundRef.current = round;
+        setBotStatus("wrong");
+        if (playerAnsweredRef.current === round) {
+          resolveNoAttackRound(
+            round,
+            `😅 Cả bạn và ${opponentHero.name} đều chọn sai! Đáp án: "${current.options[current.answerIndex]}".`,
+          );
+        } else {
+          setLog(`🤖 ${opponentHero.name} chọn sai! Cơ hội trả lời đúng để tấn công!`);
+        }
+      }
+    }, thinkMs);
+
+    return () => clearBotTimer();
+  }, [phase, round, current, level, opponentHero.name, clearBotTimer, recordWord, executeBotStrike, resolveNoAttackRound]);
 
   const handleAnswer = useCallback(
     (optionIndex: number | null, reason: "choice" | "timeout" | "tab_switch" = "choice") => {
       if (phase !== "battle" || !current) return;
+
+      if (reason === "timeout") {
+        if (roundResolvedRef.current === round) return;
+        recordWord(current.wordId, false);
+        resolveNoAttackRound(
+          round,
+          `⏱️ Hết giờ! Không ai trả lời đúng câu này (Đáp án: "${current.options[current.answerIndex]}").`,
+        );
+        return;
+      }
+
+      if (reason === "tab_switch") {
+        if (roundResolvedRef.current === round) return;
+        recordWord(current.wordId, false);
+        executeBotStrike(
+          round,
+          `⚠️ Rời tab! Chấm sai câu này — ${opponentHero.name} tấn công (-${ARENA_FLAT_DAMAGE} HP).`,
+        );
+        return;
+      }
+
       // CHỐNG SPAM TUYỆT ĐỐI: mỗi câu chỉ nhận ĐÚNG 1 lần chọn
-      if (locked || answeredRoundRef.current === round) return;
-      answeredRoundRef.current = round;
+      if (locked || playerAnsweredRef.current === round || roundResolvedRef.current === round) return;
+      playerAnsweredRef.current = round;
       setLocked(true);
       setPicked(optionIndex);
 
-      const isCorrect = reason === "choice" && optionIndex === current.answerIndex;
+      const isCorrect = optionIndex === current.answerIndex;
       recordWord(current.wordId, isCorrect);
-      const seq = Date.now();
 
       if (isCorrect) {
-        const nextCombo = combo + 1;
-        const strike = computeHeroStrike(hero, timeLeft, nextCombo);
-        const nextBotHp = Math.max(0, botHp - strike.damage);
-        const nextPlayerHp = Math.min(MAX_PLAYER_HP, playerHp + strike.heal);
-
-        setCombo(nextCombo);
-        setHits((h) => h + 1);
-        setLog(strike.label);
-
-        setPlayerState("dash");
-        setPlayerDashingIn(true);
-
-        schedule(() => {
-          setPlayerState("attack");
-          setOpponentState(nextBotHp <= 0 ? "ko" : "hurt");
-          setBotHp(nextBotHp);
-          setPlayerHp(nextPlayerHp);
-          setActiveVfx({
-            seq,
-            attacker: "player",
-            heroId: hero.id,
-            damage: strike.damage,
-            heal: strike.heal,
-            isCrit: strike.isCrit,
-          });
-          if (strike.isCrit || hero.id === "axe") {
-            setShaking(true);
-            schedule(() => setShaking(false), 360);
-          }
-          if (soundOn) playSkillSfx(hero.id, strike.isCrit);
-        }, 190);
-
-        schedule(() => {
-          setPlayerDashingIn(false);
-          setActiveVfx(null);
-          if (nextBotHp <= 0 || round + 1 >= questions.length) {
-            finishMatch(nextPlayerHp, nextBotHp);
-          } else {
-            setPlayerState("idle");
-            setOpponentState("idle");
-            setRound((r) => r + 1);
-            setTimeLeft(ROUND_SECONDS);
-            setLocked(false);
-            setPicked(null);
-          }
-        }, 920);
-      } else {
-        const botDmg = activeMap.bossDamage;
-        const nextPlayerHp = Math.max(0, playerHp - botDmg);
-        setCombo(0);
-        setLog(
-          reason === "tab_switch"
-            ? `⚠️ Rời tab! Chấm sai câu này — ${opponentHero.name} phản công (-${botDmg} HP).`
-            : optionIndex === null
-              ? `⏱️ Hết giờ! ${opponentHero.name} tung ${opponentHero.skillName} (-${botDmg} HP).`
-              : `💥 Sai rồi! Đáp án: "${current.options[current.answerIndex]}". ${opponentHero.name} phản công (-${botDmg} HP).`,
-        );
-
-        setOpponentState("dash");
-        setOpponentDashingIn(true);
-
-        schedule(() => {
-          setOpponentState("attack");
-          setPlayerState(nextPlayerHp <= 0 ? "ko" : "hurt");
-          setPlayerHp(nextPlayerHp);
-          setActiveVfx({
-            seq,
-            attacker: "bot",
-            heroId: opponentHero.id,
-            damage: botDmg,
-            heal: 0,
-            isCrit: false,
-          });
-          setShaking(true);
-          schedule(() => setShaking(false), 340);
-          if (soundOn) playHurtSfx();
-        }, 190);
-
-        schedule(() => {
-          setOpponentDashingIn(false);
-          setActiveVfx(null);
-          if (nextPlayerHp <= 0 || round + 1 >= questions.length) {
-            finishMatch(nextPlayerHp, botHp);
-          } else {
-            setPlayerState("idle");
-            setOpponentState("idle");
-            setRound((r) => r + 1);
-            setTimeLeft(ROUND_SECONDS);
-            setLocked(false);
-            setPicked(null);
-          }
-        }, 960);
+        executePlayerStrike(round);
+        return;
       }
+
+      // Người chơi chọn sai trước: nếu máy cũng đã chọn sai thì hòa lượt; ngược lại máy chốt đáp án ngay sau 520ms
+      setCombo(0);
+      if (botWrongRoundRef.current === round) {
+        resolveNoAttackRound(
+          round,
+          `😅 Cả hai đều chọn sai! Đáp án đúng: "${current.options[current.answerIndex]}" — Không ai tấn công.`,
+        );
+        return;
+      }
+
+      setLog(`❌ Sai rồi! Đang chờ ${opponentHero.name} trả lời câu này...`);
+      clearBotTimer();
+      const profile = BOT_PROFILE_BY_LEVEL[level];
+      botTimerRef.current = setTimeout(() => {
+        botTimerRef.current = null;
+        if (roundResolvedRef.current === round) return;
+        const botCorrect = Math.random() < profile.accuracy;
+        if (botCorrect) {
+          executeBotStrike(
+            round,
+            `⚡ ${opponentHero.name} trả lời đúng ("${current.options[current.answerIndex]}") và tấn công (-${ARENA_FLAT_DAMAGE} HP)!`,
+          );
+        } else {
+          botWrongRoundRef.current = round;
+          setBotStatus("wrong");
+          resolveNoAttackRound(
+            round,
+            `😅 ${opponentHero.name} cũng chọn sai! Đáp án: "${current.options[current.answerIndex]}" — Hòa lượt!`,
+          );
+        }
+      }, 520);
     },
     [
       phase,
       current,
-      locked,
       round,
+      locked,
+      level,
       recordWord,
-      combo,
-      hero,
-      timeLeft,
-      botHp,
-      playerHp,
-      schedule,
-      soundOn,
-      questions.length,
-      finishMatch,
-      activeMap.bossDamage,
-      opponentHero,
+      opponentHero.name,
+      clearBotTimer,
+      executePlayerStrike,
+      executeBotStrike,
+      resolveNoAttackRound,
     ],
   );
 
@@ -305,10 +457,11 @@ export function ArenaGame({
 
     if (evaluateTabPenalty(nextCount) === "forfeit") {
       clearTimers();
+      playerHpRef.current = 0;
       setPlayerHp(0);
       setForfeitedByCheat(true);
       setCheatBanner(`🚫 Bạn đã rời cửa sổ quá ${MAX_TAB_WARNINGS} lần — Tự động xử thua!`);
-      finishMatch(0, botHp, true);
+      finishMatch(0, botHpRef.current, true);
       return;
     }
 
@@ -317,7 +470,7 @@ export function ArenaGame({
     );
     schedule(() => setCheatBanner(null), 3400);
     handleAnswer(null, "tab_switch");
-  }, [phase, clearTimers, finishMatch, botHp, schedule, handleAnswer]);
+  }, [phase, clearTimers, finishMatch, schedule, handleAnswer]);
 
   useAntiCheat({
     enabled: arenaMode === "bot" && phase === "battle",
@@ -386,21 +539,37 @@ export function ArenaGame({
         </div>
 
         {arenaMode === "pvp" ? (
-          <PvpPanel
-            user={user}
-            level={level}
-            hero={hero}
-            myStats={myPvpStats}
-            topRankings={topRankings}
-            onEnterMatch={(matchId, initial) => setActivePvp({ matchId, initial })}
-          />
+          <div className="motion-panel-in">
+            <PvpPanel
+              user={user}
+              level={level}
+              hero={hero}
+              myStats={myPvpStats}
+              topRankings={topRankings}
+              onEnterMatch={(matchId, initial) => {
+                unlockAudio();
+                setPreviewingBgm(false);
+                setActivePvp({ matchId, initial });
+              }}
+            />
+          </div>
         ) : null}
 
         <BattleLobby
           level={level}
           hero={hero}
-          totalRounds={TOTAL_ROUNDS}
+          totalRounds={ARENA_TOTAL_ROUNDS}
           roundSeconds={ROUND_SECONDS}
+          previewingBgm={previewingBgm && bgmOn}
+          onTogglePreviewBgm={() => {
+            unlockAudio();
+            if (!bgmOn) {
+              toggleBgm();
+              setPreviewingBgm(true);
+            } else {
+              setPreviewingBgm((p) => !p);
+            }
+          }}
           onSelectLevel={setLevel}
           onSelectHero={setHero}
           onStart={startBotMatch}
@@ -413,6 +582,15 @@ export function ArenaGame({
   const draw = !forfeitedByCheat && playerHp === botHp && botHp > 0;
   const questionTimerPct = Math.max(0, Math.min(100, (timeLeft / ROUND_SECONDS) * 100));
 
+  const botStatusLabel =
+    botStatus === "wrong"
+      ? "🤖 Máy chọn sai!"
+      : botStatus === "struck"
+        ? "⚡ Máy nhanh hơn!"
+        : botStatus === "missed"
+          ? "⚡ Bạn nhanh hơn!"
+          : "🤖 Máy đang suy nghĩ...";
+
   const overlay =
     phase === "battle" && current ? (
       <div className="rounded-xl border-2 border-ink bg-[#FAF6EE]/95 px-3 py-2 text-zinc-950 shadow-neo-sm">
@@ -421,9 +599,19 @@ export function ArenaGame({
             Câu {round + 1} / {questions.length}
           </span>
           <span className="rounded border border-ink/70 bg-white px-1.5 py-0.5 text-[10px]">
-            {current.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · Chọn 1 lần
+            {current.kind === "en-vi" ? "Anh → Việt" : "Việt → Anh"} · Đúng trước đánh {ARENA_FLAT_DAMAGE}
           </span>
-          <span className="text-emerald-700">Đúng: {hits}</span>
+          <span
+            className={cn(
+              botStatus === "wrong" || botStatus === "missed"
+                ? "text-emerald-700"
+                : botStatus === "struck"
+                  ? "text-rose-600"
+                  : "text-amber-700",
+            )}
+          >
+            {botStatusLabel}
+          </span>
         </div>
 
         <p className="mt-1 text-center font-display text-xl font-bold leading-tight sm:text-2xl">
@@ -475,17 +663,18 @@ export function ArenaGame({
           {forfeitedByCheat ? "🚫 XỬ THUA (VI PHẠM)" : won ? "🏆 THẮNG!" : draw ? "🤝 HÒA!" : "🛡️ THUA CUỘC"}
         </h2>
         <p className="mt-0.5 text-xs text-zinc-700">
-          {forfeitedByCheat
-            ? `Bạn đã chuyển tab / rời cửa sổ quá ${MAX_TAB_WARNINGS} lần.`
-            : (
-              <>
-                <strong>
-                  {hits}/{round + 1}
-                </strong>{" "}
-                Đúng · <strong>{elapsedSeconds.toFixed(1)}s</strong>
-                {won ? " · Nhận +15 XP!" : ""}
-              </>
-            )}
+          {forfeitedByCheat ? (
+            `Bạn đã chuyển tab / rời cửa sổ quá ${MAX_TAB_WARNINGS} lần.`
+          ) : (
+            <>
+              Giành quyền đánh{" "}
+              <strong>
+                {hits}/{Math.min(questions.length, round + 1)}
+              </strong>{" "}
+              câu · <strong>{elapsedSeconds.toFixed(1)}s</strong>
+              {won ? " · Nhận +15 XP!" : ""}
+            </>
+          )}
         </p>
         <div className="mt-2.5 flex flex-wrap justify-center gap-2">
           <Button size="sm" variant="primary" onClick={startBotMatch}>
@@ -517,9 +706,9 @@ export function ArenaGame({
         playerDashingIn={playerDashingIn}
         opponentDashingIn={opponentDashingIn}
         playerHp={playerHp}
-        maxPlayerHp={MAX_PLAYER_HP}
+        maxPlayerHp={ARENA_MAX_HP}
         botHp={botHp}
-        maxBotHp={activeMap.bossHp}
+        maxBotHp={ARENA_MAX_HP}
         elapsedSeconds={elapsedSeconds}
         combo={combo}
         tabWarnings={tabWarnings}
@@ -542,7 +731,33 @@ export function ArenaGame({
             </button>
             <button
               type="button"
+              onClick={toggleBgm}
+              title={
+                bgmOn
+                  ? `Tắt nhạc nền (${activeTrack.title})`
+                  : `Bật nhạc nền (${activeTrack.title})`
+              }
+              aria-label="Bật tắt nhạc nền bản đồ"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md border-2 border-ink px-2 py-0.5 text-[11px] font-bold shadow-neo-sm transition hover:bg-amber-100",
+                bgmOn ? "bg-amber-200/95 text-zinc-950" : "bg-white/95 text-zinc-500",
+              )}
+            >
+              {bgmOn && (phase === "countdown" || phase === "battle") ? (
+                <span className="bgm-eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              ) : (
+                <span>🎵</span>
+              )}
+              <span className="hidden sm:inline">{bgmOn ? activeTrack.title : "Tắt nhạc"}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setSoundOn((s) => !s)}
+              title={soundOn ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}
               aria-label="Bật tắt âm thanh"
               className="rounded-md border-2 border-ink bg-white/95 px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm hover:bg-amber-100"
             >

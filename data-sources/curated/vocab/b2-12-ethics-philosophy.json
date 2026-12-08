@@ -1,0 +1,93 @@
+{
+  "id": "b2-12",
+  "level": "B2",
+  "title": "Đạo đức, giá trị & tư duy phản biện",
+  "titleEn": "Ethics, values & critical thinking",
+  "icon": "🧭",
+  "words": [
+    {
+      "word": "ethics",
+      "pos": "noun",
+      "vi": "đạo đức, chuẩn mực đạo đức",
+      "example": "Medical ethics protect patients' dignity and safety.",
+      "exampleVi": "Đạo đức y khoa bảo vệ phẩm giá và sự an toàn của bệnh nhân."
+    },
+    {
+      "word": "principle",
+      "pos": "noun",
+      "vi": "nguyên tắc, nguyên lý",
+      "example": "Fairness is the core principle of our arena.",
+      "exampleVi": "Sự công bằng là nguyên tắc cốt lõi của đấu trường chúng tôi."
+    },
+    {
+      "word": "dilemma",
+      "pos": "noun",
+      "vi": "tình huống tiến thoái lưỡng nan",
+      "example": "Managers often face a tough ethical dilemma.",
+      "exampleVi": "Các nhà quản lý thường đối mặt với tình huống đạo đức khó xử."
+    },
+    {
+      "word": "integrity",
+      "pos": "noun",
+      "vi": "sự chính trực, liêm chính",
+      "example": "Academic integrity forbids copying someone else's essay.",
+      "exampleVi": "Sự trung thực học thuật nghiêm cấm sao chép bài luận của người khác."
+    },
+    {
+      "word": "perspective",
+      "pos": "noun",
+      "vi": "góc nhìn, quan điểm",
+      "example": "Reading history widens your perspective on current events.",
+      "exampleVi": "Đọc lịch sử mở rộng góc nhìn của bạn về các sự kiện hiện tại."
+    },
+    {
+      "word": "rational",
+      "pos": "adjective",
+      "vi": "hợp lý, có lý trí",
+      "example": "We need a rational discussion based on facts.",
+      "exampleVi": "Chúng ta cần một cuộc thảo luận có lý trí dựa trên sự thật."
+    },
+    {
+      "word": "assumption",
+      "pos": "noun",
+      "vi": "giả định, điều cho là đúng",
+      "example": "Always test your assumption before drawing conclusions.",
+      "exampleVi": "Luôn kiểm chứng giả định trước khi đưa ra kết luận."
+    },
+    {
+      "word": "controversial",
+      "pos": "adjective",
+      "vi": "gây tranh cãi",
+      "example": "The proposal sparked a controversial debate in parliament.",
+      "exampleVi": "Đề xuất này đã làm dấy lên một cuộc tranh luận gây tranh cãi tại quốc hội."
+    },
+    {
+      "word": "justify",
+      "pos": "verb",
+      "vi": "biện minh, chứng minh là đúng",
+      "example": "High costs are hard to justify without clear benefits.",
+      "exampleVi": "Chi phí cao rất khó thuyết phục nếu không có lợi ích rõ ràng."
+    },
+    {
+      "word": "moral",
+      "pos": "adjective",
+      "vi": "thuộc đạo đức, luân lý",
+      "example": "Businesses carry a moral duty toward their community.",
+      "exampleVi": "Doanh nghiệp mang trách nhiệm đạo đức đối với cộng đồng."
+    },
+    {
+      "word": "objective",
+      "pos": "adjective",
+      "vi": "khách quan",
+      "example": "Good journalism strives to remain completely objective.",
+      "exampleVi": "Báo chí tốt luôn cố gắng giữ sự khách quan hoàn toàn."
+    },
+    {
+      "word": "consensus",
+      "pos": "noun",
+      "vi": "sự đồng thuận",
+      "example": "Scientists reached a broad consensus on the findings.",
+      "exampleVi": "Các nhà khoa học đã đạt được sự đồng thuận rộng rãi về kết quả."
+    }
+  ]
+}

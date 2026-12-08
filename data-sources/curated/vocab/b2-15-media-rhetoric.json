@@ -1,0 +1,93 @@
+{
+  "id": "b2-15",
+  "level": "B2",
+  "title": "Truyền thông, lập luận & thuyết phục",
+  "titleEn": "Media literacy & persuasion",
+  "icon": "🎙️",
+  "words": [
+    {
+      "word": "persuade",
+      "pos": "verb",
+      "vi": "thuyết phục",
+      "example": "Solid examples will persuade readers more than slogans.",
+      "exampleVi": "Ví dụ vững chắc sẽ thuyết phục người đọc tốt hơn khẩu hiệu."
+    },
+    {
+      "word": "argument",
+      "pos": "noun",
+      "vi": "lập luận, luận điểm",
+      "example": "Her essay presented a convincing argument for green spaces.",
+      "exampleVi": "Bài luận của cô ấy đưa ra lập luận thuyết phục cho không gian xanh."
+    },
+    {
+      "word": "credible",
+      "pos": "adjective",
+      "vi": "đáng tin cậy",
+      "example": "Always check whether an online article comes from a credible source.",
+      "exampleVi": "Luôn kiểm tra xem bài báo mạng có từ nguồn đáng tin cậy hay không."
+    },
+    {
+      "word": "editorial",
+      "pos": "noun",
+      "vi": "bài xã luận",
+      "example": "The Sunday editorial examined modern reading habits.",
+      "exampleVi": "Bài xã luận ngày Chủ nhật đã phân tích thói quen đọc hiện đại."
+    },
+    {
+      "word": "propaganda",
+      "pos": "noun",
+      "vi": "tuyên truyền một chiều",
+      "example": "Critical thinkers learn to spot biased propaganda early.",
+      "exampleVi": "Người có tư duy phản biện học cách nhận diện tuyên truyền thiên lệch từ sớm."
+    },
+    {
+      "word": "narrative",
+      "pos": "noun",
+      "vi": "mạch truyện, cách tường thuật",
+      "example": "A clear narrative makes any presentation memorable.",
+      "exampleVi": "Mạch kể chuyện rõ ràng giúp mọi bài thuyết trình trở nên đáng nhớ."
+    },
+    {
+      "word": "emphasize",
+      "pos": "verb",
+      "vi": "nhấn mạnh",
+      "example": "Speakers emphasize key points with calm pauses.",
+      "exampleVi": "Diễn giả nhấn mạnh ý chính bằng những khoảng dừng điềm tĩnh."
+    },
+    {
+      "word": "clarify",
+      "pos": "verb",
+      "vi": "làm rõ, giải thích rõ",
+      "example": "Could you clarify what that chart represents?",
+      "exampleVi": "Bạn có thể làm rõ biểu đồ đó thể hiện điều gì không?"
+    },
+    {
+      "word": "debate",
+      "pos": "noun",
+      "vi": "cuộc tranh biện, tranh luận",
+      "example": "Students held a lively debate on artificial intelligence.",
+      "exampleVi": "Sinh viên đã tổ chức một cuộc tranh biện sôi nổi về trí tuệ nhân tạo."
+    },
+    {
+      "word": "summarize",
+      "pos": "verb",
+      "vi": "tóm tắt",
+      "example": "Try to summarize the main paragraph in two sentences.",
+      "exampleVi": "Hãy thử tóm tắt đoạn văn chính trong hai câu."
+    },
+    {
+      "word": "critique",
+      "pos": "verb",
+      "vi": "phê bình, phân tích đánh giá",
+      "example": "Peers constructively critique each other's drafts in class.",
+      "exampleVi": "Bạn học phân tích góp ý mang tính xây dựng cho bản nháp của nhau trên lớp."
+    },
+    {
+      "word": "coherence",
+      "pos": "noun",
+      "vi": "tính mạch lạc, liên kết",
+      "example": "Linking phrases greatly improve essay coherence.",
+      "exampleVi": "Các cụm từ nối cải thiện đáng kể tính mạch lạc của bài viết."
+    }
+  ]
+}

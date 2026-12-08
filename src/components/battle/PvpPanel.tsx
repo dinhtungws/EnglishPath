@@ -14,7 +14,7 @@ import type { PlayerPvpStats } from "@/server/repos/pvp";
 import type { PvpRankingRow } from "@/server/repos/rankings-view";
 import type { CefrLevel } from "@/types/content";
 import type { SessionUser } from "@/types/user";
-import { BATTLE_MAPS } from "./battle-data";
+import { ARENA_FLAT_DAMAGE, ARENA_TOTAL_ROUNDS, BATTLE_MAPS } from "./battle-data";
 import type { BattleHero } from "./types";
 
 interface PvpPanelProps {
@@ -215,10 +215,13 @@ export function PvpPanel({
 
             {/* Ghép trận ngẫu nhiên */}
             {queued ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-amber-100 p-4 text-zinc-950">
-                <div>
-                  <p className="text-sm font-bold">🔍 Đang tìm đối thủ cấp {level}... ({queueSeconds}s)</p>
-                  <p className="text-xs text-zinc-700">Hệ thống ưu tiên ghép người có điểm RP gần bạn nhất.</p>
+              <div className="motion-panel-in flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-amber-100 p-4 text-zinc-950">
+                <div className="flex items-center gap-3">
+                  <span className="pvp-radar-dot shrink-0" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-bold">Đang tìm đối thủ cấp {level}... ({queueSeconds}s)</p>
+                    <p className="text-xs text-zinc-700">Hệ thống ưu tiên ghép người có điểm RP gần bạn nhất.</p>
+                  </div>
                 </div>
                 <Button size="sm" variant="bad" onClick={() => void cancelQueue()}>
                   Huỷ tìm trận
@@ -243,7 +246,7 @@ export function PvpPanel({
                 maxLength={6}
                 onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
                 placeholder="Nhập mã phòng 6 ký tự (vd: AB3K9Z)"
-                className="min-w-[200px] flex-1 rounded-xl border-2 border-ink bg-paper px-3 py-2 font-mono text-sm font-bold uppercase tracking-widest"
+                className="neo-input min-w-[200px] flex-1 rounded-xl border-2 border-ink bg-paper px-3 py-2 font-mono text-sm font-bold uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-accent"
               />
               <Button type="submit" variant="primary" disabled={busy || roomCode.trim().length < 4}>
                 Vào phòng →
@@ -251,7 +254,7 @@ export function PvpPanel({
             </form>
 
             {error ? (
-              <p className="rounded-lg border-2 border-ink bg-rose-100 px-3 py-2 text-xs font-bold text-zinc-950">
+              <p className="motion-shake rounded-lg border-2 border-ink bg-rose-100 px-3 py-2 text-xs font-bold text-zinc-950">
                 ⚠️ {error}
               </p>
             ) : null}
@@ -260,14 +263,20 @@ export function PvpPanel({
 
         {/* Luật công bằng / chống gian lận */}
         <div className="rounded-xl border-2 border-dashed border-ink/40 bg-paper p-3 text-xs text-muted">
-          <p className="font-bold text-ink">🛡️ Cơ chế chống gian lận & chống spam (kiểm soát trên Server):</p>
+          <p className="font-bold text-ink">🛡️ Luật đấu trường công bằng & chống gian lận (kiểm soát trên Server):</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-4">
-            <li>Mỗi câu hỏi chỉ được <strong>chọn đáp án đúng 1 lần duy nhất</strong> (khóa ngay sau khi chọn).</li>
-            <li>Đáp án được giấu hoàn toàn phía server cho đến khi bạn trả lời.</li>
+            <li>
+              Mỗi trận gồm <strong>{ARENA_TOTAL_ROUNDS} câu hỏi</strong>: <strong>ai trả lời đúng trước</strong> sẽ
+              giành toàn quyền tấn công câu đó!
+            </li>
+            <li>
+              <strong>Không bạo kích</strong> — mọi nhân vật và mọi đòn tấn công đều gây đồng đều{" "}
+              <strong>{ARENA_FLAT_DAMAGE} sát thương</strong> (chọn 1 lần duy nhất mỗi câu).
+            </li>
             <li>
               <strong>Chuyển tab / rời cửa sổ trình duyệt:</strong> tự động chấm <strong>sai</strong> câu đang trả lời
-              (-12 HP). Rời quá <strong>{MAX_TAB_WARNINGS} lần</strong> sẽ <strong>tự động xử thua</strong> & trừ điểm
-              Rank!
+              (-{ARENA_FLAT_DAMAGE} HP). Rời quá <strong>{MAX_TAB_WARNINGS} lần</strong> sẽ{" "}
+              <strong>tự động xử thua</strong> & trừ điểm Rank!
             </li>
           </ul>
         </div>

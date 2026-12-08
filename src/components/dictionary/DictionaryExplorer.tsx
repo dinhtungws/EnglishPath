@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { LEVELS, getLevelInfo } from "@/lib/constants";
-import { posLabel } from "@/lib/utils";
+import { cn, posLabel } from "@/lib/utils";
 import type { CefrLevel, DictionaryResult } from "@/types/content";
 
 interface DictionaryExplorerProps {
@@ -74,14 +74,14 @@ export function DictionaryExplorer({
             value={query}
             onChange={(e) => updateFilter(() => setQuery(e.target.value))}
             placeholder="Nhập từ tiếng Anh hoặc nghĩa tiếng Việt (vd: environment, trường học)..."
-            className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent"
+            className="neo-input w-full rounded-xl border-2 border-ink bg-paper px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent"
           />
 
           <select
             value={level}
             onChange={(e) => updateFilter(() => setLevel(e.target.value as CefrLevel | ""))}
             aria-label="Lọc theo cấp độ CEFR"
-            className="rounded-xl border-2 border-ink bg-paper px-3 py-2.5 text-sm font-semibold"
+            className="neo-input cursor-pointer rounded-xl border-2 border-ink bg-paper px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <option value="">Tất cả cấp độ (A1–B2)</option>
             {LEVELS.map((l) => (
@@ -95,7 +95,7 @@ export function DictionaryExplorer({
             value={pos}
             onChange={(e) => updateFilter(() => setPos(e.target.value))}
             aria-label="Lọc theo từ loại"
-            className="rounded-xl border-2 border-ink bg-paper px-3 py-2.5 text-sm font-semibold"
+            className="neo-input cursor-pointer rounded-xl border-2 border-ink bg-paper px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <option value="">Tất cả từ loại</option>
             {partsOfSpeech.map((p) => (
@@ -107,21 +107,37 @@ export function DictionaryExplorer({
         </div>
 
         <div className="flex items-center justify-between text-xs text-muted">
-          <span>
-            {loading ? "Đang tìm..." : `Tìm thấy ${total.toLocaleString("vi-VN")} mục từ chuẩn CEFR-J`}
+          <span className={cn("inline-flex items-center gap-1.5", loading && "font-semibold text-ink")}>
+            {loading ? (
+              <>
+                <span className="h-2.5 w-2.5 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+                Đang tìm...
+              </>
+            ) : (
+              `Tìm thấy ${total.toLocaleString("vi-VN")} mục từ chuẩn CEFR-J`
+            )}
           </span>
           <span>Phát âm từ CMUdict · Định nghĩa từ WordNet</span>
         </div>
       </Card>
 
       {results.length === 0 ? (
-        <Card className="py-10 text-center text-muted">Không tìm thấy từ nào phù hợp.</Card>
+        <Card className="motion-panel-in py-10 text-center text-muted">Không tìm thấy từ nào phù hợp.</Card>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div
+          key={`${total}-${offset}-${results[0]?.w ?? "empty"}`}
+          className={cn(
+            "motion-stagger grid gap-3 transition-opacity duration-200 md:grid-cols-2",
+            loading && "opacity-60",
+          )}
+        >
           {results.map((entry) => {
             const info = getLevelInfo(entry.level);
             return (
-              <Card key={`${entry.w}-${entry.pos}`} className="flex flex-col justify-between gap-2 p-4">
+              <Card
+                key={`${entry.w}-${entry.pos}`}
+                className="flex flex-col justify-between gap-2 p-4 hover:-translate-y-0.5 hover:shadow-neo-lg"
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">

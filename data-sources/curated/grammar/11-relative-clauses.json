@@ -1,7 +1,7 @@
 {
   "slug": "relative-clauses",
   "level": "B2",
-  "order": 11,
+  "order": 17,
   "title": "Mệnh đề quan hệ",
   "titleEn": "Relative clauses",
   "summary": "Mệnh đề quan hệ bắt đầu bằng who, which, that, whose... bổ sung thông tin cho danh từ đứng trước nó; có hai loại là xác định và không xác định.",
@@ -10,36 +10,72 @@
       "heading": "Who, which, that",
       "body": "Who dùng cho người, which dùng cho vật hoặc sự việc, that dùng được cho cả người lẫn vật (chỉ trong mệnh đề xác định). Đại từ quan hệ thay thế cho danh từ phía trước và làm chủ ngữ hoặc tân ngữ trong mệnh đề quan hệ.",
       "examples": [
-        { "en": "The woman who lives next door is a doctor.", "vi": "Người phụ nữ sống ở nhà bên cạnh là bác sĩ." },
-        { "en": "This is the book which I bought yesterday.", "vi": "Đây là cuốn sách mà hôm qua tôi đã mua." },
-        { "en": "The film that we watched was boring.", "vi": "Bộ phim mà chúng tôi đã xem rất chán." }
+        {
+          "en": "The woman who lives next door is a doctor.",
+          "vi": "Người phụ nữ sống ở nhà bên cạnh là bác sĩ."
+        },
+        {
+          "en": "This is the book which I bought yesterday.",
+          "vi": "Đây là cuốn sách mà hôm qua tôi đã mua."
+        },
+        {
+          "en": "The film that we watched was boring.",
+          "vi": "Bộ phim mà chúng tôi đã xem rất chán."
+        }
       ]
     },
     {
       "heading": "Whose, where, when",
       "body": "Whose chỉ sự sở hữu (của người hoặc vật), theo sau là danh từ. Where thay cho nơi chốn, when thay cho thời gian.",
       "examples": [
-        { "en": "He is the man whose car was stolen.", "vi": "Ông ấy là người đàn ông có chiếc xe bị đánh cắp." },
-        { "en": "That's the restaurant where we had dinner last week.", "vi": "Đó là nhà hàng nơi chúng tôi ăn tối tuần trước." },
-        { "en": "I remember the day when we first met.", "vi": "Tôi nhớ cái ngày chúng ta gặp nhau lần đầu." }
+        {
+          "en": "He is the man whose car was stolen.",
+          "vi": "Ông ấy là người đàn ông có chiếc xe bị đánh cắp."
+        },
+        {
+          "en": "That's the restaurant where we had dinner last week.",
+          "vi": "Đó là nhà hàng nơi chúng tôi ăn tối tuần trước."
+        },
+        {
+          "en": "I remember the day when we first met.",
+          "vi": "Tôi nhớ cái ngày chúng ta gặp nhau lần đầu."
+        }
       ]
     },
     {
       "heading": "Mệnh đề xác định (defining)",
       "body": "Mệnh đề xác định cho thông tin cần thiết để biết ta đang nói đến người hoặc vật nào; bỏ đi thì câu không rõ nghĩa. Không có dấu phẩy. Có thể dùng that thay cho who / which. Nếu đại từ quan hệ là tân ngữ của mệnh đề thì có thể lược bỏ (the book I bought).",
       "examples": [
-        { "en": "The students who study hard usually pass the exam.", "vi": "Những học sinh học chăm chỉ thường đỗ kỳ thi." },
-        { "en": "The book (that) I bought is very interesting.", "vi": "Cuốn sách tôi mua rất thú vị." },
-        { "en": "I like people who are honest.", "vi": "Tôi thích những người trung thực." }
+        {
+          "en": "The students who study hard usually pass the exam.",
+          "vi": "Những học sinh học chăm chỉ thường đỗ kỳ thi."
+        },
+        {
+          "en": "The book (that) I bought is very interesting.",
+          "vi": "Cuốn sách tôi mua rất thú vị."
+        },
+        {
+          "en": "I like people who are honest.",
+          "vi": "Tôi thích những người trung thực."
+        }
       ]
     },
     {
       "heading": "Mệnh đề không xác định (non-defining)",
       "body": "Mệnh đề không xác định chỉ thêm thông tin phụ; bỏ đi thì câu vẫn rõ nghĩa. Luôn có dấu phẩy (hoặc ở hai đầu, hoặc ở cuối câu). Không dùng that, và không lược bỏ đại từ quan hệ; dùng who cho người, which cho vật. Thường dùng khi danh từ đã rõ, như tên riêng.",
       "examples": [
-        { "en": "My sister, who lives in Canada, is a nurse.", "vi": "Chị gái tôi, người sống ở Canada, là y tá." },
-        { "en": "London, which is the capital of England, is very big.", "vi": "London, thủ đô của nước Anh, rất lớn." },
-        { "en": "We visited Hue, where my grandparents live.", "vi": "Chúng tôi đã đến thăm Huế, nơi ông bà tôi sống." }
+        {
+          "en": "My sister, who lives in Canada, is a nurse.",
+          "vi": "Chị gái tôi, người sống ở Canada, là y tá."
+        },
+        {
+          "en": "London, which is the capital of England, is very big.",
+          "vi": "London, thủ đô của nước Anh, rất lớn."
+        },
+        {
+          "en": "We visited Hue, where my grandparents live.",
+          "vi": "Chúng tôi đã đến thăm Huế, nơi ông bà tôi sống."
+        }
       ]
     }
   ],
@@ -50,11 +86,83 @@
     "Tiếng Việt dùng 'mà', 'người', 'nơi' ... để nối câu, còn tiếng Anh phải chọn đúng who / which / whose / where theo từ đứng trước."
   ],
   "exercises": [
-    { "id": "rc-1", "type": "choice", "question": "The woman ___ lives next door is a doctor.", "options": ["who", "which", "whose", "where"], "answer": 0, "explanation": "The woman là người và làm chủ ngữ của lives nên dùng who." },
-    { "id": "rc-2", "type": "choice", "question": "This is the book ___ I bought yesterday.", "options": ["who", "which", "whose", "where"], "answer": 1, "explanation": "The book là vật nên dùng which (hoặc that); trong các lựa chọn, which là đúng." },
-    { "id": "rc-3", "type": "choice", "question": "He is the man ___ car was stolen.", "options": ["who", "which", "whose", "that"], "answer": 2, "explanation": "Chiếc xe thuộc về người đàn ông (sở hữu) nên dùng whose + danh từ: whose car." },
-    { "id": "rc-4", "type": "choice", "question": "My sister, ___ lives in Canada, is a nurse.", "options": ["that", "who", "which", "whose"], "answer": 1, "explanation": "Đây là mệnh đề không xác định (có dấu phẩy), nói về người nên dùng who; không dùng that." },
-    { "id": "rc-5", "type": "choice", "question": "London, ___ is the capital of England, is very big.", "options": ["that", "which", "who", "where"], "answer": 1, "explanation": "Mệnh đề không xác định nói về vật (thành phố) làm chủ ngữ nên dùng which; không dùng that sau dấu phẩy." },
-    { "id": "rc-6", "type": "choice", "question": "That's the restaurant ___ we had dinner last week.", "options": ["where", "which", "who", "whose"], "answer": 0, "explanation": "The restaurant là nơi chốn và mệnh đề sau đã có đủ chủ ngữ và động từ nên dùng where." }
+    {
+      "id": "rc-1",
+      "type": "choice",
+      "question": "The woman ___ lives next door is a doctor.",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+      ],
+      "answer": 0,
+      "explanation": "The woman là người và làm chủ ngữ của lives nên dùng who."
+    },
+    {
+      "id": "rc-2",
+      "type": "choice",
+      "question": "This is the book ___ I bought yesterday.",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+      ],
+      "answer": 1,
+      "explanation": "The book là vật nên dùng which (hoặc that); trong các lựa chọn, which là đúng."
+    },
+    {
+      "id": "rc-3",
+      "type": "choice",
+      "question": "He is the man ___ car was stolen.",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "that"
+      ],
+      "answer": 2,
+      "explanation": "Chiếc xe thuộc về người đàn ông (sở hữu) nên dùng whose + danh từ: whose car."
+    },
+    {
+      "id": "rc-4",
+      "type": "choice",
+      "question": "My sister, ___ lives in Canada, is a nurse.",
+      "options": [
+        "that",
+        "who",
+        "which",
+        "whose"
+      ],
+      "answer": 1,
+      "explanation": "Đây là mệnh đề không xác định (có dấu phẩy), nói về người nên dùng who; không dùng that."
+    },
+    {
+      "id": "rc-5",
+      "type": "choice",
+      "question": "London, ___ is the capital of England, is very big.",
+      "options": [
+        "that",
+        "which",
+        "who",
+        "where"
+      ],
+      "answer": 1,
+      "explanation": "Mệnh đề không xác định nói về vật (thành phố) làm chủ ngữ nên dùng which; không dùng that sau dấu phẩy."
+    },
+    {
+      "id": "rc-6",
+      "type": "choice",
+      "question": "That's the restaurant ___ we had dinner last week.",
+      "options": [
+        "where",
+        "which",
+        "who",
+        "whose"
+      ],
+      "answer": 0,
+      "explanation": "The restaurant là nơi chốn và mệnh đề sau đã có đủ chủ ngữ và động từ nên dùng where."
+    }
   ]
 }

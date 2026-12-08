@@ -1,0 +1,93 @@
+{
+  "id": "b1-12",
+  "level": "B1",
+  "title": "Lối sống & thói quen hàng ngày",
+  "titleEn": "Lifestyle & daily habits",
+  "icon": "☀️",
+  "words": [
+    {
+      "word": "routine",
+      "pos": "noun",
+      "vi": "thói quen thường nhật",
+      "example": "A calm morning routine makes the whole day smoother.",
+      "exampleVi": "Một thói quen buổi sáng nhẹ nhàng giúp cả ngày suôn sẻ hơn."
+    },
+    {
+      "word": "habit",
+      "pos": "noun",
+      "vi": "thói quen",
+      "example": "Reading ten pages daily is a rewarding habit.",
+      "exampleVi": "Đọc mười trang sách mỗi ngày là một thói quen rất bổ ích."
+    },
+    {
+      "word": "balance",
+      "pos": "noun",
+      "vi": "sự cân bằng",
+      "example": "Finding a healthy work-life balance takes effort.",
+      "exampleVi": "Tìm được sự cân bằng giữa công việc và cuộc sống cần nỗ lực."
+    },
+    {
+      "word": "stress",
+      "pos": "noun",
+      "vi": "căng thẳng, áp lực",
+      "example": "Deep breathing helps reduce exam stress quickly.",
+      "exampleVi": "Hít thở sâu giúp giảm căng thẳng thi cử nhanh chóng."
+    },
+    {
+      "word": "relax",
+      "pos": "verb",
+      "vi": "thư giãn",
+      "example": "I listen to soft music to relax after work.",
+      "exampleVi": "Tôi nghe nhạc nhẹ để thư giãn sau giờ làm."
+    },
+    {
+      "word": "active",
+      "pos": "adjective",
+      "vi": "năng động, tích cực",
+      "example": "Staying physically active improves your mood.",
+      "exampleVi": "Duy trì vận động năng động giúp cải thiện tâm trạng."
+    },
+    {
+      "word": "schedule",
+      "pos": "noun",
+      "vi": "lịch trình, thời gian biểu",
+      "example": "Her busy schedule leaves little free time.",
+      "exampleVi": "Lịch trình bận rộn khiến cô ấy có ít thời gian rảnh."
+    },
+    {
+      "word": "focus",
+      "pos": "verb",
+      "vi": "tập trung",
+      "example": "Turn off notifications so you can focus better.",
+      "exampleVi": "Hãy tắt thông báo để bạn có thể tập trung tốt hơn."
+    },
+    {
+      "word": "energy",
+      "pos": "noun",
+      "vi": "năng lượng, sức lực",
+      "example": "A nutritious breakfast gives you steady energy.",
+      "exampleVi": "Bữa sáng đủ dinh dưỡng mang lại cho bạn nguồn năng lượng ổn định."
+    },
+    {
+      "word": "improve",
+      "pos": "verb",
+      "vi": "cải thiện, nâng cao",
+      "example": "Small daily steps will improve your English.",
+      "exampleVi": "Những bước nhỏ mỗi ngày sẽ cải thiện tiếng Anh của bạn."
+    },
+    {
+      "word": "manage",
+      "pos": "verb",
+      "vi": "quản lý, xoay xở",
+      "example": "Learning to manage time well prevents burnout.",
+      "exampleVi": "Học cách quản lý thời gian tốt giúp tránh kiệt sức."
+    },
+    {
+      "word": "comfort",
+      "pos": "noun",
+      "vi": "sự thoải mái",
+      "example": "Good shoes provide comfort during long walks.",
+      "exampleVi": "Một đôi giày tốt mang lại sự thoải mái khi đi bộ đường dài."
+    }
+  ]
+}

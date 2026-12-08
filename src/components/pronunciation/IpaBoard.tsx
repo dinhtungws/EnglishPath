@@ -32,7 +32,7 @@ export function IpaBoard({ sounds }: IpaBoardProps) {
                 <h2 className="text-xl font-bold">{group.title}</h2>
                 <p className="text-xs text-muted">{group.subtitle}</p>
               </div>
-              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
+              <div className="motion-stagger grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
                 {items.map((sound) => {
                   const selected = active?.symbol === sound.symbol;
                   return (
@@ -41,10 +41,10 @@ export function IpaBoard({ sounds }: IpaBoardProps) {
                       type="button"
                       onClick={() => setActive(sound)}
                       className={cn(
-                        "neo-surface flex flex-col items-center rounded-xl border-2 border-ink p-2.5 text-center transition",
+                        "neo-surface flex flex-col items-center rounded-xl border-2 border-ink p-2.5 text-center active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
                         selected
-                          ? "bg-ink text-card shadow-neo"
-                          : `${group.color} text-zinc-950 shadow-neo-sm hover:-translate-y-0.5`,
+                          ? "motion-pop -translate-y-0.5 bg-ink text-card shadow-neo"
+                          : `${group.color} text-zinc-950 shadow-neo-sm hover:-translate-x-[1px] hover:-translate-y-1 hover:shadow-neo`,
                       )}
                     >
                       <span className="font-mono text-2xl font-bold">/{sound.symbol}/</span>
@@ -63,7 +63,7 @@ export function IpaBoard({ sounds }: IpaBoardProps) {
       {/* Bảng chi tiết âm đang chọn */}
       {active ? (
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <Card className="space-y-4">
+          <Card key={active.symbol} className="motion-panel-in space-y-4">
             <div className="flex items-center justify-between">
               <span className="font-mono text-4xl font-bold">/{active.symbol}/</span>
               <div className="flex flex-wrap gap-1.5">
@@ -86,7 +86,7 @@ export function IpaBoard({ sounds }: IpaBoardProps) {
               {active.examples.map((ex) => (
                 <div
                   key={ex.word}
-                  className="flex items-center justify-between rounded-xl border-2 border-ink bg-paper px-3 py-2"
+                  className="neo-surface flex items-center justify-between rounded-xl border-2 border-ink bg-paper px-3 py-2 hover:-translate-y-0.5 hover:shadow-neo-sm"
                 >
                   <div>
                     <p className="font-bold">{ex.word}</p>

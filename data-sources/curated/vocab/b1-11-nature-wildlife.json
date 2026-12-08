@@ -1,0 +1,93 @@
+{
+  "id": "b1-11",
+  "level": "B1",
+  "title": "Thiên nhiên & hệ sinh thái",
+  "titleEn": "Nature & ecosystems",
+  "icon": "🌿",
+  "words": [
+    {
+      "word": "forest",
+      "pos": "noun",
+      "vi": "khu rừng",
+      "example": "The ancient forest is home to rare birds.",
+      "exampleVi": "Khu rừng nguyên sinh là nơi trú ngụ của các loài chim quý."
+    },
+    {
+      "word": "ocean",
+      "pos": "noun",
+      "vi": "đại dương",
+      "example": "Plastic waste seriously harms life in the ocean.",
+      "exampleVi": "Rác thải nhựa gây hại nghiêm trọng cho sinh vật đại dương."
+    },
+    {
+      "word": "mountain",
+      "pos": "noun",
+      "vi": "ngọn núi",
+      "example": "They hiked up the steep mountain before sunrise.",
+      "exampleVi": "Họ leo lên ngọn núi dốc trước lúc mặt trời mọc."
+    },
+    {
+      "word": "valley",
+      "pos": "noun",
+      "vi": "thung lũng",
+      "example": "A clear river winds through the green valley.",
+      "exampleVi": "Một con sông trong vắt uốn lượn qua thung lũng xanh."
+    },
+    {
+      "word": "species",
+      "pos": "noun",
+      "vi": "loài (sinh vật)",
+      "example": "Scientists discovered a new species of frog.",
+      "exampleVi": "Các nhà khoa học đã phát hiện một loài ếch mới."
+    },
+    {
+      "word": "protect",
+      "pos": "verb",
+      "vi": "bảo vệ",
+      "example": "National parks protect endangered animals.",
+      "exampleVi": "Các vườn quốc gia bảo vệ động vật có nguy cơ tuyệt chủng."
+    },
+    {
+      "word": "recycle",
+      "pos": "verb",
+      "vi": "tái chế",
+      "example": "We sort glass and paper to recycle them easily.",
+      "exampleVi": "Chúng tôi phân loại thủy tinh và giấy để dễ dàng tái chế."
+    },
+    {
+      "word": "pollution",
+      "pos": "noun",
+      "vi": "sự ô nhiễm",
+      "example": "Public buses help cut down air pollution.",
+      "exampleVi": "Xe buýt công cộng giúp giảm ô nhiễm không khí."
+    },
+    {
+      "word": "drought",
+      "pos": "noun",
+      "vi": "hạn hán",
+      "example": "Farmers struggled during the long summer drought.",
+      "exampleVi": "Nông dân gặp nhiều khó khăn trong đợt hạn hán mùa hè kéo dài."
+    },
+    {
+      "word": "flood",
+      "pos": "noun",
+      "vi": "lũ lụt",
+      "example": "Heavy rain caused a sudden flood in the town.",
+      "exampleVi": "Mưa lớn đã gây ra trận lũ lụt bất ngờ trong thị trấn."
+    },
+    {
+      "word": "soil",
+      "pos": "noun",
+      "vi": "đất trồng",
+      "example": "Rich soil helps vegetables grow much faster.",
+      "exampleVi": "Đất màu mỡ giúp rau củ phát triển nhanh hơn nhiều."
+    },
+    {
+      "word": "landscape",
+      "pos": "noun",
+      "vi": "phong cảnh, cảnh quan",
+      "example": "The mountain landscape looked breathtaking in autumn.",
+      "exampleVi": "Cảnh quan núi non trông ngoạn mục vào mùa thu."
+    }
+  ]
+}

@@ -36,7 +36,7 @@ export function CourseLessonsGrid({ lessons, isSignedIn }: CourseLessonsGridProp
         <ProgressBar value={doneCount} max={lessons.length} />
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="motion-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {lessons.map((lesson, idx) => {
           const done = progress.lessonsDone.includes(lesson.id);
           const locked = !isSignedIn && idx >= FREE_LESSONS_PER_LEVEL;
@@ -46,7 +46,7 @@ export function CourseLessonsGrid({ lessons, isSignedIn }: CourseLessonsGridProp
               <Card interactive className="flex h-full flex-col justify-between gap-3">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xl">{lesson.icon}</span>
+                    <span className="icon-hop text-2xl">{lesson.icon}</span>
                     {done ? (
                       <Badge className="bg-emerald-300">✓ Đã xong</Badge>
                     ) : locked ? (
@@ -63,7 +63,9 @@ export function CourseLessonsGrid({ lessons, isSignedIn }: CourseLessonsGridProp
 
                 <div className="flex items-center justify-between border-t-2 border-ink/10 pt-2 text-xs font-semibold text-muted">
                   <span>{lesson.wordCount} từ · 6 chế độ</span>
-                  <span className="text-ink">{locked ? "Mở khoá →" : "Vào học →"}</span>
+                  <span className="text-ink">
+                    {locked ? "Mở khoá" : "Vào học"} <span className="arrow-nudge">→</span>
+                  </span>
                 </div>
               </Card>
             </Link>

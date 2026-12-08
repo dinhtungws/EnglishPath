@@ -170,7 +170,9 @@ export function SettingsForm({
       {/* Thẻ tóm tắt tài khoản & hạng PvP */}
       <Card className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <UserAvatar name={savedName} image={avatar} size="lg" />
+          <div key={avatar ?? "default"} className="motion-pop">
+            <UserAvatar name={savedName} image={avatar} size="lg" />
+          </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-xl font-bold">{savedName}</h2>
@@ -214,7 +216,7 @@ export function SettingsForm({
               maxLength={MAX_NAME_LENGTH}
               onChange={(e) => setDisplayName(e.target.value)}
               required
-              className="min-w-[220px] flex-1 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
+              className="neo-input min-w-[220px] flex-1 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <Button type="submit" variant="primary" disabled={busy || displayName.trim() === savedName}>
               Lưu tên mới
@@ -236,10 +238,10 @@ export function SettingsForm({
                   onClick={() => void selectPreset(preset.value)}
                   title={preset.label}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 transition",
+                    "neo-surface flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 active:scale-95",
                     selected
-                      ? "border-ink bg-accent/40 shadow-neo-sm"
-                      : "border-transparent bg-paper hover:border-ink",
+                      ? "motion-pop -translate-y-0.5 border-ink bg-accent/40 shadow-neo-sm"
+                      : "border-transparent bg-paper hover:-translate-y-0.5 hover:border-ink hover:shadow-neo-sm",
                   )}
                 >
                   <UserAvatar name={preset.label} image={preset.value} size="md" />
@@ -271,12 +273,12 @@ export function SettingsForm({
         </div>
 
         {profileError ? (
-          <p className="rounded-lg border-2 border-ink bg-rose-100 px-3 py-2 text-xs font-bold text-zinc-950">
+          <p className="motion-shake rounded-lg border-2 border-ink bg-rose-100 px-3 py-2 text-xs font-bold text-zinc-950">
             ⚠️ {profileError}
           </p>
         ) : null}
         {profileNotice ? (
-          <p className="rounded-lg border-2 border-ink bg-emerald-100 px-3 py-2 text-xs font-bold text-zinc-950">
+          <p className="motion-feedback-bar rounded-lg border-2 border-ink bg-emerald-100 px-3 py-2 text-xs font-bold text-zinc-950">
             ✓ {profileNotice}
           </p>
         ) : null}
@@ -340,20 +342,28 @@ export function SettingsForm({
       {/* Quyền riêng tư & dữ liệu */}
       <Card className="space-y-3">
         <h2 className="text-xl font-bold">Quyền riêng tư & dữ liệu</h2>
-        <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border-2 border-ink/20 bg-paper p-3">
+        <label className="neo-surface flex cursor-pointer items-center justify-between gap-4 rounded-xl border-2 border-ink/20 bg-paper p-3 hover:border-ink">
           <div>
             <p className="text-sm font-bold">Hiển thị tên trên Bảng xếp hạng</p>
             <p className="text-xs text-muted">Tắt tuỳ chọn này nếu bạn muốn học riêng tư.</p>
           </div>
-          <input
-            type="checkbox"
-            checked={publicProfile}
-            disabled={busy}
-            onChange={(e) => void togglePublic(e.target.checked)}
-            className="h-5 w-5 accent-ink"
-          />
+          <span className="relative inline-flex items-center">
+            <input
+              type="checkbox"
+              checked={publicProfile}
+              disabled={busy}
+              onChange={(e) => void togglePublic(e.target.checked)}
+              className="peer sr-only"
+            />
+            <span
+              data-checked={publicProfile ? "true" : "false"}
+              className="neo-switch peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-disabled:opacity-50"
+            >
+              <span className="neo-switch-thumb" />
+            </span>
+          </span>
         </label>
-        {privacyNotice ? <p className="text-xs font-semibold text-good">{privacyNotice}</p> : null}
+        {privacyNotice ? <p className="motion-feedback-bar text-xs font-semibold text-good">{privacyNotice}</p> : null}
 
         <div className="pt-2">
           <Button

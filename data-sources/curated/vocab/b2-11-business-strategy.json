@@ -1,0 +1,93 @@
+{
+  "id": "b2-11",
+  "level": "B2",
+  "title": "Chiến lược kinh doanh & khởi nghiệp",
+  "titleEn": "Business strategy & startups",
+  "icon": "📈",
+  "words": [
+    {
+      "word": "strategy",
+      "pos": "noun",
+      "vi": "chiến lược",
+      "example": "A clear marketing strategy doubled their online sales.",
+      "exampleVi": "Một chiến lược tiếp thị rõ ràng đã giúp doanh số trực tuyến tăng gấp đôi."
+    },
+    {
+      "word": "enterprise",
+      "pos": "noun",
+      "vi": "doanh nghiệp, dự án kinh doanh",
+      "example": "Small local enterprise drives job creation.",
+      "exampleVi": "Doanh nghiệp địa phương nhỏ thúc đẩy tạo việc làm."
+    },
+    {
+      "word": "entrepreneur",
+      "pos": "noun",
+      "vi": "nhà khởi nghiệp, doanh nhân",
+      "example": "The young entrepreneur launched an eco-friendly brand.",
+      "exampleVi": "Nhà khởi nghiệp trẻ đã ra mắt một thương hiệu thân thiện môi trường."
+    },
+    {
+      "word": "competitive",
+      "pos": "adjective",
+      "vi": "có tính cạnh tranh",
+      "example": "Quality service keeps the firm highly competitive.",
+      "exampleVi": "Dịch vụ chất lượng giúp công ty giữ sức cạnh tranh cao."
+    },
+    {
+      "word": "expand",
+      "pos": "verb",
+      "vi": "mở rộng",
+      "example": "The bakery plans to expand into three new cities.",
+      "exampleVi": "Tiệm bánh dự định mở rộng sang ba thành phố mới."
+    },
+    {
+      "word": "merger",
+      "pos": "noun",
+      "vi": "sự sáp nhập doanh nghiệp",
+      "example": "The merger created the region's largest logistics group.",
+      "exampleVi": "Thương vụ sáp nhập tạo nên tập đoàn vận tải lớn nhất khu vực."
+    },
+    {
+      "word": "forecast",
+      "pos": "noun",
+      "vi": "dự báo (tài chính/thị trường)",
+      "example": "The annual sales forecast looks very encouraging.",
+      "exampleVi": "Dự báo doanh số thường niên trông rất khả quan."
+    },
+    {
+      "word": "productivity",
+      "pos": "noun",
+      "vi": "năng suất lao động",
+      "example": "Automation tools boosted office productivity noticeably.",
+      "exampleVi": "Các công cụ tự động hóa giúp tăng năng suất văn phòng rõ rệt."
+    },
+    {
+      "word": "stakeholder",
+      "pos": "noun",
+      "vi": "bên liên quan",
+      "example": "Every key stakeholder reviewed the quarterly report.",
+      "exampleVi": "Mọi bên liên quan chủ chốt đều xem xét báo cáo quý."
+    },
+    {
+      "word": "venture",
+      "pos": "noun",
+      "vi": "dự án đầu tư mạo hiểm",
+      "example": "Their joint software venture attracted overseas funding.",
+      "exampleVi": "Dự án phần mềm liên doanh của họ đã thu hút vốn đầu tư nước ngoài."
+    },
+    {
+      "word": "brand",
+      "pos": "noun",
+      "vi": "thương hiệu",
+      "example": "Consistent design helps customers recognize your brand.",
+      "exampleVi": "Thiết kế nhất quán giúp khách hàng nhận diện thương hiệu của bạn."
+    },
+    {
+      "word": "launch",
+      "pos": "verb",
+      "vi": "ra mắt, tung ra thị trường",
+      "example": "They will launch the mobile app next Monday.",
+      "exampleVi": "Họ sẽ ra mắt ứng dụng di động vào thứ Hai tới."
+    }
+  ]
+}

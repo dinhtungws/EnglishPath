@@ -50,8 +50,8 @@ export function GrammarExerciseRunner({ slug, exercises }: GrammarExerciseRunner
   if (done) {
     const perfect = score === exercises.length;
     return (
-      <Card className="space-y-4 text-center">
-        <p className="text-4xl">{perfect ? "🌟" : "📝"}</p>
+      <Card className="motion-panel-in space-y-4 text-center">
+        <p className="motion-celebrate text-4xl">{perfect ? "🌟" : "📝"}</p>
         <h3 className="text-2xl font-bold">
           Bạn đạt {score} / {exercises.length} câu
         </h3>
@@ -82,48 +82,50 @@ export function GrammarExerciseRunner({ slug, exercises }: GrammarExerciseRunner
 
       <ProgressBar value={index} max={exercises.length} />
 
-      <p className="text-lg font-bold">{current.question}</p>
+      <div key={index} className="motion-panel-in space-y-4">
+        <p className="text-lg font-bold">{current.question}</p>
 
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        {current.options.map((option, optIdx) => {
-          const isRight = optIdx === current.answer;
-          let style = "bg-card hover:bg-paper";
-          if (selected !== null) {
-            if (isRight) style = "bg-emerald-200 text-zinc-950";
-            else if (optIdx === selected) style = "bg-rose-200 text-zinc-950";
-            else style = "opacity-60";
-          }
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {current.options.map((option, optIdx) => {
+            const isRight = optIdx === current.answer;
+            let style = "bg-card hover:bg-paper";
+            if (selected !== null) {
+              if (isRight) style = "motion-correct bg-emerald-200 text-zinc-950 !opacity-100";
+              else if (optIdx === selected) style = "motion-wrong bg-rose-200 text-zinc-950 !opacity-100";
+              else style = "opacity-50";
+            }
 
-          return (
-            <button
-              key={option}
-              type="button"
-              disabled={selected !== null}
-              onClick={() => pick(optIdx)}
-              className={cn("neo-btn justify-start px-4 py-3 text-left text-sm", style)}
-            >
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-paper text-xs font-bold text-ink">
-                {String.fromCharCode(65 + optIdx)}
-              </span>
-              <span>{option}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {selected !== null ? (
-        <div className="space-y-3 rounded-xl border-2 border-ink bg-paper p-4">
-          <p className={cn("text-sm font-bold", selected === current.answer ? "text-good" : "text-bad")}>
-            {selected === current.answer ? "Chính xác!" : "Chưa chính xác."}
-          </p>
-          <p className="text-sm text-ink">{current.explanation}</p>
-          <div className="flex justify-end">
-            <Button variant="primary" onClick={next}>
-              {index + 1 >= exercises.length ? "Hoàn thành" : "Câu tiếp →"}
-            </Button>
-          </div>
+            return (
+              <button
+                key={option}
+                type="button"
+                disabled={selected !== null}
+                onClick={() => pick(optIdx)}
+                className={cn("neo-btn justify-start px-4 py-3 text-left text-sm", style)}
+              >
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-paper text-xs font-bold text-ink">
+                  {String.fromCharCode(65 + optIdx)}
+                </span>
+                <span>{option}</span>
+              </button>
+            );
+          })}
         </div>
-      ) : null}
+
+        {selected !== null ? (
+          <div className="motion-feedback-bar space-y-3 rounded-xl border-2 border-ink bg-paper p-4">
+            <p className={cn("text-sm font-bold", selected === current.answer ? "text-good" : "text-bad")}>
+              {selected === current.answer ? "✓ Chính xác!" : "✗ Chưa chính xác."}
+            </p>
+            <p className="text-sm text-ink">{current.explanation}</p>
+            <div className="flex justify-end">
+              <Button variant="primary" onClick={next}>
+                {index + 1 >= exercises.length ? "Hoàn thành" : "Câu tiếp →"}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </Card>
   );
 }
