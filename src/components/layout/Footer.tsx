@@ -4,7 +4,7 @@ import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t-2 border-ink bg-card">
+    <footer className="mt-12 border-t-2 border-ink bg-card pb-24 lg:mt-16 lg:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
         <div>
           <p className="font-display text-lg font-bold">{SITE_NAME}</p>

@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import type { ReactNode } from "react";
 import { ChatAssistant } from "@/components/chat/ChatAssistant";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Navbar } from "@/components/layout/Navbar";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ProgressProvider } from "@/components/providers/ProgressProvider";
@@ -55,10 +56,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <ThemeProvider>
             <ProgressProvider>
               <Navbar />
-              <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+              <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:pt-8 lg:pb-10">
                 <PageTransition>{children}</PageTransition>
               </main>
               <Footer />
+              <MobileBottomNav />
               <ChatAssistant />
             </ProgressProvider>
           </ThemeProvider>

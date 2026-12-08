@@ -6,6 +6,7 @@ import { signOut, useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { useThemePrefs } from "@/components/providers/ThemeProvider";
+import { CloseIcon, FlameIcon, MenuIcon, MoonIcon, SunIcon, ZapIcon } from "@/components/ui/Icons";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { SITE_NAME } from "@/lib/constants";
 import { cn, formatNumber } from "@/lib/utils";
@@ -100,18 +101,24 @@ export function Navbar() {
         </nav>
 
         {/* Right actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href="/progress"
             title="Xem tiến độ học"
             className={cn(
-              "hidden items-center gap-2 rounded-xl border-2 border-ink bg-paper px-2.5 py-1 text-xs font-bold transition-all duration-200 hover:-translate-y-[1px] hover:bg-accent/25 hover:shadow-neo-sm sm:inline-flex",
+              "hidden min-h-[40px] items-center gap-2 rounded-xl border-2 border-ink bg-paper px-2.5 py-1 text-xs font-bold transition-all duration-200 hover:-translate-y-[1px] hover:bg-accent/25 hover:shadow-neo-sm sm:inline-flex",
               xpBump && "motion-xp-bump bg-accent/55",
             )}
           >
-            <span title="Chuỗi ngày học">🔥 {streak}</span>
+            <span title="Chuỗi ngày học" className="inline-flex items-center gap-1">
+              <FlameIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              {streak}
+            </span>
             <span className="text-muted">·</span>
-            <span title="Tổng XP">⚡ {formatNumber(progress.xp)}</span>
+            <span title="Tổng XP" className="inline-flex items-center gap-1">
+              <ZapIcon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              {formatNumber(progress.xp)}
+            </span>
           </Link>
 
           <button
@@ -119,10 +126,10 @@ export function Navbar() {
             onClick={toggleTheme}
             title={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
             aria-label="Đổi giao diện sáng tối"
-            className="neo-btn bg-card px-2.5 py-1.5 text-sm"
+            className="neo-btn h-10 w-10 bg-card p-0 text-ink"
           >
-            <span key={theme} className="motion-spin-pop">
-              {theme === "dark" ? "☀️" : "🌙"}
+            <span key={theme} className="motion-spin-pop inline-flex">
+              {theme === "dark" ? <SunIcon className="h-5 w-5 text-amber-400" /> : <MoonIcon className="h-5 w-5 text-indigo-600" />}
             </span>
           </button>
 
@@ -130,7 +137,7 @@ export function Navbar() {
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href="/settings"
-                className="neo-surface inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-card px-2.5 py-1 text-sm font-semibold shadow-neo-sm hover:-translate-y-[1px] hover:bg-paper hover:shadow-neo"
+                className="neo-surface inline-flex min-h-[40px] items-center gap-2 rounded-xl border-2 border-ink bg-card px-2.5 py-1 text-sm font-semibold shadow-neo-sm hover:-translate-y-[1px] hover:bg-paper hover:shadow-neo"
               >
                 <UserAvatar name={user.name} image={user.image} size="xs" className="border" />
                 <span className="max-w-[110px] truncate">{user.name}</span>
@@ -138,13 +145,13 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => void signOut({ callbackUrl: "/" })}
-                className="neo-btn bg-paper px-2.5 py-1.5 text-xs"
+                className="neo-btn min-h-[40px] bg-paper px-2.5 py-1.5 text-xs"
               >
                 Thoát
               </button>
             </div>
           ) : (
-            <Link href="/login" className="neo-btn shrink-0 whitespace-nowrap bg-ink px-2.5 py-1.5 text-xs text-card sm:px-3.5 sm:text-sm">
+            <Link href="/login" className="neo-btn min-h-[40px] shrink-0 whitespace-nowrap bg-ink px-3 py-1.5 text-xs text-card sm:px-3.5 sm:text-sm">
               Đăng nhập
             </Link>
           )}
@@ -153,12 +160,12 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Mở menu"
+            aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
             aria-expanded={menuOpen}
-            className="neo-btn bg-card px-2.5 py-1.5 text-sm lg:hidden"
+            className="neo-btn h-10 w-10 bg-card p-0 text-ink lg:hidden"
           >
-            <span key={menuOpen ? "open" : "closed"} className="motion-spin-pop">
-              {menuOpen ? "✕" : "☰"}
+            <span key={menuOpen ? "open" : "closed"} className="motion-spin-pop inline-flex">
+              {menuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </span>
           </button>
         </div>

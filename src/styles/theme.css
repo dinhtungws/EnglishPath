@@ -1,35 +1,48 @@
-/* Biến màu theo chủ đề sáng / tối (định dạng R G B để dùng opacity của Tailwind). */
+/* Biến màu theo chủ đề sáng / tối chuẩn tương phản WCAG AA (>= 4.5:1) */
 :root {
-  --c-paper: 250 246 238;   /* #FAF6EE giấy kem */
+  --c-paper: 250 246 238;   /* #FAF6EE giấy kem ấm */
   --c-card: 255 255 255;    /* thẻ trắng nổi trên giấy */
-  --c-ink: 24 24 27;        /* #18181B mực đen đậm */
-  --c-muted: 82 82 91;      /* chữ phụ */
-  --c-line: 228 220 205;    /* đường kẻ ô ly */
-  --c-brand: 220 38 38;     /* đỏ nhấn */
-  --c-accent: 245 158 11;   /* vàng hổ phách (highlight tiêu đề) */
-  --c-good: 22 163 74;      /* xanh đúng / đã thuộc */
-  --c-bad: 225 29 72;       /* đỏ sai / chưa thuộc */
+  --c-ink: 24 24 27;        /* #18181B mực đậm */
+  --c-muted: 74 74 84;      /* #4A4A54 chữ phụ tương phản cao >= 7:1 trên trắng */
+  --c-line: 226 218 202;    /* đường kẻ ô ly tinh tế */
+  --c-brand: 220 38 38;     /* đỏ hoàng gia */
+  --c-accent: 245 158 11;   /* vàng hổ phách */
+  --c-indigo: 79 70 229;    /* xanh Oxford indigo (từ UI/UX Pro Max MASTER.md) */
+  --c-good: 22 163 74;      /* xanh thành công */
+  --c-bad: 225 29 72;       /* đỏ cảnh báo */
 }
 
 [data-theme="dark"] {
-  --c-paper: 20 22 28;
-  --c-card: 30 33 42;
-  --c-ink: 244 244 245;
-  --c-muted: 161 161 170;
-  --c-line: 45 50 64;
+  --c-paper: 18 20 27;
+  --c-card: 29 33 44;
+  --c-ink: 244 244 248;
+  --c-muted: 182 186 200;   /* tương phản >= 7:1 trên nền tối */
+  --c-line: 44 50 66;
   --c-brand: 248 113 113;
   --c-accent: 251 191 36;
+  --c-indigo: 129 140 248;
   --c-good: 74 222 128;
   --c-bad: 251 113 133;
 }
 
-/* Nền giấy kẻ ô nhẹ giống sổ tay học tập */
+/* Nền giấy kẻ ô nhẹ giống sổ tay học thuật Châu Âu */
 .graph-paper {
   background-color: rgb(var(--c-paper));
   background-image:
-    linear-gradient(to right, rgb(var(--c-line) / 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--c-line) / 0.55) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(circle at 12% 4%, rgb(var(--c-accent) / 0.08), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgb(var(--c-indigo) / 0.07), transparent 36%),
+    linear-gradient(to right, rgb(var(--c-line) / 0.52) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-line) / 0.52) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Safe area hỗ trợ tai thỏ & thanh điều hướng iPhone / Android */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Phong cách vẽ tay (tùy chọn trong Cài đặt) */

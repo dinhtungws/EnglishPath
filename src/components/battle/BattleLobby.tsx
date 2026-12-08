@@ -109,8 +109,57 @@ export function BattleLobby({
 
   return (
     <div className="space-y-6">
-      {/* Khung xem trước sân đấu Sprite-Stacking 3D trực tiếp */}
+      {/* Khung xem trước sân đấu Sprite-Stacking 3D trực tiếp (tách thanh điều khiển khỏi sân -> không che trên mobile) */}
       <Card className="overflow-hidden p-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-[#FAF6EE] px-3 py-2 text-zinc-950 sm:px-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <span className="shrink-0 rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+              SPRITE STACK 3D · {activeMap.level}
+            </span>
+            <span className="max-w-[175px] truncate rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm sm:max-w-none sm:px-2.5">
+              {activeMap.name}
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSpinning360((s) => !s)}
+              className={cn(
+                "neo-btn min-h-[34px] px-2.5 py-1 text-xs",
+                spinning360 ? "bg-accent text-zinc-950" : "bg-white text-zinc-950 hover:bg-amber-100",
+              )}
+            >
+              {spinning360 ? "⏹ Dừng xoay" : "🔄 Xoay 360°"}
+            </button>
+            <button
+              type="button"
+              onClick={onTogglePreviewBgm}
+              title={`Nhạc nền ${activeMap.level}: ${activeTrack.title} (${activeTrack.mood})`}
+              aria-label={`Nghe thử nhạc nền ${activeMap.level}`}
+              className={cn(
+                "neo-btn min-h-[34px] px-2.5 py-1 text-xs sm:px-3",
+                previewingBgm ? "bg-ink text-card" : "bg-white text-zinc-950 hover:bg-amber-100",
+              )}
+            >
+              {previewingBgm ? (
+                <>
+                  <span className="bgm-eq" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="hidden sm:inline">Dừng · {activeTrack.title}</span>
+                </>
+              ) : (
+                <>
+                  <span>🎵</span>
+                  <span className="hidden sm:inline">Nghe thử nhạc {activeMap.level}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
         <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden bg-emerald-950">
           <BattleSceneStacked
             level={level}
@@ -126,69 +175,17 @@ export function BattleLobby({
             orbitTurn={orbitTurn}
             className="absolute inset-0 h-full w-full"
           />
+        </div>
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
-                SPRITE STACK 3D · {activeMap.level}
-              </span>
-              <span className="rounded-md border-2 border-ink bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
-                {activeMap.name}
-              </span>
-            </div>
-            <div className="pointer-events-auto flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSpinning360((s) => !s)}
-                className={cn(
-                  "neo-btn px-2.5 py-1 text-xs",
-                  spinning360 ? "bg-accent text-zinc-950" : "bg-white/95 text-zinc-950 hover:bg-amber-100",
-                )}
-              >
-                {spinning360 ? "⏹ Dừng xoay" : "🔄 Xoay 360°"}
-              </button>
-              <button
-                type="button"
-                onClick={onTogglePreviewBgm}
-                title={`Nhạc nền ${activeMap.level}: ${activeTrack.title} (${activeTrack.mood})`}
-                className={cn(
-                  "neo-btn px-2.5 py-1 text-xs sm:px-3",
-                  previewingBgm ? "bg-ink text-card" : "bg-white/95 text-zinc-950 hover:bg-amber-100",
-                )}
-              >
-                {previewingBgm ? (
-                  <>
-                    <span className="bgm-eq" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="hidden sm:inline">Dừng · {activeTrack.title}</span>
-                  </>
-                ) : (
-                  <>
-                    <span>🎵</span>
-                    <span className="hidden sm:inline">Nghe thử nhạc {activeMap.level}</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-zinc-950/80 via-zinc-950/35 to-transparent px-4 py-3 text-white">
-            <p className="text-xs font-semibold sm:text-sm">
-              <strong className="text-amber-300">{hero.name}</strong> vs{" "}
-              <strong className="text-rose-300">{opponent.name}</strong> · Nhấn chọn nhân vật bên dưới để xem thử chiêu 3D!
-            </p>
-            <Button
-              variant="bad"
-              size="md"
-              onClick={onStart}
-              className="pointer-events-auto shrink-0"
-            >
-              ⚔️ Vào đấu ngay
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-zinc-950 px-3.5 py-2.5 text-white sm:px-4">
+          <p className="text-xs font-semibold leading-snug sm:text-sm">
+            <strong className="text-amber-300">{hero.name}</strong> vs{" "}
+            <strong className="text-rose-300">{opponent.name}</strong>
+            <span className="hidden sm:inline"> · Nhấn chọn nhân vật bên dưới để xem thử chiêu 3D!</span>
+          </p>
+          <Button variant="bad" size="md" onClick={onStart} className="min-h-[42px] shrink-0">
+            ⚔️ Vào đấu ngay
+          </Button>
         </div>
       </Card>
 

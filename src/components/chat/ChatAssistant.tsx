@@ -397,7 +397,7 @@ export function ChatAssistant() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5"
+      className="fixed bottom-[76px] right-3 z-50 flex flex-col items-end gap-3 sm:right-5 lg:bottom-5"
       onKeyDown={(e) => {
         if (open) e.stopPropagation();
         if (e.key === "Escape" && open) setOpen(false);

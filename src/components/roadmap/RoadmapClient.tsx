@@ -48,7 +48,7 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
             Học đọc phiên âm chuẩn trước để tự phát âm chính xác bất kỳ từ tiếng Anh mới nào.
           </p>
         </div>
-        <Link href="/pronunciation" className="group neo-btn shrink-0 bg-ink px-5 py-2.5 text-sm text-card">
+        <Link href="/pronunciation" className="group neo-btn min-h-[44px] shrink-0 bg-ink px-5 py-2.5 text-sm text-card">
           Mở bảng IPA <span className="arrow-nudge">→</span>
         </Link>
       </Card>
@@ -80,7 +80,7 @@ export function RoadmapClient({ stats }: RoadmapClientProps) {
 
                 <Link
                   href={`/courses/${info.id.toLowerCase()}`}
-                  className="group neo-btn shrink-0 bg-accent px-4 py-2 text-sm text-zinc-950"
+                  className="group neo-btn min-h-[44px] shrink-0 bg-accent px-4 py-2 text-sm text-zinc-950"
                 >
                   Học chặng {info.id} <span className="arrow-nudge">→</span>
                 </Link>
