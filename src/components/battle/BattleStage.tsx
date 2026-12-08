@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { useEffect, useRef, type ReactNode } from "react";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { cn } from "@/lib/utils";
-import { BattleScene3D } from "./three/BattleScene3D";
+import { BattleSceneStacked } from "./stacked/BattleSceneStacked";
 import type { ActiveTurnFx, BattleHero, BattleMapConfig, FighterState } from "./types";
 
 interface BattleStageProps {
@@ -120,7 +120,7 @@ export function BattleStage({
           shaking && !activeVfx && "anim-arena-shake",
         )}
       >
-        <BattleScene3D
+        <BattleSceneStacked
           level={map.level}
           playerHeroId={playerHero.id}
           opponentHeroId={opponentHero.id}

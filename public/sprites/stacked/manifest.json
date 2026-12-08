@@ -1,0 +1,168 @@
+{
+  "hero_knight": {
+    "name": "hero_knight",
+    "w": 38,
+    "h": 38,
+    "count": 38,
+    "slices": "/sprites/stacked/hero_knight_slices.png",
+    "emissive": "/sprites/stacked/hero_knight_emissive.png"
+  },
+  "hero_axe": {
+    "name": "hero_axe",
+    "w": 38,
+    "h": 38,
+    "count": 38,
+    "slices": "/sprites/stacked/hero_axe_slices.png",
+    "emissive": "/sprites/stacked/hero_axe_emissive.png"
+  },
+  "hero_assassin": {
+    "name": "hero_assassin",
+    "w": 38,
+    "h": 38,
+    "count": 38,
+    "slices": "/sprites/stacked/hero_assassin_slices.png",
+    "emissive": "/sprites/stacked/hero_assassin_emissive.png"
+  },
+  "hero_mage": {
+    "name": "hero_mage",
+    "w": 38,
+    "h": 38,
+    "count": 38,
+    "slices": "/sprites/stacked/hero_mage_slices.png",
+    "emissive": "/sprites/stacked/hero_mage_emissive.png"
+  },
+  "skill_knight": {
+    "name": "skill_knight",
+    "w": 32,
+    "h": 32,
+    "count": 24,
+    "slices": "/sprites/stacked/skill_knight_slices.png",
+    "emissive": "/sprites/stacked/skill_knight_emissive.png"
+  },
+  "skill_axe": {
+    "name": "skill_axe",
+    "w": 28,
+    "h": 28,
+    "count": 22,
+    "slices": "/sprites/stacked/skill_axe_slices.png",
+    "emissive": "/sprites/stacked/skill_axe_emissive.png"
+  },
+  "skill_assassin": {
+    "name": "skill_assassin",
+    "w": 28,
+    "h": 28,
+    "count": 22,
+    "slices": "/sprites/stacked/skill_assassin_slices.png",
+    "emissive": "/sprites/stacked/skill_assassin_emissive.png"
+  },
+  "skill_mage": {
+    "name": "skill_mage",
+    "w": 32,
+    "h": 32,
+    "count": 24,
+    "slices": "/sprites/stacked/skill_mage_slices.png",
+    "emissive": "/sprites/stacked/skill_mage_emissive.png"
+  },
+  "prop_windmill": {
+    "name": "prop_windmill",
+    "w": 36,
+    "h": 36,
+    "count": 44,
+    "slices": "/sprites/stacked/prop_windmill_slices.png",
+    "emissive": "/sprites/stacked/prop_windmill_emissive.png"
+  },
+  "prop_cottage": {
+    "name": "prop_cottage",
+    "w": 38,
+    "h": 34,
+    "count": 34,
+    "slices": "/sprites/stacked/prop_cottage_slices.png",
+    "emissive": "/sprites/stacked/prop_cottage_emissive.png"
+  },
+  "prop_oak": {
+    "name": "prop_oak",
+    "w": 32,
+    "h": 32,
+    "count": 36,
+    "slices": "/sprites/stacked/prop_oak_slices.png"
+  },
+  "prop_autumn_tree": {
+    "name": "prop_autumn_tree",
+    "w": 30,
+    "h": 30,
+    "count": 34,
+    "slices": "/sprites/stacked/prop_autumn_tree_slices.png"
+  },
+  "prop_big_ben": {
+    "name": "prop_big_ben",
+    "w": 30,
+    "h": 30,
+    "count": 52,
+    "slices": "/sprites/stacked/prop_big_ben_slices.png",
+    "emissive": "/sprites/stacked/prop_big_ben_emissive.png"
+  },
+  "prop_phone_booth": {
+    "name": "prop_phone_booth",
+    "w": 22,
+    "h": 22,
+    "count": 30,
+    "slices": "/sprites/stacked/prop_phone_booth_slices.png",
+    "emissive": "/sprites/stacked/prop_phone_booth_emissive.png"
+  },
+  "prop_thames_boat": {
+    "name": "prop_thames_boat",
+    "w": 24,
+    "h": 34,
+    "count": 18,
+    "slices": "/sprites/stacked/prop_thames_boat_slices.png",
+    "emissive": "/sprites/stacked/prop_thames_boat_emissive.png"
+  },
+  "prop_oxford_dome": {
+    "name": "prop_oxford_dome",
+    "w": 40,
+    "h": 40,
+    "count": 44,
+    "slices": "/sprites/stacked/prop_oxford_dome_slices.png",
+    "emissive": "/sprites/stacked/prop_oxford_dome_emissive.png"
+  },
+  "prop_spellbook": {
+    "name": "prop_spellbook",
+    "w": 26,
+    "h": 22,
+    "count": 16,
+    "slices": "/sprites/stacked/prop_spellbook_slices.png",
+    "emissive": "/sprites/stacked/prop_spellbook_emissive.png"
+  },
+  "prop_chandelier": {
+    "name": "prop_chandelier",
+    "w": 24,
+    "h": 24,
+    "count": 20,
+    "slices": "/sprites/stacked/prop_chandelier_slices.png",
+    "emissive": "/sprites/stacked/prop_chandelier_emissive.png"
+  },
+  "prop_citadel_tower": {
+    "name": "prop_citadel_tower",
+    "w": 34,
+    "h": 34,
+    "count": 50,
+    "slices": "/sprites/stacked/prop_citadel_tower_slices.png",
+    "emissive": "/sprites/stacked/prop_citadel_tower_emissive.png"
+  },
+  "prop_crystal_pylon": {
+    "name": "prop_crystal_pylon",
+    "w": 22,
+    "h": 22,
+    "count": 30,
+    "slices": "/sprites/stacked/prop_crystal_pylon_slices.png",
+    "emissive": "/sprites/stacked/prop_crystal_pylon_emissive.png"
+  },
+  "prop_lamp": {
+    "name": "prop_lamp",
+    "w": 16,
+    "h": 16,
+    "count": 30,
+    "slices": "/sprites/stacked/prop_lamp_slices.png",
+    "emissive": "/sprites/stacked/prop_lamp_emissive.png"
+  }
+}
