@@ -5,6 +5,7 @@ import { useProgress } from "@/components/providers/ProgressProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { LessonMinigame } from "./LessonMinigame";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { shuffle } from "@/lib/shuffle";
 import { makeCloze } from "@/lib/text";
@@ -110,6 +111,14 @@ export function ClozeMode({ words }: ClozeModeProps) {
         </span>
       </div>
       <ProgressBar value={index} max={items.length} />
+
+      <LessonMinigame
+        mode="cloze"
+        score={score}
+        total={items.length}
+        outcome={picked === null ? null : picked === current.answer ? "correct" : "wrong"}
+        stepKey={index}
+      />
 
       <Card key={index} className="motion-panel-in space-y-5">
         <div className="space-y-2 text-center">

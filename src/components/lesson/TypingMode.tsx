@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { LessonMinigame } from "./LessonMinigame";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { shuffle } from "@/lib/shuffle";
 import { hintMask, isSameAnswer } from "@/lib/text";
@@ -85,6 +86,14 @@ export function TypingMode({ words }: TypingModeProps) {
         </span>
       </div>
       <ProgressBar value={index} max={queue.length} />
+
+      <LessonMinigame
+        mode="typing"
+        score={score}
+        total={queue.length}
+        outcome={result}
+        stepKey={index}
+      />
 
       <Card key={index} className="motion-panel-in space-y-4">
         <div className="text-center">

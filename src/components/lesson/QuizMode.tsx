@@ -6,6 +6,7 @@ import { useThemePrefs } from "@/components/providers/ThemeProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { LessonMinigame } from "./LessonMinigame";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { PASS_RATIO } from "@/lib/constants";
 import { generateQuiz, type QuizQuestion } from "@/lib/quiz";
@@ -118,6 +119,14 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
         </span>
       </div>
       <ProgressBar value={index} max={questions.length} />
+
+      <LessonMinigame
+        mode="quiz"
+        score={score}
+        total={questions.length}
+        outcome={selected === null ? null : selected === current.answerIndex ? "correct" : "wrong"}
+        stepKey={index}
+      />
 
       <Card key={index} className="motion-panel-in space-y-5">
         <div className="text-center">

@@ -6,6 +6,7 @@ import { useThemePrefs } from "@/components/providers/ThemeProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { LessonMinigame } from "./LessonMinigame";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { shuffle } from "@/lib/shuffle";
 import { speakEnglish } from "@/lib/speech";
@@ -117,6 +118,14 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
         </span>
       </div>
       <ProgressBar value={index} max={deck.length} />
+
+      <LessonMinigame
+        mode="listen"
+        score={score}
+        total={deck.length}
+        outcome={status}
+        stepKey={index}
+      />
 
       <Card key={index} className="motion-panel-in space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
