@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -72,6 +72,16 @@ export function ClozeMode({ words }: ClozeModeProps) {
       setPicked(null);
     }
   }
+
+  // AUTO_ADVANCE_3S: tự động chuyển câu tiếp theo sau 3 giây khi đã chốt đáp án
+  useEffect(() => {
+    if (!(picked !== null)) return;
+    const t = setTimeout(() => {
+      next();
+    }, 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked, index]);
 
   function restart() {
     setSeed((s) => s + 1);

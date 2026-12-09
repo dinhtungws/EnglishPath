@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -49,6 +49,16 @@ export function TypingMode({ words }: TypingModeProps) {
       setResult(null);
     }
   }
+
+  // AUTO_ADVANCE_3S: tự động chuyển câu tiếp theo sau 3 giây khi đã chốt đáp án
+  useEffect(() => {
+    if (!(result !== null)) return;
+    const t = setTimeout(() => {
+      advance();
+    }, 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, index]);
 
   function restart() {
     setQueue(shuffle(words));

@@ -74,6 +74,16 @@ export function QuizMode({ lessonId, words, pool }: QuizModeProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [done, selected, choose, next]);
 
+  // AUTO_ADVANCE_3S: tự động chuyển câu tiếp theo sau 3 giây khi đã chốt đáp án
+  useEffect(() => {
+    if (!(selected !== null)) return;
+    const t = setTimeout(() => {
+      next();
+    }, 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, index]);
+
   function restart() {
     setQuestions(generateQuiz(words, pool, words.length));
     setIndex(0);

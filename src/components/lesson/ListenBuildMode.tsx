@@ -81,6 +81,16 @@ export function ListenBuildMode({ words }: ListenBuildModeProps) {
     }
   }
 
+  // AUTO_ADVANCE_3S: tự động chuyển câu tiếp theo sau 3 giây khi đã chốt đáp án
+  useEffect(() => {
+    if (!(status !== null)) return;
+    const t = setTimeout(() => {
+      next();
+    }, 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, index]);
+
   function restart() {
     const fresh = shuffle(words);
     setDeck(fresh);
