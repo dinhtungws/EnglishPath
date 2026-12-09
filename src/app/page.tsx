@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BATTLE_HEROES } from "@/components/battle/battle-data";
+import { ChibiFighter } from "@/components/battle/sprites/ChibiFighter";
 import { LearnerQuickBar } from "@/components/home/LearnerQuickBar";
 import { MascotSvg } from "@/components/layout/MascotSvg";
 import { Badge } from "@/components/ui/Badge";
@@ -122,7 +123,7 @@ export default async function HomePage({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs font-bold text-zinc-950 shadow-neo-sm">
                     <SwordsIcon className="h-3.5 w-3.5 text-rose-600" />
-                    SPRITE STACK 3D · ARENA
+                    ĐẤU TRƯỜNG 3D · ARENA
                   </span>
                   <span className="text-xs font-semibold text-amber-100">Đấu máy &amp; PvP 1v1 Leo Rank Elo</span>
                 </div>
@@ -130,8 +131,8 @@ export default async function HomePage({
                   Đấu trí từ vựng — Đáp nhanh trước, tung chiêu 3D!
                 </h2>
                 <p className="max-w-xl text-sm text-white/95">
-                  Khám phá 4 bản đồ Châu Âu sống động (Cotswolds, Big Ben, Oxford, Thành Cổ Alps) và 4 anh hùng
-                  Sprite-Stacking xoay 360° siêu sắc nét.
+                  Khám phá 4 bản đồ Châu Âu sống động (Cotswolds, Big Ben, Oxford, Thành Cổ Alps) và 4 anh hùng Chibi
+                  3D siêu sắc nét.
                 </p>
               </div>
               <div className="flex w-full flex-row items-center justify-between gap-3 sm:w-auto sm:flex-col sm:items-end">
@@ -142,14 +143,7 @@ export default async function HomePage({
                       style={{ transitionDelay: `${i * 35}ms` }}
                       className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border-2 border-ink bg-[#FAF6EE] p-1 shadow-neo-sm transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105"
                     >
-                      <img
-                        src={`/sprites/stacked/portraits/${h.id}.png`}
-                        alt={h.name}
-                        width={48}
-                        height={48}
-                        style={{ imageRendering: "pixelated" }}
-                        className="h-12 w-12 object-contain"
-                      />
+                      <ChibiFighter heroId={h.id} state="idle" facing="right" className="h-12 w-12" />
                     </div>
                   ))}
                 </div>
