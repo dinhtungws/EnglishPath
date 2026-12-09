@@ -10,7 +10,8 @@ import type { CefrLevel } from "@/types/content";
 import { ARENA_FLAT_DAMAGE, BATTLE_HEROES, BATTLE_MAPS, pickOpponentHero } from "./battle-data";
 import { playSkillSfx } from "./battle-sfx";
 import { MAP_BGM_TRACKS } from "./bgm-tracks";
-import { BattleSceneStacked } from "./stacked/BattleSceneStacked";
+import { ChibiFighter } from "./sprites/ChibiFighter";
+import { BattleScene3D } from "./three/BattleScene3D";
 import type { ActiveTurnFx, BattleHero, FighterState } from "./types";
 
 interface BattleLobbyProps {
@@ -40,26 +41,7 @@ export function BattleLobby({
   const [oppPreviewState, setOppPreviewState] = useState<FighterState>("idle");
   const [previewDash, setPreviewDash] = useState(false);
   const [previewVfx, setPreviewVfx] = useState<ActiveTurnFx | null>(null);
-  const [spinning360, setSpinning360] = useState(false);
-  const [orbitTurn, setOrbitTurn] = useState(0);
   const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
-
-  useEffect(() => {
-    if (!spinning360) {
-      setOrbitTurn(0);
-      return;
-    }
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      setOrbitTurn((prev) => (prev + dt * 1.45) % (Math.PI * 2));
-      raf = window.requestAnimationFrame(tick);
-    };
-    raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
-  }, [spinning360]);
 
   const activeMap = BATTLE_MAPS[level];
   const activeTrack = MAP_BGM_TRACKS[level];
@@ -109,59 +91,10 @@ export function BattleLobby({
 
   return (
     <div className="space-y-6">
-      {/* Khung xem trước sân đấu Sprite-Stacking 3D trực tiếp (tách thanh điều khiển khỏi sân -> không che trên mobile) */}
+      {/* Khung xem trước sân đấu 3D Toon-Shading trực tiếp (1 WebGL context duy nhất) */}
       <Card className="overflow-hidden p-0">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-[#FAF6EE] px-3 py-2 text-zinc-950 sm:px-4">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <span className="shrink-0 rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
-              SPRITE STACK 3D · {activeMap.level}
-            </span>
-            <span className="max-w-[175px] truncate rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm sm:max-w-none sm:px-2.5">
-              {activeMap.name}
-            </span>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSpinning360((s) => !s)}
-              className={cn(
-                "neo-btn min-h-[34px] px-2.5 py-1 text-xs",
-                spinning360 ? "bg-accent text-zinc-950" : "bg-white text-zinc-950 hover:bg-amber-100",
-              )}
-            >
-              {spinning360 ? "⏹ Dừng xoay" : "🔄 Xoay 360°"}
-            </button>
-            <button
-              type="button"
-              onClick={onTogglePreviewBgm}
-              title={`Nhạc nền ${activeMap.level}: ${activeTrack.title} (${activeTrack.mood})`}
-              aria-label={`Nghe thử nhạc nền ${activeMap.level}`}
-              className={cn(
-                "neo-btn min-h-[34px] px-2.5 py-1 text-xs sm:px-3",
-                previewingBgm ? "bg-ink text-card" : "bg-white text-zinc-950 hover:bg-amber-100",
-              )}
-            >
-              {previewingBgm ? (
-                <>
-                  <span className="bgm-eq" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="hidden sm:inline">Dừng · {activeTrack.title}</span>
-                </>
-              ) : (
-                <>
-                  <span>🎵</span>
-                  <span className="hidden sm:inline">Nghe thử nhạc {activeMap.level}</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-
-        <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden bg-emerald-950">
-          <BattleSceneStacked
+        <div className="relative aspect-[16/9] max-h-[360px] w-full overflow-hidden bg-emerald-950">
+          <BattleScene3D
             level={level}
             playerHeroId={hero.id}
             opponentHeroId={opponent.id}
@@ -172,20 +105,59 @@ export function BattleLobby({
             playerDashingIn={previewDash}
             opponentDashingIn={false}
             activeVfx={previewVfx}
-            orbitTurn={orbitTurn}
             className="absolute inset-0 h-full w-full"
           />
-        </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-zinc-950 px-3.5 py-2.5 text-white sm:px-4">
-          <p className="text-xs font-semibold leading-snug sm:text-sm">
-            <strong className="text-amber-300">{hero.name}</strong> vs{" "}
-            <strong className="text-rose-300">{opponent.name}</strong>
-            <span className="hidden sm:inline"> · Nhấn chọn nhân vật bên dưới để xem thử chiêu 3D!</span>
-          </p>
-          <Button variant="bad" size="md" onClick={onStart} className="min-h-[42px] shrink-0">
-            ⚔️ Vào đấu ngay
-          </Button>
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded-md border-2 border-ink bg-accent px-2 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+                3D TOON · {activeMap.level}
+              </span>
+              <span className="rounded-md border-2 border-ink bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-neo-sm">
+                {activeMap.name}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onTogglePreviewBgm}
+              title={`Nhạc nền ${activeMap.level}: ${activeTrack.title} (${activeTrack.mood})`}
+              className={cn(
+                "pointer-events-auto neo-btn px-3 py-1 text-xs",
+                previewingBgm ? "bg-ink text-card" : "bg-white/95 text-zinc-950 hover:bg-amber-100",
+              )}
+            >
+              {previewingBgm ? (
+                <>
+                  <span className="bgm-eq" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span>Dừng · {activeTrack.title}</span>
+                </>
+              ) : (
+                <>
+                  <span>🎵</span>
+                  <span>Nghe thử nhạc {activeMap.level}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-zinc-950/80 via-zinc-950/35 to-transparent px-4 py-3 text-white">
+            <p className="text-xs font-semibold sm:text-sm">
+              <strong className="text-amber-300">{hero.name}</strong> vs{" "}
+              <strong className="text-rose-300">{opponent.name}</strong> · Nhấn chọn nhân vật bên dưới để xem thử chiêu 3D!
+            </p>
+            <Button
+              variant="bad"
+              size="md"
+              onClick={onStart}
+              className="pointer-events-auto shrink-0"
+            >
+              ⚔️ Vào đấu ngay
+            </Button>
+          </div>
         </div>
       </Card>
 
@@ -279,14 +251,7 @@ export function BattleLobby({
               >
                 <div>
                   <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-xl border-2 border-ink/20 bg-paper">
-                    <img
-                      src={`/sprites/stacked/portraits/${item.id}.png`}
-                      alt={item.name}
-                      width={112}
-                      height={112}
-                      style={{ imageRendering: "pixelated" }}
-                      className="h-24 w-24 object-contain transition-transform duration-200 group-hover:scale-110"
-                    />
+                    <ChibiFighter heroId={item.id} state="idle" facing="right" className="h-24 w-24" />
                   </div>
 
                   <div className="mt-3 flex items-center justify-between">
