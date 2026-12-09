@@ -37,7 +37,7 @@ function fromRow(row: UserRow): StoredUser {
     customImage: row.custom_image,
     role: row.role === "admin" ? "admin" : "user",
     disabled: row.disabled,
-    publicProfile: row.public_profile,
+    publicProfile: row.public_profile !== false,
     createdAt: row.created_at,
     lastLoginAt: row.last_login_at,
   };
